@@ -16,7 +16,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 /// The date on which every source below was last read.
 const verifiedOn = '2026-12-22';
-const schemaVersion = 1;
+const schemaVersion = 2;
 
 /// A = supports halal, H = haram, D = doubtful, C = halal with a condition.
 class Claim {
@@ -51,7 +51,10 @@ const _ms1500Clauses = {
   'slaughter': 'clause 3.5.1.1.1 a',
   'pig': 'clauses 2.4.1 a and 3.5.1.1.1 b',
   'predator': 'clause 3.5.1.1.1 c',
+  'raptor': 'clause 3.5.1.1.1 d',
   'pest': 'clause 3.5.1.1.1 e',
+  'repulsive': 'clause 3.5.1.1.1 g',
+  'human': 'clause 2.3 e',
   'other': 'clause 3.5.1.1.1 i',
   'aquatic': 'clause 3.5.1.1.2',
   'amphibious': 'clause 3.5.1.1.2',
@@ -109,6 +112,11 @@ const _refines = {
   'Vegetable stearic acid': 'Stearic acid',
   'Fish gelatin': 'Gelatin',
   'Pork gelatin': 'Gelatin',
+  'Pork collagen': 'Collagen',
+  'Porcine pepsin': 'Pepsin',
+  'Porcine lipase': 'Lipase',
+  'Porcine rennet': 'Rennet',
+  'Bovine gelatin': 'Gelatin',
   'Microbial rennet': 'Rennet',
 };
 
@@ -119,6 +127,25 @@ String _strictNote(List<Claim> claims) =>
           'is shown as Mashbooh.'
     : ' Because of this condition it is shown as Mashbooh.';
 
+/// Ingredient name to reason, from data/concerns.psv.
+Map<String, Concern> readConcerns(List<String> errors) {
+  final out = <String, Concern>{};
+  for (final line in File('data/concerns.psv').readAsLinesSync()) {
+    if (line.trim().isEmpty || line.startsWith('#')) continue;
+    final [code, risk, names] = line.split('|').map((x) => x.trim()).toList();
+    final concern = Concern.parse(code);
+    if (concern == null || concern.risk.name != risk) {
+      errors.add('concerns: bad reason "$code | $risk"');
+      continue;
+    }
+    for (final name in names.split(';').map((x) => x.trim())) {
+      if (out.containsKey(name)) errors.add('concerns: $name is there twice');
+      out[name] = concern;
+    }
+  }
+  return out;
+}
+
 void main(List<String> args) {
   final strict = !args.contains('--balanced');
   final sources =
@@ -126,6 +153,7 @@ void main(List<String> args) {
               as Map<String, dynamic>)
           .cast<String, Map<String, dynamic>>();
   final errors = <String>[];
+  final concerns = readConcerns(errors);
 
   final out = File('assets/ingredients.db');
   if (out.existsSync()) out.deleteSync();
@@ -142,7 +170,8 @@ void main(List<String> args) {
           CHECK(status IN ('halal','haram','mashbooh','unknown')),
         explanation TEXT NOT NULL, category TEXT NOT NULL,
         verified_on TEXT NOT NULL, compound INTEGER NOT NULL DEFAULT 0,
-        refines_id INTEGER REFERENCES ingredient(id));
+        refines_id INTEGER REFERENCES ingredient(id),
+        concern TEXT, CHECK((status = 'mashbooh') = (concern IS NOT NULL)));
       CREATE TABLE alias(
         alias TEXT PRIMARY KEY,
         ingredient_id INTEGER NOT NULL REFERENCES ingredient(id)) WITHOUT ROWID;
@@ -170,6 +199,7 @@ void main(List<String> args) {
   final ids = <String, int>{};
   final aliases = <String, String>{};
   final counts = <HalalStatus, int>{};
+  final risks = <Risk, int>{};
   final differs = <String>[];
   var category = '';
   var fallback = '';
@@ -209,6 +239,19 @@ void main(List<String> args) {
     final status = decide(claims, strict: strict);
     final contested = status != decide(claims, strict: !strict);
     if (contested) differs.add(name);
+    var concern = concerns.remove(name);
+    if (contested && strict) {
+      concern ??= claims.any((c) => c.verdict == 'C')
+          ? Concern.condition
+          : Concern.listed;
+    }
+    if ((status == HalalStatus.mashbooh) != (concern != null)) {
+      errors.add('concerns: $name is ${status.name}, reason: ${concern?.name}');
+      continue;
+    }
+    if (concern != null) {
+      risks[concern.risk] = (risks[concern.risk] ?? 0) + 1;
+    }
     final explanation =
         (override.isEmpty ? fallback : override) +
         (strict && contested ? _strictNote(claims) : '');
@@ -220,11 +263,12 @@ void main(List<String> args) {
         : _compounds.contains(name)
         ? CompoundKind.compound
         : CompoundKind.none;
-    db.execute('INSERT INTO ingredient VALUES(?,?,?,?,?,?,?,?,?)', [
+    db.execute('INSERT INTO ingredient VALUES(?,?,?,?,?,?,?,?,?,?)', [
       id, name, eNumber.isEmpty ? null : eNumber, status.name,
       explanation, category, verifiedOn,
       compound.index,
-      _refines[name] == null ? null : ids[_refines[name]], //
+      _refines[name] == null ? null : ids[_refines[name]],
+      concern?.name, //
     ]);
     for (final raw in [name, eNumber, ...aliasText.split(';')]) {
       final alias = Normalizer.normalize(raw);
@@ -247,6 +291,7 @@ void main(List<String> args) {
       ]);
     }
   }
+  errors.addAll(concerns.keys.map((n) => 'concerns: $n is not listed'));
   // Links may point forward in the file.
   _refines.forEach((a, b) {
     if (ids[a] == null || ids[b] == null) {
@@ -291,6 +336,9 @@ void main(List<String> args) {
       '${cas.length - 1} decree substances, ${out.lengthSync() ~/ 1024} KB',
     )
     ..writeln(counts.entries.map((e) => '${e.key.name}: ${e.value}').join(', '))
+    ..writeln(
+      'Risk: ${risks.entries.map((e) => '${e.key.name} ${e.value}').join(', ')}',
+    )
     ..writeln('Changes under the other policy: ${differs.length}')
     ..writeln(differs.join(', '));
 }

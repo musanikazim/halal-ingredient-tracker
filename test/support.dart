@@ -14,7 +14,7 @@ Future<IngredientRepository> openTestRepository() async {
   final learned = await databaseFactoryFfi.openDatabase(
     inMemoryDatabasePath,
     options: OpenDatabaseOptions(
-      version: 1,
+      version: IngredientRepository.learnedVersion,
       onCreate: IngredientRepository.createLearnedSchema,
       singleInstance: false,
     ),

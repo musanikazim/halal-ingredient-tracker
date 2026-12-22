@@ -19,7 +19,7 @@ void main() {
       outcomes[name] = result.outcome;
       // ignore: avoid_print
       print(
-        '$name: ${result.outcome.name}. ${result.message} '
+        '$name: ${result.outcome.name}. ${result.identity} '
         '[${result.record?.eNumber}, ${result.record?.status.name}] '
         '${result.articles.map((a) => a.url).toList()}',
       );

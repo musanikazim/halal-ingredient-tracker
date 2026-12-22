@@ -8,7 +8,7 @@ import 'ingredient_repository.dart';
 
 /// Raise this whenever assets/ingredients.db changes, so that installed apps
 /// replace their copy.
-const bundledDataVersion = 1;
+const bundledDataVersion = 2;
 
 /// Copies the bundled database out of the app package when needed and opens
 /// both databases.
@@ -29,8 +29,9 @@ Future<IngredientRepository> openRepository() async {
   }
   final learned = await openDatabase(
     p.join(dir, 'learned.db'),
-    version: 1,
+    version: IngredientRepository.learnedVersion,
     onCreate: IngredientRepository.createLearnedSchema,
+    onUpgrade: IngredientRepository.upgradeLearnedSchema,
   );
   return IngredientRepository(builtIn, learned);
 }

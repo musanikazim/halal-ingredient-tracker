@@ -3,26 +3,63 @@
 # A line starting with @ sets the default explanation and category for the lines after it.
 
 @ Pork and pig derivatives | Pigs and everything derived from them are prohibited and treated as severe najs (impurity).
-Pork || pork meat;pork belly;pork shoulder;pork loin;pork fat;pork skin;pork rind;pork rinds;pork liver;pork extract;pork stock;pork broth;pork powder;pork blood;swine;pig;pig meat;pig fat;pig skin;porcine;pork sausage;minced pork;pulled pork;pork crackling;pork protein;pork collagen;crackling;chicharron | MS1500:pig=H,AHF=H |
-Lard || pork lard;leaf lard;rendered pork fat;lard oil;lardo;manteca | MS1500:pig=H,AHF=H | Lard is pig fat. Pigs and everything derived from them are prohibited.
-Bacon || pork bacon;smoked bacon;streaky bacon;back bacon;bacon bits;bacon fat;pancetta;guanciale;lardons | MS1500:pig=H | Bacon is cured pork unless the label names another animal. Pork is prohibited.
-Ham || pork ham;smoked ham;cooked ham;cured ham;gammon;prosciutto;serrano ham;parma ham;jamon | MS1500:pig=H | Ham is cured pork unless the label names another animal. Pork is prohibited.
-Pork gelatin || pork gelatine;porcine gelatin;gelatin pork;pig gelatin;gelatin porcine;swine gelatin;pork skin gelatin | MS1500:pig=H,AHF=H | This gelatin is made from pigs, which are prohibited.
-Porcine enzymes || porcine pepsin;porcine lipase;porcine pancreatin;porcine trypsin;pork enzymes;porcine rennet;pancreatin porcine | MS1500:pig=H,AHF=H | These enzymes are extracted from pigs, which are prohibited.
+Pork || pork meat;pork belly;pork shoulder;pork loin;swine;pig;pig meat;porcine;minced pork;ground pork;pulled pork;roast pork;pork protein;pork ribs;pork chop;mechanically separated pork | MS1500:pig=H,AHF=H |
+Pork skin and rind || pork skin;pork rind;pork rinds;pig skin;pork crackling;pork scratchings;chicharron;pork cracklings | MS1500:pig=H,AHF=H |
+Pork stock and extract || pork stock;pork broth;pork extract;pork powder;pork bone broth;pork bouillon;tonkotsu;pork bone extract | MS1500:pig=H,AHF=H |
+Pork organs || pork liver;pork heart;pork kidney;pig liver;chitterlings;pig trotters;pig feet;pig ears;pork casing;hog casing;pork stomach | MS1500:pig=H,AHF=H |
+Pork blood || pig blood;porcine blood;porcine plasma;pork plasma;porcine blood plasma;porcine haemoglobin;porcine hemoglobin | MS1500:pig=H,MS1500:blood=H,AHF=H | Both pigs and blood are prohibited.
+Pork sausage || pork sausages;bratwurst pork;pork hot dog;pork salami;pork pepperoni;pork chorizo;pork meatballs | MS1500:pig=H,AHF=H |
+Lard || pork lard;leaf lard;rendered pork fat;lard oil;lardo;manteca;pork fat;pig fat;hydrogenated lard;partially hydrogenated lard;lard flakes;pork fatback;fatback;porcine fat;pork shortening | MS1500:pig=H,AHF=H | Lard is pig fat. Pigs and everything derived from them are prohibited.
+Bacon || pork bacon;smoked bacon;streaky bacon;back bacon;bacon bits;bacon fat;bacon grease;canadian bacon | MS1500:pig=H,AHF=H | Bacon is cured pork unless the label names another animal. Pork is prohibited.
+Pancetta and guanciale || pancetta;guanciale;lardons;speck | MS1500:pig=H | These are cured pork. Pork is prohibited.
+Ham || pork ham;smoked ham;cooked ham;cured ham;gammon;ham powder;ham extract | MS1500:pig=H,AHF=H | Ham is cured pork unless the label names another animal. Pork is prohibited.
+Prosciutto and dry-cured ham || prosciutto;serrano ham;parma ham;jamon;iberico ham;jamon iberico;jamon serrano | MS1500:pig=H | These are cured pork. Pork is prohibited.
+Pork gelatin || pork gelatine;porcine gelatin;gelatin pork;pig gelatin;gelatin porcine;swine gelatin;pork skin gelatin;porcine gelatine | MS1500:pig=H,AHF=H | This gelatin is made from pigs, which are prohibited.
+Pork collagen || porcine collagen;collagen porcine;pig collagen;porcine collagen peptides;pork collagen casing | MS1500:pig=H | This collagen is made from pigs, which are prohibited.
+Porcine enzymes || porcine pancreatin;porcine trypsin;pork enzymes;pancreatin porcine | MS1500:pig=H,AHF=H | These enzymes are extracted from pigs, which are prohibited.
+Porcine pepsin || pepsin porcine;pork pepsin | MS1500:pig=H,AHF=H | This enzyme is taken from pig stomachs. Everything derived from pigs is prohibited.
+Porcine lipase || lipase porcine;pork lipase;pig lipase | MS1500:pig=H,AHF=H | This enzyme is extracted from pigs. Everything derived from them is prohibited.
+Porcine rennet || pork rennet;pig rennet | MS1500:pig=H,AHF=H | This rennet is taken from pigs. Everything derived from them is prohibited.
+Porcine placenta extract || pig placenta;porcine placenta;swine placenta;swine placental extract;pig placenta extract | MS1500:pig=H | Made from pigs. Everything derived from them is prohibited.
+Porcine heparin || heparin porcine;porcine heparin sodium | MS1500:pig=H | Extracted from pig intestine. Everything derived from pigs is prohibited.
 
 @ Blood and prohibited animals | Prohibited by the source cited below.
-Blood || blood plasma;plasma protein;dried blood;blood powder;beef blood;bovine blood;bovine plasma;blood albumin;blood sausage;black pudding;blood meal;haemoglobin powder;hemoglobin powder | AHF=H,MS1500:blood=H | Blood and blood products are prohibited in any form and are najs (impure).
-Frog || frog legs;frog meat;turtle meat;turtle;crocodile meat;crocodile;alligator meat;alligator | MS1500:amphibious=H | Animals that live both on land and in water, such as frogs, turtles and crocodiles, are not halal under this standard.
-Dog, cat, bear and other predators || dog meat;bear meat;cat meat;monkey meat | MS1500:predator=H | Dogs, and animals with long pointed teeth or tusks that they use to kill, are prohibited.
-Donkey or mule meat || donkey meat;mule meat;donkey hide gelatin;ejiao | MS1500:other=H | Donkeys and mules are among the animals this standard lists as prohibited.
-Snake || snake meat;rat meat;scorpion | MS1500:pest=H | Pests and poisonous animals such as snakes, rats and scorpions are prohibited.
+Blood || dried blood;blood powder;beef blood;bovine blood;blood meal;animal blood;duck blood;chicken blood | AHF=H,MS1500:blood=H | Blood and blood products are prohibited in any form and are najs (impure).
+Blood plasma || plasma protein;bovine plasma;blood albumin;animal plasma;spray dried plasma;haemoglobin powder;hemoglobin powder;haemoglobin;hemoglobin;blood protein | AHF=H,MS1500:blood=H | Blood and blood products are prohibited in any form and are najs (impure).
+Blood sausage || black pudding;blood pudding;morcilla;boudin noir;blutwurst | AHF=H,MS1500:blood=H | Made with blood, which is prohibited in any form.
+Frog || frog legs;frog meat;toad;frog leg | MS1500:amphibious=H,AHF=H | Animals that live both on land and in water, such as frogs, are not halal under this standard.
+Turtle || turtle meat;turtle extract;turtle jelly;turtle shell;tortoise | MS1500:amphibious=H | MS 1500 names turtles among the animals of land and water that are not halal.
+Crocodile and alligator || crocodile meat;crocodile;alligator meat;alligator;crocodile extract;crocodile oil | MS1500:amphibious=H,AHF=H | Animals that live both on land and in water, such as crocodiles, are not halal under this standard.
+Dog || dog meat;dog fat | MS1500:pig=H | MS 1500 treats dogs, like pigs, as severe najs. They are prohibited.
+Bear, cat, monkey and other predators || bear meat;cat meat;monkey meat;bear bile;bear gall;tiger bone;elephant meat | MS1500:predator=H,AHF=H | Animals with long pointed teeth or tusks that they use to kill, such as tigers, bears, cats and monkeys, are prohibited.
+Birds of prey || eagle;owl;hawk;eagle meat;owl meat | MS1500:raptor=H,AHF=H | Birds of prey such as eagles and owls are prohibited.
+Donkey or mule meat || donkey meat;mule meat | MS1500:other=H | Donkeys and mules are among the animals this standard lists as prohibited.
+Donkey-hide gelatin || donkey hide gelatin;ejiao;colla corii asini;donkey skin gelatin | MS1500:other=H | Made from donkey skin. Donkeys are among the animals this standard lists as prohibited.
+Snake || snake meat;snake extract;snake oil;snake bile;snake wine | MS1500:pest=H,AHF=H | Poisonous animals and pests such as snakes are prohibited.
+Rat || rat meat;mouse meat;rodent | MS1500:pest=H | Pests such as rats are prohibited.
+Scorpion, centipede and cockroach || scorpion;centipede;cockroach;cockroach extract;scorpion extract;wasp | MS1500:pest=H,AHF=H | Pests and poisonous animals such as scorpions, centipedes and cockroaches are prohibited.
+Flies, lice and ants || fly larvae;black soldier fly;black soldier fly larvae;ant;ants;ant powder;ant extract;maggots | MS1500:repulsive=H,AHF=H | MS 1500 prohibits creatures considered repulsive, such as flies and lice, and the American Halal Foundation lists ants and flies as haram.
+Human hair and other human parts || human hair;l cysteine from human hair;l cysteine human hair;human placenta;human placenta extract;human collagen | MS1500:human=H,L_CHOC=H | Food must not contain human parts. An MUI fatwa prohibits L-cysteine made from human hair.
 
 @ Alcoholic drinks | This is an alcoholic drink (khamr). Intoxicants are prohibited, and food containing khamr is treated as najs.
-Wine || red wine;white wine;cooking wine;rice wine;shaoxing wine;shao hsing wine;shaohsing wine;marsala wine;marsala;port wine;sherry;sherry wine;champagne;prosecco;sparkling wine;vermouth;madeira wine;wine powder;wine extract;wine solids;burgundy wine;chablis wine;wine reduction;huangjiu;dealcoholized wine;dealcoholised wine | MS1500:khamr=H,AHF=H,L_KHAMR=H |
-Beer || lager;stout;beer extract;beer powder;ale;pilsner;pale ale | MS1500:khamr=H,AHF=H,L_KHAMR=H |
-Rum || dark rum;white rum;jamaican rum;rum extract | MS1500:khamr=H,L_VANILLA=H |
-Spirits and liqueurs || liquor;liqueur;brandy;cognac;whisky;whiskey;bourbon;scotch whisky;vodka;gin;tequila;kirsch;kirschwasser;amaretto;amaretto liqueur;grand marnier;cointreau;triple sec;kahlua;baileys;irish cream liqueur;coffee liqueur;orange liqueur;calvados;grappa;arak;ouzo;sambuca;schnapps;absinthe;armagnac;soju;baijiu | MS1500:khamr=H,L_KHAMR=H |
-Mirin and sake || mirin;hon mirin;aji mirin;sake;cooking sake;japanese rice wine;sweet rice wine | L_MIRIN=H,MS1500:khamr=H | Mirin and sake belong to the category of khamr. MUI does not certify them, or food made with them.
+Wine || red wine;white wine;rose wine;dry white wine;dry red wine;wine powder;wine extract;wine solids;burgundy wine;burgundy;chablis wine;chablis;wine reduction;chardonnay;merlot;cabernet sauvignon;wine concentrate;plum wine | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Cooking wine || chinese cooking wine;salted cooking wine;red cooking wine;white cooking wine | MS1500:khamr=H,AHF=H,L_KHAMR=H | Wine sold for cooking is still wine. Food containing khamr is treated as najs.
+Rice wine || shaoxing wine;shao hsing wine;shaohsing wine;shaoxing;huangjiu;makgeolli;cheongju;glutinous rice wine | MS1500:khamr=H,AHF=H |
+Fortified wine || port wine;sherry;sherry wine;marsala wine;marsala;vermouth;madeira wine;cooking sherry;dry sherry;sweet marsala wine | MS1500:khamr=H,AHF=H |
+Champagne and sparkling wine || champagne;prosecco;sparkling wine;cava | MS1500:khamr=H,AHF=H |
+Dealcoholised wine || dealcoholized wine;dealcoholised red wine;dealcoholized red wine;dealcoholized white wine;alcohol removed wine;non alcoholic wine | L_MIRIN=D | Made from real wine whose alcohol was removed afterwards. MUI does not certify products that imitate khamr.
+Beer || lager;stout;beer extract;beer powder;ale;pilsner;pale ale;porter beer;beer solids | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Hard cider and mead || hard cider;alcoholic cider;mead;perry;dry cider | MS1500:khamr=H,AHF=H |
+Rum || dark rum;white rum;jamaican rum;rum extract;spiced rum | MS1500:khamr=H,L_VANILLA=H,AHF=H |
+Brandy and cognac || brandy;cognac;armagnac;calvados;grappa;cherry brandy;apple brandy;brandy extract | MS1500:khamr=H,AHF=H |
+Whisky and bourbon || whisky;whiskey;bourbon;scotch whisky;scotch;bourbon whiskey;irish whiskey;rye whiskey | MS1500:khamr=H,AHF=H |
+Vodka || potato vodka;vodka spirit | MS1500:khamr=H,AHF=H |
+Gin || dry gin;london dry gin;sloe gin | MS1500:khamr=H,AHF=H |
+Tequila || mezcal | MS1500:khamr=H,AHF=H |
+Liqueurs || liqueur;amaretto liqueur;amaretto;grand marnier;cointreau;triple sec;kahlua;baileys;irish cream liqueur;coffee liqueur;orange liqueur;kirsch;kirschwasser;sambuca;schnapps;absinthe;chocolate liqueur;limoncello | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Other spirits || liquor;spirits;distilled spirits;arak;arrack;ouzo;soju;baijiu;shochu;toddy | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Mirin || hon mirin;aji mirin | L_MIRIN=H,MS1500:khamr=H | Mirin and sake belong to the category of khamr. MUI does not certify them, or food made with them.
+Sake || cooking sake;japanese rice wine;sweet rice wine;sake lees;sake kasu | L_MIRIN=H,MS1500:khamr=H,AHF=H | Mirin and sake belong to the category of khamr. MUI does not certify them, or food made with them.
 
 @ Animal ingredients that depend on source and slaughter | Halal only if it comes from a permitted animal slaughtered according to Islamic law. An ingredient list does not show this.
 Beef || beef meat;beef extract;beef powder;beef stock;beef broth;beef fat;ground beef;minced beef;beef protein;beef flavor;beef flavouring;beef bouillon;beef collagen;corned beef;beef liver;veal;beef bacon;beef pepperoni;beef sausage;beef jerky;hydrolyzed beef protein;beef bone broth;beef suet | MS1500:slaughter=D,AHF=D |
@@ -32,7 +69,8 @@ Lamb and mutton || lamb;mutton;lamb meat;lamb extract;lamb fat;goat meat;goat;sh
 Duck, goose and other poultry || duck;duck meat;duck fat;goose;goose fat;poultry;poultry meat;poultry fat;poultry broth;quail;foie gras;schmaltz | MS1500:slaughter=D,AHF=D |
 Meat || meat extract;meat powder;meat broth;meat stock;meat protein;sausage;sausages;pepperoni;salami;chorizo;hot dog;frankfurter;meatballs;pastrami;venison;bone broth;bone stock;demi glace;mechanically separated meat;mortadella;hydrolyzed animal protein;animal protein | MS1500:slaughter=D | The animal is not named, so it could be pork or an animal not slaughtered according to Islamic law.
 Animal fat || tallow;beef tallow;mutton tallow;suet;animal fats;dripping;beef dripping;animal shortening;edible tallow;rendered fat;animal oil;tallow oleo | MS1500:slaughter=D,AHF=D | Animal fat is halal only from a permitted animal slaughtered according to Islamic law. Unnamed animal fat may also be pig fat.
-Gelatin | E441 | gelatine;gelatin powder;gelatine powder;edible gelatin;hydrolyzed gelatin;hydrolysed gelatine;gelatin hydrolysate;bovine gelatin;beef gelatin;gelatin beef;gelatin bovine;gelling agent gelatin | MUIS=D,L_GELATIN=D,AHF=D | Gelatin is made from animal skin and bones, very often from pigs. Bovine gelatin still depends on halal slaughter.
+Gelatin | E441 | gelatine;gelatin powder;gelatine powder;edible gelatin;hydrolyzed gelatin;hydrolysed gelatine;gelatin hydrolysate;gelling agent gelatin | MUIS=D,L_GELATIN=D,AHF=D | Avoid it unless the product is halal certified. Gelatin is made from animal skin and bones, very often from pigs, and this label does not name the animal.
+Bovine gelatin || beef gelatin;bovine gelatine;beef gelatine;gelatin beef;gelatin bovine;halal beef gelatin | MS1500:slaughter=D,L_GELATIN=D | Not from pigs, but halal only if the cattle were slaughtered according to Islamic law. An ingredient list does not show this.
 Fish gelatin || fish gelatine;gelatin fish;marine gelatin;fish collagen;marine collagen;collagen fish | MS1500:aquatic=A,L_GELATIN=A | Fish does not need ritual slaughter, so gelatin made only from fish avoids the usual concern.
 Collagen || collagen peptides;hydrolyzed collagen;collagen casing;bovine collagen;collagen hydrolysate;collagen protein;beef collagen casing | L_GELATIN=D | Collagen comes from animal skin, bone and cartilage, including pigs. Its extraction may also use pig enzymes such as pepsin.
 Edible bone phosphate | E542 | bone phosphate;bone meal;bone ash;bone char;bone charcoal | MUIS=D,SMIIC24=D | Made from animal bones, so it depends on the animal and how it was slaughtered.
@@ -79,6 +117,7 @@ Beeswax | E901 | bees wax;white beeswax;yellow beeswax;cera alba;beeswax white a
 Honey || pure honey;honey powder;raw honey;clover honey;dried honey;wildflower honey;honey solids | AHF=A,L_HONEY=A | Pure honey is halal.
 Royal jelly and propolis || royal jelly;propolis;bee pollen;propolis extract | L_BEE=A | MUI's fatwa commission ruled bee products such as royal jelly, propolis and bee pollen halal.
 L-cysteine | E920 | cysteine;l cysteine;l cysteine hydrochloride;cysteine hydrochloride;l cysteine hcl;l cysteine monohydrochloride;l cystine;cystine;e921 | MUIS=D,SMIIC24=D,L_CHOC=D | Dough conditioner made from human hair, feathers, animal hair or fermentation. The human-hair form is haram under an MUI fatwa.
+Edible insects || cricket;crickets;cricket flour;cricket powder;acheta domesticus;house cricket;mealworm;mealworms;mealworm powder;tenebrio molitor;insect protein;insect powder;insects | AHF=H,MUI_CRICKET=A | The American Halal Foundation lists insects as haram, while Indonesia's MUI allows crickets in Fatwa 139/2000. The authorities disagree.
 Locust || grasshopper;grasshoppers;locusts | BPJPH:b8=A | Fresh or dried grasshopper is on the exempt list.
 
 @ Fats, emulsifiers and stabilisers | These are made from fatty acids or glycerol, which can come from plant oil or animal fat, including pig fat. Look for "vegetable origin" or a halal logo.
@@ -152,7 +191,7 @@ Chocolate || dark chocolate;milk chocolate;white chocolate;semisweet chocolate;s
 
 @ Vinegar and acids | Made by fermentation or from wine or whey, so the source or growth medium matters.
 Vinegar || white vinegar;spirit vinegar;alcohol vinegar;distilled vinegar;distilled white vinegar;vinegar powder;rice vinegar;apple cider vinegar;cider vinegar;coconut vinegar;cane vinegar;date vinegar;fruit vinegar;grain vinegar;white distilled vinegar;dried vinegar;cultured vinegar;buffered vinegar;apple vinegar | DAR=A,L_VINEGAR=A,AHF=C | Vinegar is halal by consensus once it has fully turned from alcohol. The American Halal Foundation still advises that no alcohol be used to make it.
-Wine vinegar || red wine vinegar;white wine vinegar;balsamic vinegar;balsamic vinegar of modena;champagne vinegar;sherry vinegar;balsamic glaze;grape vinegar | DAR=A,L_VINEGAR=A,IQA=D,AHF=D | Egypt's Dar al-Ifta and Indonesia's MUI allow vinegar made from wine. Other scholars forbid it when the wine is deliberately converted, so it stays doubtful.
+Wine vinegar || rice wine vinegar;champagne vinegar;red wine vinegar;white wine vinegar;balsamic vinegar;balsamic vinegar of modena;champagne vinegar;sherry vinegar;balsamic glaze;grape vinegar | DAR=A,L_VINEGAR=A,IQA=D,AHF=D | Egypt's Dar al-Ifta and Indonesia's MUI allow vinegar made from wine. Other scholars forbid it when the wine is deliberately converted, so it stays doubtful.
 Malt vinegar || barley malt vinegar;malt vinegar powder | AHF=D,DAR=A | Made from ale. The American Halal Foundation says it is typically not halal, while Dar al-Ifta permits all vinegar.
 Acetic acid | E260 | glacial acetic acid;ethanoic acid;acidity regulator acetic acid | MUIS=D,BPJPH:f36=A | Synthetic acetic acid is exempt in Indonesia, but it can also be made by fermenting alcohol, so MUIS marks it doubtful.
 Lactic acid | E270 | l lactic acid;dl lactic acid | MUIS=D,SMIIC24=D | Made by bacterial fermentation, sometimes using whey.
@@ -209,14 +248,14 @@ Potassium propionate | E283 | | MUIS=D,SMIIC24=D |
 Riboflavin | E101 | vitamin b2;riboflavine;lactoflavin;riboflavin 5 phosphate;riboflavin 5 phosphate sodium;vitamin b2 riboflavin;riboflavin vitamin b2 | MUIS=D,SMIIC24=D,L_SNACKS=D | Often produced by fermentation, so it depends on the growth medium.
 Thiamine || vitamin b1;thiamin;thiamine mononitrate;thiamin mononitrate;thiamine hydrochloride;thiamin hydrochloride;thiamine mononitrate vitamin b1;thiamin mononitrate vitamin b1;vitamin b1 thiamin mononitrate | L_SNACKS=D,L_VITAMIN=D | LPPOM says this vitamin is non-halal if produced with microbes on non-halal media.
 Folic acid || folate;vitamin b9;folic acid vitamin b9;l methylfolate | L_SNACKS=D,L_VITAMIN=D | LPPOM says this vitamin is non-halal if produced with microbes on non-halal media.
-Niacin | E375 | vitamin b3;nicotinamide;niacinamide;nicotinic acid;niacinamide vitamin b3;niacin vitamin b3 | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
-Vitamin B6 || pyridoxine;pyridoxine hydrochloride;pyridoxin hydrochloride;pyridoxine hydrochloride vitamin b6;vitamin b6 pyridoxine hydrochloride | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Niacin | E375 | vitamin b3;nicotinamide;niacinamide;nicotinic acid;niacinamide vitamin b3;niacin vitamin b3 | L_CEREAL=D,L_VITAMIN=D | LPPOM says vitamins in general can come from animals but names no animal source for this one. It asks for a check of the growth medium when microbes make it, and of any gelatin coating.
+Vitamin B6 || pyridoxine;pyridoxine hydrochloride;pyridoxin hydrochloride;pyridoxine hydrochloride vitamin b6;vitamin b6 pyridoxine hydrochloride | L_CEREAL=D,L_VITAMIN=D | LPPOM says vitamins in general can come from animals but names no animal source for this one. It asks for a check of the growth medium when microbes make it, and of any gelatin coating.
 Vitamin B12 || cobalamin;cyanocobalamin;methylcobalamin;vitamin b12 cyanocobalamin;cyanocobalamin vitamin b12 | L_CEREAL=D,L_VITAMIN=D | Produced by microbes, so it depends on the growth medium.
-Biotin || vitamin b7;vitamin h | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
-Pantothenic acid || vitamin b5;calcium pantothenate;d calcium pantothenate;calcium d pantothenate;pantothenate | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Biotin || vitamin b7;vitamin h | L_CEREAL=D,L_VITAMIN=D | LPPOM says vitamins in general can come from animals but names no animal source for this one. It asks for a check of the growth medium when microbes make it, and of any gelatin coating.
+Pantothenic acid || vitamin b5;calcium pantothenate;d calcium pantothenate;calcium d pantothenate;pantothenate | L_CEREAL=D,L_VITAMIN=D | LPPOM says vitamins in general can come from animals but names no animal source for this one. It asks for a check of the growth medium when microbes make it, and of any gelatin coating.
 Vitamin A || retinol;retinyl palmitate;vitamin a palmitate;retinyl acetate;vitamin a acetate;vitamin a retinyl palmitate | AHF=D,L_CEREAL=D | May come from animals, and is often stabilised with gelatin.
 Vitamin D || vitamin d3;cholecalciferol;vitamin d2;ergocalciferol;vitamin d3 cholecalciferol;cholecalciferol vitamin d3 | AHF=D,L_CEREAL=D | Vitamin D3 often comes from sheep wool grease or fish oil and may be stabilised with gelatin.
-Vitamin K || vitamin k1;phytonadione;phylloquinone;vitamin k2;menaquinone | L_CEREAL=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Vitamin K || vitamin k1;phytonadione;phylloquinone;vitamin k2;menaquinone | L_CEREAL=D | LPPOM says vitamins in general can come from animals but names no animal source for this one. It asks for a check of the growth medium when microbes make it, and of any gelatin coating.
 Vitamins || vitamin;multivitamin;vitamin premix;vitamins and minerals;vitamin mix;vitamin blend;b vitamins;added vitamins | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
 Potassium nitrate | E252 | saltpetre;saltpeter;salt petre | MUIS=D | MUIS marks this doubtful. The Indonesian decree lists the same substance under a different E-number (E249), so it is not relied on here.
 

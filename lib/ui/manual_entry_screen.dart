@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/parser.dart';
+import '../l10n/strings.dart';
 import 'review_screen.dart';
 import 'services.dart';
 
@@ -32,7 +33,7 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
   void _continue() {
     final label = IngredientParser(widget.services.catalog).parse(_text.text);
     if (label.ingredients.isEmpty) {
-      setState(() => _error = 'Enter at least one ingredient.');
+      setState(() => _error = Strings.of(context).enterEmpty);
       return;
     }
     Navigator.of(context).push(
@@ -48,8 +49,9 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = Strings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Enter ingredients')),
+      appBar: AppBar(title: Text(strings.enterTitle)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -65,19 +67,17 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
                   maxLength: 5000,
                   textAlignVertical: TextAlignVertical.top,
                   keyboardType: TextInputType.multiline,
-                  onChanged: (_) {
-                    if (_error != null) setState(() => _error = null);
-                  },
+                  // Ingredient names are in English in either language.
+                  textDirection: _text.text.isEmpty ? null : TextDirection.ltr,
+                  onChanged: (_) => setState(() => _error = null),
                   decoration: InputDecoration(
-                    hintText:
-                        'Type or paste the list.\n'
-                        'Example: sugar, gelatin, E471',
+                    hintText: strings.enterHint,
                     errorText: _error,
                   ),
                 ),
               ),
               const SizedBox(height: 12),
-              FilledButton(onPressed: _continue, child: const Text('Continue')),
+              FilledButton(onPressed: _continue, child: Text(strings.next)),
             ],
           ),
         ),

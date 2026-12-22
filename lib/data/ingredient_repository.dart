@@ -17,13 +17,45 @@ class IngredientRepository {
   /// Learned ids start above every built-in id.
   static const _learnedOffset = 1000000;
 
+  static const learnedVersion = 2;
+
   static Future<void> createLearnedSchema(Database db, int version) =>
-      db.execute('''
+      upgradeLearnedSchema(db, 0, version);
+
+  static Future<void> upgradeLearnedSchema(
+    Database db,
+    int from,
+    int to,
+  ) async {
+    if (from < 1 && to >= 1) {
+      await db.execute('''
         CREATE TABLE learned(
           id INTEGER PRIMARY KEY AUTOINCREMENT, alias TEXT NOT NULL UNIQUE,
           name TEXT NOT NULL, ingredient_name TEXT, decree_locator TEXT,
           identity_url TEXT NOT NULL, verified_on TEXT NOT NULL)
       ''');
+    }
+    if (from < 2 && to >= 2) {
+      await db.execute(
+        'CREATE TABLE setting(key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+      );
+    }
+  }
+
+  /// The language chosen in the app, or null to follow the phone.
+  Future<String?> language() async {
+    final rows = await _learned.query(
+      'setting',
+      where: 'key = ?',
+      whereArgs: ['language'],
+    );
+    return rows.isEmpty ? null : rows.first['value']! as String;
+  }
+
+  Future<void> saveLanguage(String code) => _learned.insert('setting', {
+    'key': 'language',
+    'value': code,
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   Future<IngredientCatalog> loadCatalog() async {
     final evidence = <int, List<Evidence>>{};
@@ -57,6 +89,7 @@ class IngredientRepository {
           verifiedOn: row['verified_on']! as String,
           compound: CompoundKind.values[row['compound']! as int],
           refinesId: row['refines_id'] as int?,
+          concern: Concern.parse(row['concern'] as String?),
           evidence: evidence[row['id']] ?? const [],
         ),
     ];
@@ -153,6 +186,7 @@ class IngredientRepository {
         category: base.category,
         verifiedOn: verifiedOn,
         learned: true,
+        concern: base.concern,
         evidence: [...base.evidence, identity],
       );
     }

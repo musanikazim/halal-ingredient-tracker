@@ -51,6 +51,21 @@ void main() {
     );
   });
 
+  test('low risk is never given where a source says haram', () async {
+    final low = [
+      for (final c in Concern.values)
+        if (c.risk == Risk.low) "'${c.name}'",
+    ].join(',');
+    expect(
+      await names('''
+        SELECT i.name FROM ingredient i
+        JOIN evidence e ON e.ingredient_id = i.id
+        WHERE i.concern IN ($low) AND (e.position LIKE '%haram%'
+          OR e.position LIKE '%non-halal%')'''),
+      isEmpty,
+    );
+  });
+
   test('texts, dates and links are filled in', () async {
     expect(
       await names('''

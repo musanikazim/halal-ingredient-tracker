@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/models.dart';
+import '../l10n/strings.dart';
+import 'browse_screen.dart';
 import 'camera_screen.dart';
 import 'manual_entry_screen.dart';
 import 'services.dart';
@@ -11,21 +13,26 @@ class HomeScreen extends StatelessWidget {
 
   final Services services;
 
-  static const _meanings = {
-    HalalStatus.halal: 'Permitted by the sources cited',
-    HalalStatus.haram: 'Forbidden',
-    HalalStatus.mashbooh: 'Doubtful: depends on the source or process',
-    HalalStatus.unknown: 'No reliable ruling found',
-  };
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final strings = Strings.of(context);
     void open(Widget screen) => Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => screen));
 
     return Scaffold(
+      appBar: AppBar(
+        actions: [
+          TextButton.icon(
+            onPressed: () =>
+                services.language.value = strings.isUrdu ? 'en' : 'ur',
+            icon: const Icon(Icons.language),
+            label: Text(strings.otherLanguage),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -36,50 +43,53 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Halal Ingredient Checker',
+                    strings.appName,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    'Check the ingredients on a food label. Works offline.',
-                    style: theme.textTheme.bodyLarge,
-                  ),
+                  Text(strings.tagline, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 32),
                   FilledButton.icon(
                     onPressed: () => open(CameraScreen(services: services)),
                     icon: const Icon(Icons.photo_camera_outlined),
-                    label: const Text('Scan ingredients'),
+                    label: Text(strings.scan),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () =>
                         open(ManualEntryScreen(services: services)),
                     icon: const Icon(Icons.edit_outlined),
-                    label: const Text('Enter manually'),
+                    label: Text(strings.enterManually),
                   ),
-                  const SizedBox(height: 40),
-                  for (final MapEntry(:key, :value) in _meanings.entries)
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => open(BrowseScreen(services: services)),
+                    icon: const Icon(Icons.list),
+                    label: Text(strings.browse),
+                  ),
+                  const SizedBox(height: 32),
+                  for (final status in HalalStatus.values)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Row(
                         children: [
                           Icon(
-                            StatusStyle.of(context, key).icon,
-                            color: StatusStyle.of(context, key).foreground,
+                            StatusStyle.of(context, status).icon,
+                            color: StatusStyle.of(context, status).foreground,
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text.rich(
                               TextSpan(
-                                text: '${key.label}  ',
+                                text: '${strings.status(status)}  ',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                 ),
                                 children: [
                                   TextSpan(
-                                    text: value,
+                                    text: strings.statusMeaning(status),
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -93,8 +103,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   const SizedBox(height: 24),
                   Text(
-                    'This app checks ingredient names. It does not certify '
-                    'products and it is not a fatwa.',
+                    strings.notCertification,
                     style: theme.textTheme.bodySmall,
                   ),
                 ],

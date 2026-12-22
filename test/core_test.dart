@@ -138,7 +138,10 @@ void main() {
 
   group('rulings', () {
     test('haram', () {
-      for (final n in ['pork', 'lard', 'wine', 'beer', 'rum', 'blood']) {
+      for (final n in [
+        'pork', 'lard', 'wine', 'beer', 'rum', 'blood', 'whisky', 'vodka',
+        'porcine plasma', 'black pudding', 'pork stock', 'human hair', //
+      ]) {
         expect(status(n), HalalStatus.haram, reason: n);
       }
     });
@@ -167,6 +170,94 @@ void main() {
         expect(result.status, HalalStatus.mashbooh, reason: n);
         expect(result.explanation, contains('shown as Mashbooh'), reason: n);
       }
+    });
+  });
+
+  group('risk', () {
+    Risk? risk(String name) => catalog.classify(name).risk;
+
+    test('high when the ingredient itself may be haram', () {
+      for (final n in [
+        'gelatin', 'E471', 'rennet', 'glycerin', 'beef', 'carmine',
+        'cheese', 'flavouring', 'wine vinegar', 'bovine gelatin', //
+      ]) {
+        expect(risk(n), Risk.high, reason: n);
+      }
+    });
+
+    test('vinegar made from wine is doubtful, not wine', () {
+      for (final n in ['wine vinegar', 'rice wine vinegar']) {
+        expect(catalog.classify(n).status, HalalStatus.mashbooh, reason: n);
+      }
+      expect(catalog.classify('chocolate liquor').status, HalalStatus.halal);
+    });
+
+    test('low when only the process is in doubt', () {
+      for (final n in [
+        'sugar', 'wheat flour', 'vegetable oil', 'baking soda',
+        'citric acid', 'tartrazine', 'maltodextrin', //
+      ]) {
+        expect(risk(n), Risk.low, reason: n);
+      }
+    });
+
+    test('only Mashbooh has a risk', () {
+      for (final n in ['water', 'lard', 'glorbium', 'vanillin']) {
+        expect(risk(n), isNull, reason: n);
+      }
+    });
+
+    test('a product takes its worst risk', () {
+      Risk? product(List<String> names) => catalog.assess(names).risk;
+      expect(product(['water', 'sugar']), Risk.low);
+      expect(product(['sugar', 'gelatin']), Risk.high);
+      expect(product(['sugar', 'gelatin', 'glorbium']), Risk.high);
+      // An unknown ingredient could be anything.
+      expect(product(['sugar', 'glorbium']), isNull);
+      expect(product(['sugar', 'lard']), isNull);
+      expect(product(['water']), isNull);
+    });
+
+    test('the gelatin warning is direct', () {
+      expect(
+        catalog.classify('E441').explanation,
+        allOf(startsWith('Avoid it unless'), contains('pigs')),
+      );
+      expect(
+        catalog.classify('beef gelatin').explanation,
+        startsWith('Not from pigs'),
+      );
+    });
+  });
+
+  group('browse', () {
+    List<String> names(String query, {HalalStatus? status, Risk? risk}) => [
+      for (final r in catalog.browse(query: query, status: status, risk: risk))
+        r.name,
+    ];
+
+    test('finds names, other names and E-numbers', () {
+      expect(names('e441'), ['Gelatin']);
+      expect(names('baking soda'), contains('Sodium bicarbonate'));
+      expect(names('whisk'), contains('Whisky and bourbon'));
+      expect(names('zzzz'), isEmpty);
+    });
+
+    test('filters, and lists everything exactly once', () {
+      final all = names('');
+      expect(all, hasLength(catalog.length));
+      expect(all.toSet(), hasLength(all.length));
+      final split =
+          names('', status: HalalStatus.halal).length +
+          names('', status: HalalStatus.haram).length +
+          names('', status: HalalStatus.unknown).length +
+          names('', risk: Risk.high).length +
+          names('', risk: Risk.low).length;
+      expect(split, all.length);
+      expect(names('gelatin', status: HalalStatus.haram), [
+        'Donkey-hide gelatin',
+        'Pork gelatin',
+      ]);
     });
   });
 

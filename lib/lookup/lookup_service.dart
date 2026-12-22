@@ -16,14 +16,23 @@ enum LookupOutcome {
   /// The substance is identified, but no authority here rules on it.
   noRuling,
 
-  /// The sources disagree, or only one of them knows the name.
-  unverified,
+  /// PubChem does not confirm what Wikidata says.
+  unconfirmed,
 
-  /// Neither source knows the name.
+  /// The name can mean more than one substance.
+  ambiguous,
+
+  /// No source knows the name.
   notFound,
 
-  /// No network, a timeout or a server problem.
-  unavailable,
+  /// No network connection.
+  offline,
+
+  /// A server is slow or reports a problem.
+  busy;
+
+  /// The lookup did not finish, so it can be tried again.
+  bool get failed => this == offline || this == busy;
 }
 
 class Article {
@@ -35,15 +44,17 @@ class Article {
 class LookupResult {
   const LookupResult(
     this.input,
-    this.outcome,
-    this.message, {
+    this.outcome, {
+    this.identity,
     this.record,
     this.articles = const [],
   });
 
   final String input;
   final LookupOutcome outcome;
-  final String message;
+
+  /// What the name was identified as.
+  final String? identity;
   final IngredientRecord? record;
 
   /// Articles by LPPOM's halal auditors that mention the ingredient. These are
@@ -83,34 +94,23 @@ class LookupService {
       final identities = await _wikidata(name);
       final articles = await _articles(name);
       if (identities.isEmpty) {
-        return LookupResult(
-          input,
-          LookupOutcome.notFound,
-          'No source identifies this name. It stays Unknown.',
-          articles: articles,
-        );
+        return LookupResult(input, LookupOutcome.notFound, articles: articles);
       }
       if (identities.length > 1) {
-        return LookupResult(
-          input,
-          LookupOutcome.unverified,
-          'This name can mean more than one substance. It stays Unknown.',
-          articles: articles,
-        );
+        return LookupResult(input, LookupOutcome.ambiguous, articles: articles);
       }
       final identity = identities.single;
       if (!await _confirmedByPubChem(name, identity)) {
         return LookupResult(
           input,
-          LookupOutcome.unverified,
-          'Wikidata lists it as "${identity.label}", but PubChem does not '
-          'confirm this. It stays Unknown.',
+          LookupOutcome.unconfirmed,
+          identity: identity.label,
           articles: articles,
         );
       }
       return await _rule(input, identity, catalog, articles);
     } on _Unavailable catch (e) {
-      return LookupResult(input, LookupOutcome.unavailable, e.message);
+      return LookupResult(input, e.outcome);
     }
   }
 
@@ -139,8 +139,7 @@ class LookupService {
       return LookupResult(
         input,
         LookupOutcome.noRuling,
-        'Identified as ${identity.label}, but none of the halal authorities '
-        'used by this app rules on it. It stays Unknown.',
+        identity: identity.label,
         articles: articles,
       );
     }
@@ -155,7 +154,7 @@ class LookupService {
     return LookupResult(
       input,
       LookupOutcome.verified,
-      'Identified as ${identity.label} and saved for offline use.',
+      identity: identity.label,
       record: record,
       articles: articles,
     );
@@ -308,23 +307,23 @@ class LookupService {
       try {
         response = await _client.get(uri, headers: _headers).timeout(_timeout);
       } on TimeoutException {
-        throw const _Unavailable('The lookup took too long. Try again later.');
+        throw const _Unavailable(LookupOutcome.busy);
       } on SocketException {
-        throw const _Unavailable('No internet connection.');
+        throw const _Unavailable(LookupOutcome.offline);
       } on http.ClientException {
-        throw const _Unavailable('No internet connection.');
+        throw const _Unavailable(LookupOutcome.offline);
       }
       if (response.statusCode == 404) return null;
       if (response.statusCode == 200) {
         try {
           return jsonDecode(utf8.decode(response.bodyBytes));
         } on FormatException {
-          throw const _Unavailable('A source sent an unreadable answer.');
+          throw const _Unavailable(LookupOutcome.busy);
         }
       }
       final busy = response.statusCode == 429 || response.statusCode == 503;
       if (!busy || attempt > 0) {
-        throw const _Unavailable('A source is busy. Try again later.');
+        throw const _Unavailable(LookupOutcome.busy);
       }
       await Future<void>.delayed(retryDelay);
     }
@@ -348,6 +347,6 @@ class _Identity {
 }
 
 class _Unavailable implements Exception {
-  const _Unavailable(this.message);
-  final String message;
+  const _Unavailable(this.outcome);
+  final LookupOutcome outcome;
 }

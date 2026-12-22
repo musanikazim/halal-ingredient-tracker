@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/parser.dart';
+import '../l10n/strings.dart';
 import 'manual_entry_screen.dart';
 import 'results_screen.dart';
 import 'services.dart';
@@ -66,9 +67,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
           row.text.trim(),
     ];
     if (names.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add at least one ingredient first.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(Strings.of(context).addFirst)));
       return;
     }
     Navigator.of(context).push(
@@ -81,14 +82,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = Strings.of(context);
     final ignored = widget.label.ignored;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Review ingredients'),
+        title: Text(strings.reviewTitle),
         actions: [
           if (widget.scanned)
             IconButton(
-              tooltip: 'Edit the scanned text',
+              tooltip: strings.editText,
               icon: const Icon(Icons.notes),
               onPressed: () => Navigator.of(context).pushReplacement(
                 MaterialPageRoute<void>(
@@ -106,14 +108,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 16),
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(right: 8, bottom: 8),
-                    child: Text(
-                      'Compare this list with the label. Correct anything '
-                      'that is wrong or missing.',
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: 8,
+                      bottom: 8,
                     ),
+                    child: Text(strings.reviewHelp),
                   ),
                   for (final (i, row) in _rows.indexed)
                     Padding(
@@ -128,6 +130,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                                   row.text.isEmpty && i == _rows.length - 1
                                   ? _newRowFocus
                                   : null,
+                              // Ingredient names are in English in either
+                              // language.
+                              textDirection: TextDirection.ltr,
                               minLines: 1,
                               maxLines: 3,
                               textInputAction: TextInputAction.done,
@@ -135,7 +140,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                             ),
                           ),
                           IconButton(
-                            tooltip: 'Remove',
+                            tooltip: strings.remove,
                             icon: const Icon(Icons.close),
                             onPressed: () => _remove(row),
                           ),
@@ -143,19 +148,18 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       ),
                     ),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: _add,
                       icon: const Icon(Icons.add),
-                      label: const Text('Add ingredient'),
+                      label: Text(strings.add),
                     ),
                   ),
                   if (ignored.isNotEmpty)
                     Padding(
-                      padding: const EdgeInsets.only(top: 8, right: 8),
+                      padding: const EdgeInsetsDirectional.only(top: 8, end: 8),
                       child: Text(
-                        'Not checked, because it comes after the ingredient '
-                        'list:\n$ignored',
+                        '${strings.ignored}\n$ignored',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
@@ -168,7 +172,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _check,
-                  child: const Text('Check ingredients'),
+                  child: Text(strings.check),
                 ),
               ),
             ),

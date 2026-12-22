@@ -1,0 +1,21 @@
+# Why each Mashbooh ingredient is doubtful: reason | risk | ingredients (;)
+#
+# High: the ingredient itself may be, or may contain, pig, unslaughtered animal
+# material or khamr, or an authority used here calls it haram.
+# Low: the sources only question how it was made (microbes, enzymes, solvents,
+# carriers), or list it as doubtful without naming a haram source.
+#
+# An ingredient cleared by one source, with only a condition or the general
+# OIC/SMIIC 24 mark against it, is Low automatically. The build stops if any
+# other Mashbooh ingredient is missing here. See docs/DATABASE.md.
+gelatin | high | Gelatin; Marshmallow
+slaughter | high | Beef; Chicken; Turkey; Lamb and mutton; Duck, goose and other poultry; Meat; Animal fat; Liver and organ meats; Bovine gelatin
+animal | high | Collagen; Glycine; Edible bone phosphate; Elastin and keratin; L-cysteine; Pepsin; Lipase; Enzymes; Mono- and diglycerides; Esters of mono- and diglycerides; Sucrose esters of fatty acids; Sucroglycerides; Polyglycerol esters of fatty acids; Polyglycerol polyricinoleate; Propylene glycol esters of fatty acids; Thermally oxidised soya bean oil with mono- and diglycerides; Sodium stearoyl lactylate; Calcium stearoyl lactylate; Stearyl tartrate; Sorbitan monostearate; Sorbitan tristearate; Sorbitan monolaurate; Sorbitan monooleate; Sorbitan monopalmitate; Polyoxyethylene (8) stearate; Polyoxyethylene (40) stearate; Polysorbate 20; Polysorbate 80; Polysorbate 40; Polysorbate 60; Polysorbate 65; Salts of fatty acids; Magnesium stearate; Stearic acid; Glycerol; Triacetin; Lecithin; Ammonium phosphatides; Glycerol esters of wood rosin; Shortening; Emulsifier; Propylene glycol; Ascorbyl palmitate; Vitamin A; Vitamin D; Vitamins; L-leucine; Disodium inosinate; Inosinic acid; Dipotassium inosinate; Calcium inosinate; Calcium ribonucleotides; Disodium ribonucleotides; Vegetable carbon; Calcium carbonate
+rennet | high | Rennet; Cheese; Whey; Lactose; Casein; Sodium caseinate; Lactitol
+khamr | high | Alcohol; Dealcoholised wine; Rum flavouring; Vanilla extract; Wine vinegar; Malt vinegar; Brewer's yeast; Tartaric acid; Sodium tartrate; Cream of tartar; Potassium sodium tartrate; Metatartaric acid; Calcium tartrate
+disputed | high | Carmine; Shellac; Edible insects
+mixture | high | Flavouring; Chocolate; Margarine; Whipped topping and creamer; Ice cream; Oyster sauce; Soy sauce
+fermentation | low | Monosodium glutamate; Glutamic acid; Monopotassium glutamate; Calcium glutamate; Monoammonium glutamate; Magnesium diglutamate; Disodium guanylate; Yeast extract; Xanthan gum; Acetic acid; Lactic acid; Sodium lactate; Potassium lactate; Calcium lactate; Ammonium lactate; Magnesium lactate; Citric acid; Sodium citrate; Potassium citrate; Calcium citrate; Triammonium citrate; Ferric ammonium citrate; Triethyl citrate; Fumaric acid; Sodium fumarate; Potassium fumarate; Calcium fumarate; Glucono delta-lactone; Ascorbic acid; Sodium ascorbate; Calcium ascorbate; Potassium ascorbate; Erythorbic acid; Sodium erythorbate; Nisin; Natamycin; Riboflavin; Thiamine; Folic acid; Niacin; Vitamin B6; Vitamin B12; Biotin; Pantothenic acid; Vitamin K; Aspartame
+enzyme | low | Invertase; Hydrolysed vegetable protein; Maltodextrin; Glucose syrup; Dextrose and fructose; Enzyme-treated starch; Hydrogenated glucose syrup; Sorbitol; Isomalt; Polydextrose; Beta-cyclodextrin
+carrier | low | Chlorophyll; Copper chlorophyll; Beta-carotene; Annatto; Paprika extract; Lycopene; Beta-apo-8'-carotenal; Ethyl ester of beta-apo-8'-carotenoic acid; Lutein; Xanthophylls; Canthaxanthin; Anthocyanins; Alpha-tocopherol; BHA; BHT; Propionic acid; Potassium propionate
+listed | low | Lysozyme; Beeswax; Sucrose acetate isobutyrate; Succinic acid; Potassium malate; Sodium malate; Calcium malate; Gamma-tocopherol; Delta-tocopherol; TBHQ; Sodium propionate; Calcium propionate; Potassium nitrate; Mannitol; Xylitol; Acesulfame K; Sucralose; Cyclamate; Caramel colour; Amaranth colour; Potassium sorbate; Sodium gluconate; Potassium gluconate; Calcium gluconate; Ferrous gluconate; Calcium polyphosphates; Baking powder

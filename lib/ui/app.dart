@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/strings.dart';
 import 'home_screen.dart';
 import 'services.dart';
 import 'theme.dart';
@@ -17,36 +18,56 @@ class _HalalCheckerAppState extends State<HalalCheckerApp> {
   late Future<Services> _services = widget.load();
 
   @override
+  Widget build(BuildContext context) => FutureBuilder<Services>(
+    future: _services,
+    builder: (context, snapshot) {
+      final services = snapshot.data;
+      if (services == null) return _app(null, _Opening(snapshot, _retry));
+      return ValueListenableBuilder(
+        valueListenable: services.language,
+        builder: (_, code, _) => _app(code, HomeScreen(services: services)),
+      );
+    },
+  );
+
+  void _retry() => setState(() {
+    _services = widget.load();
+  });
+
+  Widget _app(String? language, Widget home) => MaterialApp(
+    onGenerateTitle: (context) => Strings.of(context).appName,
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(Brightness.light),
+    darkTheme: buildTheme(Brightness.dark),
+    locale: language == null ? null : Locale(language),
+    supportedLocales: Strings.locales,
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: home,
+  );
+}
+
+/// Shown until the database is open.
+class _Opening extends StatelessWidget {
+  const _Opening(this.snapshot, this.onRetry);
+
+  final AsyncSnapshot<Services> snapshot;
+  final VoidCallback onRetry;
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Halal Ingredient Checker',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      home: FutureBuilder<Services>(
-        future: _services,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) return HomeScreen(services: snapshot.data!);
-          if (snapshot.hasError) {
-            return Scaffold(
-              body: MessageView(
-                icon: Icons.error_outline,
-                title: 'The ingredient database could not be opened',
-                message:
-                    'Free some storage space, then try again. If that '
-                    'does not help, reinstall the app.',
-                action: 'Try again',
-                onAction: () => setState(() {
-                  _services = widget.load();
-                }),
-              ),
-            );
-          }
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        },
-      ),
+    final strings = Strings.of(context);
+    final failed =
+        snapshot.hasError && snapshot.connectionState == ConnectionState.done;
+    return Scaffold(
+      body: failed
+          ? MessageView(
+              icon: Icons.error_outline,
+              title: strings.databaseErrorTitle,
+              message: strings.databaseError,
+              action: strings.tryAgain,
+              onAction: onRetry,
+            )
+          : const Center(child: CircularProgressIndicator()),
     );
   }
 }

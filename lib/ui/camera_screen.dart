@@ -4,11 +4,14 @@ import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/parser.dart';
+import '../l10n/strings.dart';
 import '../ocr/ocr_service.dart';
 import 'app.dart';
 import 'manual_entry_screen.dart';
 import 'review_screen.dart';
 import 'services.dart';
+
+enum _Problem { denied, failed }
 
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key, required this.services});
@@ -22,7 +25,7 @@ class CameraScreen extends StatefulWidget {
 class _CameraScreenState extends State<CameraScreen>
     with WidgetsBindingObserver {
   CameraController? _camera;
-  String? _problem;
+  _Problem? _problem;
   bool _opening = false;
   bool _reading = false;
   bool _light = false;
@@ -90,10 +93,8 @@ class _CameraScreenState extends State<CameraScreen>
       if (!mounted) return;
       setState(
         () => _problem = e.code.startsWith('CameraAccess')
-            ? 'Camera access is off. Allow it for this app in your phone\'s '
-                  'settings, or enter the ingredients manually.'
-            : 'The camera could not start. You can enter the ingredients '
-                  'manually.',
+            ? _Problem.denied
+            : _Problem.failed,
       );
     } finally {
       _opening = false;
@@ -107,15 +108,15 @@ class _CameraScreenState extends State<CameraScreen>
       await camera.setFlashMode(_light ? FlashMode.off : FlashMode.torch);
       if (mounted) setState(() => _light = !_light);
     } on CameraException {
-      _say('This camera has no light.');
+      _say((s) => s.noLight);
     }
   }
 
-  void _say(String message) {
+  void _say(String Function(Strings) message) {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ).showSnackBar(SnackBar(content: Text(message(Strings.of(context)))));
   }
 
   Future<void> _capture() async {
@@ -129,7 +130,7 @@ class _CameraScreenState extends State<CameraScreen>
       if (!mounted) return;
       final label = IngredientParser(widget.services.catalog).parse(text);
       if (label.ingredients.isEmpty) {
-        _say('No text found. Move closer, hold still and try again.');
+        _say((s) => s.noText);
         return;
       }
       // Replacing this screen also turns the camera off.
@@ -144,11 +145,11 @@ class _CameraScreenState extends State<CameraScreen>
         ),
       );
     } on CameraException {
-      _say('The photo could not be taken. Try again.');
+      _say((s) => s.photoFailed);
     } on OcrException {
-      _say('The text could not be read. Try again.');
+      _say((s) => s.photoFailed);
     } on FileSystemException {
-      _say('The photo could not be read. Try again.');
+      _say((s) => s.photoFailed);
     } finally {
       if (mounted) setState(() => _reading = false);
     }
@@ -162,15 +163,19 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   Widget build(BuildContext context) {
+    final strings = Strings.of(context);
     final camera = _camera;
-    if (_problem != null) {
+    final problem = _problem;
+    if (problem != null) {
       return Scaffold(
         appBar: AppBar(),
         body: MessageView(
           icon: Icons.no_photography_outlined,
-          title: 'Camera not available',
-          message: _problem!,
-          action: 'Enter manually',
+          title: strings.cameraProblemTitle,
+          message: problem == _Problem.denied
+              ? strings.cameraDenied
+              : strings.cameraFailed,
+          action: strings.enterManually,
           onAction: _enterManually,
         ),
       );
@@ -180,10 +185,10 @@ class _CameraScreenState extends State<CameraScreen>
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Scan ingredients'),
+        title: Text(strings.scan),
         actions: [
           IconButton(
-            tooltip: _light ? 'Turn light off' : 'Turn light on',
+            tooltip: _light ? strings.lightOff : strings.lightOn,
             onPressed: camera == null ? null : _toggleLight,
             icon: Icon(_light ? Icons.flash_on : Icons.flash_off),
           ),
@@ -204,10 +209,7 @@ class _CameraScreenState extends State<CameraScreen>
               child: Column(
                 children: [
                   Text(
-                    _reading
-                        ? 'Reading the text…'
-                        : 'Fill the screen with the ingredient list. '
-                              'Keep it flat and in focus.',
+                    _reading ? strings.reading : strings.cameraHelp,
                     style: const TextStyle(color: Colors.white),
                     textAlign: TextAlign.center,
                   ),
@@ -223,7 +225,7 @@ class _CameraScreenState extends State<CameraScreen>
                             ),
                           )
                         : IconButton.filled(
-                            tooltip: 'Take photo',
+                            tooltip: strings.takePhoto,
                             iconSize: 34,
                             style: IconButton.styleFrom(
                               backgroundColor: Colors.white,

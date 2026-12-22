@@ -12,6 +12,55 @@ enum HalalStatus {
       values.firstWhere((s) => s.name == value, orElse: () => unknown);
 }
 
+/// How serious the doubt about a Mashbooh ingredient is.
+enum Risk { high, low }
+
+/// Why an ingredient is Mashbooh. Each reason belongs to one risk level and has
+/// its own advice in lib/l10n. See data/concerns.psv for who has which.
+enum Concern {
+  /// Usually or often made from pigs.
+  gelatin(Risk.high),
+
+  /// Meat or fat, halal only after halal slaughter.
+  slaughter(Risk.high),
+
+  /// May come from pig or other animal fat, bone or tissue.
+  animal(Risk.high),
+
+  /// Dairy made with rennet, which may come from an animal.
+  rennet(Risk.high),
+
+  /// Contains, or is made from, alcohol or wine.
+  khamr(Risk.high),
+
+  /// One authority permits it and another does not.
+  disputed(Risk.high),
+
+  /// A mixture whose parts are not named.
+  mixture(Risk.high),
+
+  /// Made by microbes whose growth medium is not shown.
+  fermentation(Risk.low),
+
+  /// Made with enzymes whose source is not shown.
+  enzyme(Risk.low),
+
+  /// Solvents, carriers or coatings are not shown.
+  carrier(Risk.low),
+
+  /// Cleared by an authority under a condition a label cannot show.
+  condition(Risk.low),
+
+  /// Listed as doubtful, without a haram source being named.
+  listed(Risk.low);
+
+  const Concern(this.risk);
+  final Risk risk;
+
+  static Concern? parse(String? value) =>
+      values.where((c) => c.name == value).firstOrNull;
+}
+
 /// One authority's position on an ingredient, with where to find it.
 class Evidence {
   const Evidence({
@@ -60,6 +109,7 @@ class IngredientRecord {
     this.compound = CompoundKind.none,
     this.refinesId,
     this.learned = false,
+    this.concern,
     this.evidence = const [],
   });
 
@@ -80,6 +130,9 @@ class IngredientRecord {
 
   /// True when the record was saved by an online lookup on this device.
   final bool learned;
+
+  /// Set for every Mashbooh ingredient.
+  final Concern? concern;
   final List<Evidence> evidence;
 }
 
@@ -116,6 +169,11 @@ class IngredientResult {
   final HalalStatus? _status;
 
   HalalStatus get status => _status ?? record?.status ?? HalalStatus.unknown;
+
+  /// Set only for Mashbooh. High when the reason is not known.
+  Risk? get risk => status == HalalStatus.mashbooh
+      ? record?.concern?.risk ?? Risk.high
+      : null;
 
   String get explanation {
     if (suggestion != null) {
@@ -155,5 +213,15 @@ class ProductAssessment {
       if (count(s) > 0) return s;
     }
     return HalalStatus.halal;
+  }
+
+  int countRisk(Risk risk) => items.where((i) => i.risk == risk).length;
+
+  /// Risk of a Mashbooh product. Null when it cannot be rated: an unknown
+  /// ingredient could be anything, so the product is not called low risk.
+  Risk? get risk {
+    if (status != HalalStatus.mashbooh) return null;
+    if (countRisk(Risk.high) > 0) return Risk.high;
+    return count(HalalStatus.unknown) > 0 ? null : Risk.low;
   }
 }

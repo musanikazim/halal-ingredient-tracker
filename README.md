@@ -2,7 +2,8 @@
 
 An Android and iOS app that reads the ingredient list on a food label and says
 whether each ingredient is Halal, Haram, Mashbooh (doubtful) or Unknown, with
-the reason and the source. Scanning and checking work offline.
+the reason and the source. Scanning and checking work offline. The screens are
+in English and Urdu.
 
 > This app checks ingredient names. It does not certify products and it is not
 > a fatwa. Have a qualified scholar or certifier review the database before you
@@ -13,17 +14,25 @@ the reason and the source. Scanning and checking work offline.
 1. **Scan** a label, or type or paste the list.
 2. **Review** the ingredients the app found and correct them.
 3. **Results** show an overall status and one card per ingredient. Open a card
-   for the reason, the sources and the date they were checked.
+   for the reason, the sources and the date they were checked. Doubtful
+   ingredients also show what to check and a question to copy and send to the
+   manufacturer.
 4. **Look up online** is offered for names the database does not have. It asks
    first, every time.
+5. **Browse ingredients** searches the whole database by name or E-number and
+   filters it by status.
 
 A product is Halal only if every ingredient is Halal. Otherwise the order is
 Haram, then Mashbooh, then Unknown.
 
 The app follows a **strict** rule: any doubt or condition from any source makes
 an ingredient Mashbooh, even if other authorities clear it. Most packaged food
-will therefore show as Mashbooh. [docs/DATABASE.md](docs/DATABASE.md) explains
-this and how to change it.
+will therefore show as Mashbooh, so each Mashbooh result is split:
+
+- **High risk:** the ingredient itself may be haram, such as gelatin or E471.
+- **Low risk:** only the way it was made is in doubt, such as sugar.
+
+[docs/DATABASE.md](docs/DATABASE.md) explains both rules and how to change them.
 
 ## Set up
 
@@ -86,6 +95,7 @@ testing, but Google Play rejects it.
 | `lib/data` | The SQLite databases |
 | `lib/ocr` | One method channel to the phone's text recognition |
 | `lib/lookup` | The optional online lookup |
+| `lib/l10n` | All screen text, English and Urdu side by side |
 | `lib/ui` | Screens and themes |
 | `data` | The database in editable text form, with sources |
 | `tool` | Builds `assets/ingredients.db` from `data` |

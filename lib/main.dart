@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
@@ -14,9 +16,15 @@ void main() {
 
 Future<Services> loadServices() async {
   final repository = await openRepository();
+  final language = ValueNotifier(await repository.language());
+  language.addListener(() {
+    final code = language.value;
+    if (code != null) unawaited(repository.saveLanguage(code));
+  });
   return Services(
     catalog: await repository.loadCatalog(),
     lookup: LookupService(http.Client(), repository),
     ocr: const OcrService(),
+    language: language,
   );
 }

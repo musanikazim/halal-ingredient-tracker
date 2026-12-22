@@ -29,6 +29,7 @@ void main() {
         repository,
       ),
       ocr: const OcrService(),
+      language: ValueNotifier(null),
     );
   });
 
@@ -77,7 +78,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'lard, salt');
     await check(tester);
-    expect(find.text('2 Halal, 1 Haram'), findsOneWidget);
+    expect(find.text('1 Haram · 2 Halal'), findsOneWidget);
   });
 
   testWidgets('an ingredient opens to its reasons and sources', (tester) async {
@@ -87,6 +88,104 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Sources checked 20'), findsOneWidget);
     expect(find.byIcon(Icons.open_in_new), findsWidgets);
+  });
+
+  testWidgets('shows the risk, what to check and a question', (tester) async {
+    final copied = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      },
+    );
+    await enter(tester, 'sugar, gelatin, water');
+    await check(tester);
+    expect(find.text('Mashbooh, high risk'), findsNWidgets(2));
+    expect(find.text('Mashbooh, low risk'), findsOneWidget);
+    expect(
+      find.text('1 Halal · Mashbooh: 1 high risk, 1 low risk'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('gelatin'));
+    await tester.pumpAndSettle();
+    expect(find.text('What to check'), findsOneWidget);
+    await tester.ensureVisible(find.text('Copy question'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Copy question'));
+    await tester.pumpAndSettle();
+    expect(copied.single, startsWith('Which animal is the gelatin made from'));
+
+    await tester.scrollUntilVisible(
+      find.text('Copy questions for the manufacturer'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Copy questions for the manufacturer'));
+    expect(copied.last, contains('1. Which animal is the gelatin'));
+    expect(copied.last, contains('2. Is anything from animals'));
+  });
+
+  testWidgets('low risk with an unknown ingredient is not rated', (
+    tester,
+  ) async {
+    await enter(tester, 'sugar, glorbium');
+    await check(tester);
+    expect(find.text('Mashbooh'), findsOneWidget);
+    expect(find.textContaining('the risk cannot be rated'), findsOneWidget);
+  });
+
+  testWidgets('browse: search, filter and open', (tester) async {
+    await start(tester);
+    await tester.tap(find.text('Browse ingredients'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not listed here does not mean halal.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'e441');
+    await tester.pumpAndSettle();
+    expect(find.text('1 ingredient'), findsOneWidget);
+    await tester.tap(find.text('Gelatin, E441'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Avoid it unless'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'pork');
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Halal'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 ingredients'), findsOneWidget);
+  });
+
+  testWidgets('Urdu: right to left, and the choice is kept', (tester) async {
+    await start(tester);
+    await tester.tap(find.text('اردو'));
+    await tester.pumpAndSettle();
+    expect(services.language.value, 'ur');
+    final title = find.text('حلال اجزاء چیکر');
+    expect(title, findsOneWidget);
+    expect(Directionality.of(tester.element(title)), TextDirection.rtl);
+
+    await tester.tap(find.text('خود لکھیں'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'gelatin, water, glorbium');
+    await tester.tap(find.text('آگے بڑھیں'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('اجزاء جانچیں'));
+    await tester.pumpAndSettle();
+    expect(find.text('مشتبہ، زیادہ خطرہ'), findsNWidgets(2));
+    await tester.tap(find.text('gelatin'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('سور سے بنتا ہے'), findsOneWidget);
+    expect(find.textContaining('Avoid it unless'), findsOneWidget);
+    expect(find.text('انگریزی میں کاپی کریں'), findsOneWidget);
+  });
+
+  testWidgets('follows a phone set to Urdu', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('ur', 'PK')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await start(tester);
+    expect(find.text('اجزاء اسکین کریں'), findsOneWidget);
   });
 
   testWidgets('empty input asks for an ingredient', (tester) async {
@@ -142,6 +241,23 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     await check(tester);
+    await tester.scrollUntilVisible(
+      find.text('gelatin'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('gelatin'));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Browse ingredients'));
+    await tester.tap(find.text('Browse ingredients'));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 

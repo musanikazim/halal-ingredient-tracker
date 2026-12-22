@@ -11,14 +11,16 @@ flutter test
 Raise `bundledDataVersion` in `lib/data/open_databases.dart` as well, or
 installed apps keep their old copy.
 
-Contents on 2026-12-22: 447 ingredients, 4,294 names and E-numbers, and 3,191
-CAS numbers from Indonesia's exempt list. 158 ingredients are Halal, 256
-Mashbooh, 16 Haram and 17 Unknown.
+Contents on 2026-12-22: 486 ingredients, 4,509 names and E-numbers, and 3,191
+CAS numbers from Indonesia's exempt list. 158 ingredients are Halal, 259
+Mashbooh (96 high risk, 163 low), 52 Haram and 17 Unknown.
 
 ## Files
 
 - `data/sources.json`: every source, with its link and date.
 - `data/ingredients.psv`: one ingredient per line.
+- `data/concerns.psv`: why each Mashbooh ingredient is doubtful, which sets its
+  risk and the advice shown.
 - `data/bpjph_301_2026_cas_index.tsv`: CAS number to decree entry. Used only by
   the online lookup.
 
@@ -46,6 +48,22 @@ Nobody types in a status. Each evidence code is `source:clause=position`:
 2. `H` alone: **Haram**. `H` with `A` or `D` from another source: **Mashbooh**.
 3. Any `D` or `C`: **Mashbooh**.
 4. Only `A`: **Halal**.
+
+## High and low risk
+
+This split applies to Mashbooh only and never changes a status.
+
+- **High:** the ingredient itself may be, or may contain, pig, unslaughtered
+  animal material or khamr, or one authority calls it haram.
+- **Low:** the sources only question how it was made (microbes, enzymes,
+  solvents, carriers), or list it as doubtful without naming a haram source.
+
+The build stops if a Mashbooh ingredient has no reason in `concerns.psv`,
+except where one source clears it and the rest only add a condition or the
+general OIC/SMIIC 24 mark. Those are Low.
+
+A product takes the highest risk among its ingredients. If the others are only
+low risk but one is Unknown, the product gets no risk level.
 
 ## Strict and balanced
 

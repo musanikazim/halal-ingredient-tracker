@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../core/models.dart';
+import '../l10n/strings.dart';
 import '../lookup/lookup_service.dart';
 import 'camera_screen.dart';
+import 'ingredient_card.dart';
 import 'services.dart';
 import 'theme.dart';
 
@@ -35,34 +36,26 @@ class _ResultsScreenState extends State<ResultsScreen> {
     for (final item in _product.items)
       if (item.status == HalalStatus.unknown &&
           item.kind != MatchKind.exact &&
-          (_lookups[item.input]?.outcome ?? LookupOutcome.unavailable) ==
-              LookupOutcome.unavailable)
+          (_lookups[item.input]?.outcome.failed ?? true))
         item.input,
   ];
 
   Future<void> _lookUp() async {
     final names = _unlisted;
+    final strings = Strings.of(context);
     final agreed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Use the internet?'),
-        content: SingleChildScrollView(
-          child: Text(
-            'These names will be sent to wikidata.org, '
-            'pubchem.ncbi.nlm.nih.gov and halalmui.org:\n\n'
-            '${names.join('\n')}\n\n'
-            'Nothing else is sent. Like any website, they can see your '
-            'internet address.',
-          ),
-        ),
+        title: Text(strings.consentTitle),
+        content: SingleChildScrollView(child: Text(strings.consent(names))),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Stay offline'),
+            child: Text(strings.stayOffline),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Look up'),
+            child: Text(strings.agree),
           ),
         ],
       ),
@@ -84,35 +77,16 @@ class _ResultsScreenState extends State<ResultsScreen> {
           _product = _assess();
         });
         if (result.outcome == LookupOutcome.verified) verified++;
-        if (result.outcome == LookupOutcome.unavailable) {
-          failure = result.message;
+        if (result.outcome.failed) {
+          failure = strings.lookupMessage(result);
           break;
         }
       }
     } finally {
       if (mounted) setState(() => _searching = false);
     }
-    _say(failure ?? 'Verified $verified of ${names.length}.');
-  }
-
-  void _say(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  Future<void> _openLink(String url) async {
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        Uri.parse(url),
-        mode: LaunchMode.externalApplication,
-      );
-    } on Exception {
-      opened = false;
-    }
-    if (!opened) _say('No browser could open this link.');
+    showNote(context, failure ?? strings.verified(verified, names.length));
   }
 
   void _scanAgain() => Navigator.of(context).pushAndRemoveUntil(
@@ -124,15 +98,24 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const order = [
-      HalalStatus.haram,
-      HalalStatus.mashbooh,
-      HalalStatus.unknown,
-      HalalStatus.halal,
+    final strings = Strings.of(context);
+    // Most serious first. Unknown comes before low risk, because an unknown
+    // ingredient could be anything.
+    int order(IngredientResult item) => switch (item.status) {
+      HalalStatus.haram => 0,
+      HalalStatus.mashbooh when item.risk == Risk.high => 1,
+      HalalStatus.unknown => 2,
+      HalalStatus.mashbooh => 3,
+      HalalStatus.halal => 4,
+    };
+    final items = [
+      for (var level = 0; level < 5; level++)
+        ..._product.items.where((item) => order(item) == level),
     ];
+    final doubtful = items.where((item) => item.risk != null).toList();
     final unlisted = _unlisted.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Results')),
+      appBar: AppBar(title: Text(strings.resultsTitle)),
       body: SafeArea(
         child: Column(
           children: [
@@ -151,22 +134,22 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     OutlinedButton.icon(
                       onPressed: _lookUp,
                       icon: const Icon(Icons.travel_explore),
-                      label: Text(
-                        unlisted == 1
-                            ? 'Look up 1 unlisted name online'
-                            : 'Look up $unlisted unlisted names online',
-                      ),
+                      label: Text(strings.lookUp(unlisted)),
                     ),
                   const SizedBox(height: 12),
-                  for (final status in order)
-                    for (final item in _product.items)
-                      if (item.status == status)
-                        _IngredientCard(
-                          key: ValueKey(item.input),
-                          item: item,
-                          lookup: _lookups[item.input],
-                          onOpenLink: _openLink,
-                        ),
+                  for (final item in items)
+                    IngredientCard(
+                      key: ValueKey(item.input),
+                      item: item,
+                      lookup: _lookups[item.input],
+                    ),
+                  if (doubtful.length > 1)
+                    TextButton.icon(
+                      onPressed: () =>
+                          copyText(context, strings.message(doubtful)),
+                      icon: const Icon(Icons.copy),
+                      label: Text(strings.copyMessage),
+                    ),
                 ],
               ),
             ),
@@ -177,7 +160,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 child: FilledButton.icon(
                   onPressed: _scanAgain,
                   icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('Scan again'),
+                  label: Text(strings.scanAgain),
                 ),
               ),
             ),
@@ -195,23 +178,9 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = StatusStyle.of(context, product.status);
+    final strings = Strings.of(context);
+    final style = StatusStyle.of(context, product.status, product.risk);
     final text = Theme.of(context).textTheme;
-    final counts = [
-      for (final s in HalalStatus.values)
-        if (product.count(s) > 0) '${product.count(s)} ${s.label}',
-    ].join(', ');
-    final meaning = switch (product.status) {
-      HalalStatus.halal =>
-        'Every ingredient on this list is assessed as halal.',
-      HalalStatus.haram => 'At least one ingredient is haram.',
-      HalalStatus.mashbooh =>
-        'At least one ingredient depends on its source or process. Look for a '
-            'halal certificate or ask the manufacturer.',
-      HalalStatus.unknown =>
-        'At least one ingredient has no reliable ruling here, so the product '
-            'cannot be called halal.',
-    };
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -227,7 +196,7 @@ class _Summary extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  product.status.label,
+                  strings.statusWithRisk(product.status, product.risk),
                   style: text.headlineMedium?.copyWith(
                     color: style.foreground,
                     fontWeight: FontWeight.w700,
@@ -237,123 +206,13 @@ class _Summary extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Text(meaning, style: text.bodyLarge),
+          Text(strings.summary(product), style: text.bodyLarge),
           const SizedBox(height: 8),
-          Text(counts, style: text.labelLarge),
+          Text(strings.counts(product), style: text.labelLarge),
           const SizedBox(height: 12),
-          Text(
-            'This is an ingredient check, not a halal certificate. It cannot '
-            'see hidden processing aids or cross-contamination.',
-            style: text.bodySmall,
-          ),
+          Text(strings.disclaimer, style: text.bodySmall),
         ],
       ),
-    );
-  }
-}
-
-class _IngredientCard extends StatelessWidget {
-  const _IngredientCard({
-    super.key,
-    required this.item,
-    required this.lookup,
-    required this.onOpenLink,
-  });
-
-  final IngredientResult item;
-  final LookupResult? lookup;
-  final void Function(String url) onOpenLink;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = StatusStyle.of(context, item.status);
-    final text = Theme.of(context).textTheme;
-    final record = item.record;
-    final listedAs = record == null
-        ? null
-        : [record.name, ?record.eNumber].join(', ');
-    final reading = lookup;
-    return Card(
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      child: ExpansionTile(
-        shape: const Border(),
-        leading: Icon(style.icon, color: style.foreground),
-        title: Text(item.input),
-        subtitle: Text(
-          item.status.label,
-          style: TextStyle(
-            color: style.foreground,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        children: [
-          Text(item.explanation),
-          if (listedAs != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                record!.verifiedOn.isEmpty
-                    ? 'Listed as $listedAs'
-                    : 'Listed as $listedAs. '
-                          'Sources checked ${record.verifiedOn}.',
-                style: text.bodySmall,
-              ),
-            ),
-          if (record != null)
-            for (final e in record.evidence)
-              _Link(
-                title: '${e.organisation}: ${e.title}',
-                detail: [
-                  e.position,
-                  ?e.locator,
-                  if (e.published != null) 'published ${e.published}',
-                ].join(', '),
-                onTap: () => onOpenLink(e.url),
-              ),
-          if (reading != null) ...[
-            const SizedBox(height: 8),
-            Text('Online lookup: ${reading.message}'),
-            if (reading.articles.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                'Articles by LPPOM (Indonesia) for your own reading. They do '
-                'not change the status.',
-                style: text.bodySmall,
-              ),
-            ],
-            for (final a in reading.articles)
-              _Link(
-                title: a.title,
-                detail: 'halalmui.org',
-                onTap: () => onOpenLink(a.url),
-              ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Link extends StatelessWidget {
-  const _Link({required this.title, required this.detail, required this.onTap});
-
-  final String title;
-  final String detail;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      dense: true,
-      title: Text(title),
-      subtitle: Text(detail),
-      trailing: const Icon(Icons.open_in_new, size: 18),
-      onTap: onTap,
     );
   }
 }

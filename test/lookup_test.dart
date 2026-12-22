@@ -161,13 +161,13 @@ void main() {
     web.compounds = {
       99: ['2-2-2'],
     };
-    await staysUnknown(LookupOutcome.unverified);
+    await staysUnknown(LookupOutcome.unconfirmed);
   });
 
   test('a name PubChem does not know stays unknown', () async {
     known(eNumber: 'E500');
     web.compounds = {};
-    await staysUnknown(LookupOutcome.unverified);
+    await staysUnknown(LookupOutcome.unconfirmed);
   });
 
   test('a name with two meanings stays unknown', () async {
@@ -175,7 +175,7 @@ void main() {
       'Q1': {'label': name, 'P628': 'E500'},
       'Q2': {'label': name, 'P628': 'E120'},
     };
-    await staysUnknown(LookupOutcome.unverified);
+    await staysUnknown(LookupOutcome.ambiguous);
   });
 
   test('a search hit with another name is not used', () async {
@@ -192,7 +192,7 @@ void main() {
 
   test('no connection stays unknown', () async {
     web.wikidataError = const SocketException('offline');
-    await staysUnknown(LookupOutcome.unavailable);
+    await staysUnknown(LookupOutcome.offline);
   });
 
   test('retries a busy server once, then gives up', () async {
@@ -206,7 +206,7 @@ void main() {
       ..busyAnswers = 99
       ..requests.clear();
     final result = await service.lookup('another name', catalog);
-    expect(result.outcome, LookupOutcome.unavailable);
+    expect(result.outcome, LookupOutcome.busy);
     expect(web.requests, hasLength(2));
   });
 

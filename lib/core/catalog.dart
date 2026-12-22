@@ -264,6 +264,30 @@ class IngredientCatalog {
     return prev[b.length];
   }
 
+  /// Built-in ingredients for browsing, in alphabetical order. [query] may be
+  /// part of a name, another name or an E-number.
+  List<IngredientRecord> browse({
+    String query = '',
+    HalalStatus? status,
+    Risk? risk,
+  }) {
+    final q = Normalizer.normalize(query);
+    final hits = q.isEmpty
+        ? null
+        : {
+            for (final MapEntry(:key, :value) in _aliases.entries)
+              if (key.startsWith(q) || key.contains(' $q')) value,
+          };
+    return [
+      for (final r in _byId.values)
+        if (!r.learned &&
+            (hits == null || hits.contains(r.id)) &&
+            (status == null || r.status == status) &&
+            (risk == null || r.concern?.risk == risk))
+          r,
+    ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  }
+
   /// Assesses a whole list. Repeated lines are shown once.
   ProductAssessment assess(Iterable<String> inputs) {
     final seen = <String>{};

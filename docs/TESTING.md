@@ -1,12 +1,12 @@
 # Test report
 
-Version 1.0.0, 22 December 2026. The [Actions tab](https://github.com/musanikazim/halal-ingredient-tracker/actions)
+Version 1.1.0, 22 December 2026. The [Actions tab](https://github.com/musanikazim/halal-ingredient-tracker/actions)
 holds the current results.
 
 | Check | Where | Result |
 | --- | --- | --- |
 | Static analysis | Linux | No issues |
-| 55 unit, database, lookup and screen tests | Linux | Pass |
+| 71 unit, database, lookup and screen tests | Linux | Pass |
 | Database rebuilt from `data` is identical to the shipped file | Linux | Pass |
 | Online lookup against the real Wikidata, PubChem and LPPOM | Linux | Pass |
 | Release APK build | Linux | Pass, 31 MB for arm64 |
@@ -25,6 +25,11 @@ holds the current results.
   a product from being Halal. A close spelling never gives Halal.
 - **Database:** every ruling has evidence, no Halal entry rests on a doubtful
   source, and all names lead to their own record.
+- **Risk:** gelatin is high and sugar is low, no low-risk entry has a source
+  that says haram, and an Unknown ingredient removes a low rating.
+- **Browse:** search, filters, and each ingredient listed once.
+- **Urdu:** right-to-left layout, phone set to Urdu, choice remembered.
+- **Update:** lookups saved by version 1.0 are kept.
 - **Lookup:** agreement, disagreement, two meanings, unknown names, no network,
   busy servers. Nothing is sent before consent.
 - **Screens:** the full flow, corrections, dark mode, large text on a small

@@ -40,7 +40,11 @@ class StatusStyle {
   final Color foreground;
   final Color background;
 
-  static StatusStyle of(BuildContext context, HalalStatus status) {
+  static StatusStyle of(
+    BuildContext context,
+    HalalStatus status, [
+    Risk? risk,
+  ]) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return switch (status) {
       HalalStatus.halal => StatusStyle(
@@ -52,6 +56,11 @@ class StatusStyle {
         Icons.cancel,
         dark ? const Color(0xFFFFB3AB) : const Color(0xFFA1201A),
         dark ? const Color(0xFF471714) : const Color(0xFFFDE5E3),
+      ),
+      HalalStatus.mashbooh when risk == Risk.high => StatusStyle(
+        Icons.warning,
+        dark ? const Color(0xFFFFB77C) : const Color(0xFF974100),
+        dark ? const Color(0xFF4A2300) : const Color(0xFFFFE3CC),
       ),
       HalalStatus.mashbooh => StatusStyle(
         Icons.error,
