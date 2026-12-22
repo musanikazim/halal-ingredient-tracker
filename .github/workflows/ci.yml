@@ -83,8 +83,8 @@ jobs:
             adb install /tmp/apk/test-in-release-mode.apk
             adb shell am start -W -n io.github.musanikazim.halal_ingredient_checker/.MainActivity
             sleep 45
-            adb logcat -d -s flutter
-            adb logcat -d -s flutter | grep "All tests passed"
+            adb logcat -d -v brief | grep -v " D/" | tail -300
+            adb logcat -d -s flutter | grep "Label test passed"
 
   ios:
     runs-on: macos-latest

@@ -5,6 +5,9 @@ import 'package:flutter/services.dart';
 class OcrException implements Exception {
   const OcrException(this.message);
   final String message;
+
+  @override
+  String toString() => 'OcrException: $message';
 }
 
 /// On-device text recognition: ML Kit's bundled model on Android and Apple

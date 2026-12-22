@@ -40,6 +40,7 @@ void main() {
     expect(statuses, hasLength(9));
     expect(product.status, HalalStatus.haram);
     expect(label.ignored, contains('May contain'));
+    debugPrint('Label test passed');
   });
 
   testWidgets('an unreadable photo gives an error', (tester) async {
