@@ -1,0 +1,500 @@
+# name | E-number | aliases (;) | evidence (,) | explanation override
+# Evidence codes are decoded by tool/build_database.py. See docs/DATABASE.md.
+# A line starting with @ sets the default explanation and category for the lines after it.
+
+@ Pork and pig derivatives | Pigs and everything derived from them are prohibited and treated as severe najs (impurity).
+Pork || pork meat;pork belly;pork shoulder;pork loin;pork fat;pork skin;pork rind;pork rinds;pork liver;pork extract;pork stock;pork broth;pork powder;pork blood;swine;pig;pig meat;pig fat;pig skin;porcine;pork sausage;minced pork;pulled pork;pork crackling;pork protein;pork collagen;crackling;chicharron | MS1500:pig=H,AHF=H |
+Lard || pork lard;leaf lard;rendered pork fat;lard oil;lardo;manteca | MS1500:pig=H,AHF=H | Lard is pig fat. Pigs and everything derived from them are prohibited.
+Bacon || pork bacon;smoked bacon;streaky bacon;back bacon;bacon bits;bacon fat;pancetta;guanciale;lardons | MS1500:pig=H | Bacon is cured pork unless the label names another animal. Pork is prohibited.
+Ham || pork ham;smoked ham;cooked ham;cured ham;gammon;prosciutto;serrano ham;parma ham;jamon | MS1500:pig=H | Ham is cured pork unless the label names another animal. Pork is prohibited.
+Pork gelatin || pork gelatine;porcine gelatin;gelatin pork;pig gelatin;gelatin porcine;swine gelatin;pork skin gelatin | MS1500:pig=H,AHF=H | This gelatin is made from pigs, which are prohibited.
+Porcine enzymes || porcine pepsin;porcine lipase;porcine pancreatin;porcine trypsin;pork enzymes;porcine rennet;pancreatin porcine | MS1500:pig=H,AHF=H | These enzymes are extracted from pigs, which are prohibited.
+
+@ Blood and prohibited animals | Prohibited by the source cited below.
+Blood || blood plasma;plasma protein;dried blood;blood powder;beef blood;bovine blood;bovine plasma;blood albumin;blood sausage;black pudding;blood meal;haemoglobin powder;hemoglobin powder | AHF=H,MS1500:blood=H | Blood and blood products are prohibited in any form and are najs (impure).
+Frog || frog legs;frog meat;turtle meat;turtle;crocodile meat;crocodile;alligator meat;alligator | MS1500:amphibious=H | Animals that live both on land and in water, such as frogs, turtles and crocodiles, are not halal under this standard.
+Dog, cat, bear and other predators || dog meat;bear meat;cat meat;monkey meat | MS1500:predator=H | Dogs, and animals with long pointed teeth or tusks that they use to kill, are prohibited.
+Donkey or mule meat || donkey meat;mule meat;donkey hide gelatin;ejiao | MS1500:other=H | Donkeys and mules are among the animals this standard lists as prohibited.
+Snake || snake meat;rat meat;scorpion | MS1500:pest=H | Pests and poisonous animals such as snakes, rats and scorpions are prohibited.
+
+@ Alcoholic drinks | This is an alcoholic drink (khamr). Intoxicants are prohibited, and food containing khamr is treated as najs.
+Wine || red wine;white wine;cooking wine;rice wine;shaoxing wine;shao hsing wine;shaohsing wine;marsala wine;marsala;port wine;sherry;sherry wine;champagne;prosecco;sparkling wine;vermouth;madeira wine;wine powder;wine extract;wine solids;burgundy wine;chablis wine;wine reduction;huangjiu;dealcoholized wine;dealcoholised wine | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Beer || lager;stout;beer extract;beer powder;ale;pilsner;pale ale | MS1500:khamr=H,AHF=H,L_KHAMR=H |
+Rum || dark rum;white rum;jamaican rum;rum extract | MS1500:khamr=H,L_VANILLA=H |
+Spirits and liqueurs || liquor;liqueur;brandy;cognac;whisky;whiskey;bourbon;scotch whisky;vodka;gin;tequila;kirsch;kirschwasser;amaretto;amaretto liqueur;grand marnier;cointreau;triple sec;kahlua;baileys;irish cream liqueur;coffee liqueur;orange liqueur;calvados;grappa;arak;ouzo;sambuca;schnapps;absinthe;armagnac;soju;baijiu | MS1500:khamr=H,L_KHAMR=H |
+Mirin and sake || mirin;hon mirin;aji mirin;sake;cooking sake;japanese rice wine;sweet rice wine | L_MIRIN=H,MS1500:khamr=H | Mirin and sake belong to the category of khamr. MUI does not certify them, or food made with them.
+
+@ Animal ingredients that depend on source and slaughter | Halal only if it comes from a permitted animal slaughtered according to Islamic law. An ingredient list does not show this.
+Beef || beef meat;beef extract;beef powder;beef stock;beef broth;beef fat;ground beef;minced beef;beef protein;beef flavor;beef flavouring;beef bouillon;beef collagen;corned beef;beef liver;veal;beef bacon;beef pepperoni;beef sausage;beef jerky;hydrolyzed beef protein;beef bone broth;beef suet | MS1500:slaughter=D,AHF=D |
+Chicken || chicken meat;chicken extract;chicken powder;chicken stock;chicken broth;chicken fat;chicken protein;chicken skin;chicken bouillon;chicken flavor;chicken breast;ground chicken;mechanically separated chicken;chicken liver;chicken bacon;chicken sausage;chicken bone broth;chicken seasoning | MS1500:slaughter=D,AHF=D |
+Turkey || turkey meat;turkey ham;turkey bacon;turkey breast;ground turkey;mechanically separated turkey;turkey broth;turkey stock;turkey sausage | MS1500:slaughter=D,AHF=D |
+Lamb and mutton || lamb;mutton;lamb meat;lamb extract;lamb fat;goat meat;goat;sheep meat;lamb stock | MS1500:slaughter=D,AHF=D |
+Duck, goose and other poultry || duck;duck meat;duck fat;goose;goose fat;poultry;poultry meat;poultry fat;poultry broth;quail;foie gras;schmaltz | MS1500:slaughter=D,AHF=D |
+Meat || meat extract;meat powder;meat broth;meat stock;meat protein;sausage;sausages;pepperoni;salami;chorizo;hot dog;frankfurter;meatballs;pastrami;venison;bone broth;bone stock;demi glace;mechanically separated meat;mortadella;hydrolyzed animal protein;animal protein | MS1500:slaughter=D | The animal is not named, so it could be pork or an animal not slaughtered according to Islamic law.
+Animal fat || tallow;beef tallow;mutton tallow;suet;animal fats;dripping;beef dripping;animal shortening;edible tallow;rendered fat;animal oil;tallow oleo | MS1500:slaughter=D,AHF=D | Animal fat is halal only from a permitted animal slaughtered according to Islamic law. Unnamed animal fat may also be pig fat.
+Gelatin | E441 | gelatine;gelatin powder;gelatine powder;edible gelatin;hydrolyzed gelatin;hydrolysed gelatine;gelatin hydrolysate;bovine gelatin;beef gelatin;gelatin beef;gelatin bovine;gelling agent gelatin | MUIS=D,L_GELATIN=D,AHF=D | Gelatin is made from animal skin and bones, very often from pigs. Bovine gelatin still depends on halal slaughter.
+Fish gelatin || fish gelatine;gelatin fish;marine gelatin;fish collagen;marine collagen;collagen fish | MS1500:aquatic=A,L_GELATIN=A | Fish does not need ritual slaughter, so gelatin made only from fish avoids the usual concern.
+Collagen || collagen peptides;hydrolyzed collagen;collagen casing;bovine collagen;collagen hydrolysate;collagen protein;beef collagen casing | L_GELATIN=D | Collagen comes from animal skin, bone and cartilage, including pigs. Its extraction may also use pig enzymes such as pepsin.
+Edible bone phosphate | E542 | bone phosphate;bone meal;bone ash;bone char;bone charcoal | MUIS=D,SMIIC24=D | Made from animal bones, so it depends on the animal and how it was slaughtered.
+Liver and organ meats || liver;liver extract;kidney;heart;tripe;tongue | MS1500:slaughter=D |
+Elastin and keratin || elastin;keratin;hydrolyzed keratin | MS1500:slaughter=D | An animal protein from connective tissue, hair or feathers. The animal and its slaughter are not shown on a label.
+
+@ Enzymes and dairy | Depends on the enzymes used to make it.
+Rennet || animal rennet;calf rennet;rennin;chymosin;rennet enzyme;rennet casein;rennet powder | L_SNACKS=D,AHF=D | Rennet can come from calf stomach, where halal slaughter matters, or from microbes, where the growth medium matters.
+Microbial rennet || vegetable rennet;non animal rennet;microbial enzyme;microbial enzymes;vegetarian rennet;microbial coagulant;fermentation produced chymosin;microbial rennin | AHF=A,L_SNACKS=C | The American Halal Foundation accepts microbial rennet. LPPOM adds that the microbes should be grown on halal media, which a label cannot show.
+Enzymes || enzyme;enzyme preparation;amylase;alpha amylase;protease;glucoamylase;lactase;lactase enzyme;transglutaminase;phospholipase;cellulase;hemicellulase;xylanase;pectinase;papain;bromelain;glucose oxidase;fungal amylase;bacterial amylase;baking enzymes;dough conditioner enzymes;trypsin;pancreatin;catalase;lipoxygenase;asparaginase;maltogenic amylase | L_ENZYME=D,AHF=D | Enzymes can come from plants, animals (including pigs) or microbes. The label rarely says which.
+Pepsin || pepsin enzyme | AHF=H,L_WHEY=D | Pepsin usually comes from pig stomachs, though not always. Avoid it unless the product is halal certified.
+Lipase || animal lipase;calf lipase;kid lipase;lipolyzed butter fat;lipolyzed butter oil;enzyme modified butterfat | AHF=D,L_CHOC=D | Lipase can be extracted from pig pancreas, calves or microbes.
+Invertase | E1103 | invertases;saccharase | SMIIC24=D | Listed as doubtful because the enzyme's source and growth medium vary.
+Lysozyme | E1105 | egg white lysozyme;lysozyme hydrochloride;lysozyme from egg | SMIIC24=D | Listed as doubtful. It is commonly taken from egg white, but the label rarely confirms the source.
+Cheese || cheddar;cheddar cheese;mozzarella;mozzarella cheese;parmesan;parmesan cheese;cream cheese;cheese powder;cheddar cheese powder;processed cheese;pasteurized process cheese;romano cheese;blue cheese;gouda;swiss cheese;emmental;feta;feta cheese;cottage cheese;ricotta;ricotta cheese;monterey jack cheese;pecorino;provolone;grana padano;cheese culture;enzyme modified cheese;goat cheese;asiago cheese;halloumi;mascarpone;cheese blend;cheese seasoning;cheese flavor | L_SNACKS=D,AHF=D,L_UMAMI=D | Most cheese is set with rennet or other enzymes that may come from animals not slaughtered according to Islamic law.
+Whey || whey powder;sweet whey;whey protein;whey protein concentrate;whey protein isolate;whey solids;dried whey;demineralized whey;reduced lactose whey;hydrolyzed whey protein;whey milk;wpc;wpi;whey permeate;milk permeate;whey permeate powder;acid whey;modified whey | L_WHEY=D,L_SNACKS=D,AHF=D | Whey is a by-product of cheese making, so it depends on the source of the rennet or pepsin used.
+Lactose || milk sugar;lactose monohydrate;lactose milk | L_SNACKS=D,L_ICECREAM=D | Lactose is usually recovered from whey, so it depends on the enzymes used in cheese making.
+Casein || milk casein;acid casein;micellar casein;calcium caseinate;caseinate;caseinates;potassium caseinate;casein milk;milk protein casein | AHF=A,L_ICECREAM=D | Casein is a milk protein. The American Halal Foundation accepts it if nothing haram is added, but LPPOM lists it as critical because rennet may be used.
+Sodium caseinate | E469 | sodium casinate;sodium caseinate milk | L_ICECREAM=D | Made from casein, which LPPOM lists as critical because rennet may be used to separate it from milk.
+Milk || whole milk;skim milk;skimmed milk;cow milk;cows milk;fresh milk;low fat milk;reduced fat milk;semi skimmed milk;pasteurized milk;goat milk;goats milk;sheep milk;nonfat milk;non fat milk;fat free milk;buffalo milk;camel milk;uht milk;grade a milk;cultured milk;liquid milk;standardized milk;milk solids;milk ingredients;milk fat;milkfat;butterfat;butter fat;anhydrous milk fat;anhydrous milkfat;milk solids not fat;evaporated milk;condensed milk;condensed skim milk;sweetened condensed milk;buttermilk;ultrafiltered milk;milk cream | BPJPH:b9=A,AHF=A | Milk from permitted animals is halal.
+Milk powder || powdered milk;dried milk;skimmed milk powder;skim milk powder;whole milk powder;nonfat dry milk;nonfat milk powder;non fat dry milk;non fat milk solids;nonfat milk solids;full cream milk powder;dried skimmed milk;dried whole milk;buttermilk powder;dry milk;smp;wmp;instant milk powder;milk protein;milk protein concentrate;milk protein isolate;milk proteins;milk mineral concentrate;malted milk powder | AHF=A,L_CEREAL=C | Milk is halal. LPPOM notes that instant milk powder may contain added lecithin, whose source should be checked.
+Butter || salted butter;unsalted butter;cultured butter;butter oil;clarified butter;ghee;butter ghee;concentrated butter;butter powder;sweet cream butter;butter cream milk salt;brown butter | AHF=A,L_BUTTER=C | Butter is halal if nothing non-halal is added. LPPOM advises checking for added enzymes or emulsifiers.
+Cream || heavy cream;whipping cream;light cream;dairy cream;double cream;single cream;fresh cream;cream powder;sour cream;cultured cream;creme fraiche;cream milk;pasteurized cream;heavy whipping cream;half and half;sour cream powder | AHF=A | Milk cream is halal if nothing non-halal is added.
+Yogurt || yoghurt;yogurt powder;greek yogurt;yoghurt powder;natural yogurt;kefir;labneh;plain yogurt;curd;dahi;yogurt cultures | AHF=A,BPJPH:b9=C | Plain yogurt is halal. Check that no gelatin is added.
+Starter cultures || bacterial culture;bacterial cultures;live cultures;active cultures;lactic cultures;cultures;live and active cultures;lactic acid bacteria;lactic starter culture;cheese cultures;starter culture;lactobacillus;lactobacillus acidophilus;l acidophilus;l bulgaricus;s thermophilus;streptococcus thermophilus;lactobacillus bulgaricus;bifidobacterium;bifidus;probiotic cultures;probiotics;lactobacillus casei;bacillus coagulans | MS1500:microbe=A,L_UMAMI=C | Micro-organisms are halal unless harmful. LPPOM adds that the growth medium should be halal, which a label cannot show.
+Egg || eggs;whole egg;whole eggs;egg white;egg whites;egg yolk;egg yolks;egg powder;whole egg powder;dried egg;egg white powder;egg yolk powder;liquid egg;pasteurized egg;free range eggs;egg albumen;dried egg white;albumen;egg albumin;egg solids;egg protein;hen egg;chicken eggs;pasteurised eggs;salted egg yolk;barn eggs;liquid whole egg;liquid egg white | BPJPH:b10=A | Eggs from permitted birds are halal.
+Ovalbumin || albumin | - | Albumin can mean egg white or blood serum protein. The label must say which before it can be assessed.
+
+@ Fish and seafood | Fish and other animals that live only in water are halal without ritual slaughter, unless poisonous or harmful.
+Fish || tuna;salmon;cod;pollock;alaska pollock;haddock;mackerel;sardine;sardines;anchovy;anchovies;anchovy extract;anchovy powder;herring;tilapia;trout;sea bass;halibut;hake;catfish;eel;swordfish;snapper;whiting;fish powder;dried fish;fish meat;minced fish;bonito;bonito flakes;bonito powder;dried bonito;katsuobushi;skipjack tuna;yellowfin tuna;carp;monkfish;fish roe;caviar;roe;capelin;pangasius;fish protein;cod liver;cod liver oil;whitefish;fish broth;fish stock | BPJPH:b1=A,MS1500:aquatic=A,AHF=A |
+Fish oil || omega 3 fish oil;salmon oil;tuna oil;krill oil;refined fish oil;anchovy oil | MS1500:aquatic=A | Oil from fish is halal. If it is in a capsule, check the capsule for gelatin.
+Shrimp and prawns || shrimp;prawn;prawns;dried shrimp;shrimp powder;shrimp paste;shrimp extract;krill;prawn powder;belacan | BPJPH:b2=A,MS1500:aquatic=A |
+Crab and lobster || crab;lobster;crab meat;crab extract;crayfish;crab powder | BPJPH:b2=A | Listed among crustaceans exempt from halal certification in Indonesia. Some schools of law are stricter about shellfish.
+Squid, clams and other molluscs || squid;octopus;cuttlefish;clam;clams;mussel;mussels;oyster;oysters;scallop;scallops;abalone;squid ink;cuttlefish ink;clam juice;oyster extract;squid powder;clam extract;calamari;scallop extract | BPJPH:b3=A,MS1500:aquatic=A | Halal under the sources below. Some schools of law are stricter about shellfish.
+Sea cucumber and jellyfish || sea cucumber;jellyfish | BPJPH:b5=A |
+Fish sauce || nam pla;nuoc mam | MS1500:aquatic=A | Made from fermented fish and salt. Check separately listed additives.
+Oyster sauce || - | L_UMAMI=D | A compound sauce that may contain flavourings, MSG or cooking wine. Check its own ingredient list.
+Surimi || fish paste;crab stick;imitation crab;fish cake;kamaboko;fish balls | - | Surimi is fish, which is halal, but it usually contains added enzymes, flavourings or mirin that this name does not show.
+
+@ Insect and bee products | Authorities differ on this ingredient.
+Carmine | E120 | carmines;cochineal;cochineal extract;carminic acid;natural red 4;crimson lake;ci 75470;carmine color;carmine red;cochineal carmine;e120 cochineal | SMIIC24=H,AHF=H,L_CARMINE=A | Red dye from cochineal insects. OIC/SMIIC 24 classes it as non-halal, while Indonesia's MUI ruled it halal in Fatwa 33/2011. The authorities disagree, so it stays doubtful.
+Shellac | E904 | confectioners glaze;confectioner's glaze;pharmaceutical glaze;resinous glaze;lac resin;pure food glaze;shellac wax;bleached shellac;candy glaze;confectionery glaze;lacca | MUIS=D,SMIIC24=D,L_SHELLAC=A | Resin secreted by the lac insect, often dissolved in alcohol. MUI ruled it halal in Fatwa 27/2013, but MUIS and OIC/SMIIC 24 list it as doubtful.
+Beeswax | E901 | bees wax;white beeswax;yellow beeswax;cera alba;beeswax white and yellow | MUIS=D,L_BEE=A | MUI considers beeswax halal, but MUIS lists it as doubtful.
+Honey || pure honey;honey powder;raw honey;clover honey;dried honey;wildflower honey;honey solids | AHF=A,L_HONEY=A | Pure honey is halal.
+Royal jelly and propolis || royal jelly;propolis;bee pollen;propolis extract | L_BEE=A | MUI's fatwa commission ruled bee products such as royal jelly, propolis and bee pollen halal.
+L-cysteine | E920 | cysteine;l cysteine;l cysteine hydrochloride;cysteine hydrochloride;l cysteine hcl;l cysteine monohydrochloride;l cystine;cystine;e921 | MUIS=D,SMIIC24=D,L_CHOC=D | Dough conditioner made from human hair, feathers, animal hair or fermentation. The human-hair form is haram under an MUI fatwa.
+Locust || grasshopper;grasshoppers;locusts | BPJPH:b8=A | Fresh or dried grasshopper is on the exempt list.
+
+@ Fats, emulsifiers and stabilisers | These are made from fatty acids or glycerol, which can come from plant oil or animal fat, including pig fat. Look for "vegetable origin" or a halal logo.
+Mono- and diglycerides | E471 | mono and diglycerides;mono and diglycerides of fatty acids;monoglycerides;diglycerides;monoglyceride;diglyceride;mono diglycerides;mono di glycerides;mono and di glycerides;mono and di glycerides of fatty acids;distilled monoglycerides;distilled monoglyceride;glyceryl monostearate;glycerol monostearate;glycerin monostearate;gms;glycerides;monostearin;fatty acid glycerides;mono diglyceride;partial glycerides;monoacylglycerol;emulsifier 471 | MUIS=D,SMIIC24=D,AHF=D,L_CHOC=D |
+Vegetable mono- and diglycerides || vegetable mono and diglycerides;mono and diglycerides vegetable;mono and diglycerides of vegetable origin;vegetable monoglycerides;mono and diglycerides of vegetable fatty acids;mono and diglycerides palm;mono and diglycerides soy;distilled monoglycerides vegetable | MS1500:plant=A | The label states a plant source, which removes the animal-fat concern that applies to ordinary E471.
+Esters of mono- and diglycerides | E472 | e472a;e472b;e472c;e472d;e472e;e472f;datem;diacetyl tartaric acid esters of mono and diglycerides;diacetyltartaric acid esters of mono and diglycerides;diacetyl tartaric acid ester of mono and diglycerides;acetic acid esters of mono and diglycerides;lactic acid esters of mono and diglycerides;citric acid esters of mono and diglycerides;acetylated monoglycerides;lactylated monoglycerides;lactem;citrem;acetem;tatem;mono and diacetyl tartaric acid esters of mono and diglycerides of fatty acids | MUIS=D,SMIIC24=D |
+Sucrose esters of fatty acids | E473 | sucrose esters;sugar esters;sucrose fatty acid esters;e473 | MUIS=D,SMIIC24=D |
+Sucroglycerides | E474 | | MUIS=D,SMIIC24=D |
+Polyglycerol esters of fatty acids | E475 | polyglycerol esters;polyglyceryl esters of fatty acids;pge | MUIS=D,SMIIC24=D |
+Polyglycerol polyricinoleate | E476 | pgpr;polyglycerol esters of interesterified ricinoleic acid;polyglycerol polyricinoleic acid | MUIS=D,SMIIC24=D | Made from castor oil and glycerol. The castor oil is plant based, but the glycerol can be animal based.
+Propylene glycol esters of fatty acids | E477 | propane 1 2 diol esters of fatty acids;propylene glycol monostearate;propylene glycol mono fatty acid ester | MUIS=D,SMIIC24=D |
+Thermally oxidised soya bean oil with mono- and diglycerides | E479 | e479b | SMIIC24=D |
+Sodium stearoyl lactylate | E481 | sodium stearoyl 2 lactylate;ssl;sodium stearoyl lactate;sodium stearyl lactylate | MUIS=D,SMIIC24=D |
+Calcium stearoyl lactylate | E482 | calcium stearoyl 2 lactylate;csl;calcium stearyl lactylate | MUIS=D,SMIIC24=D |
+Stearyl tartrate | E483 | | MUIS=D,SMIIC24=D |
+Sorbitan monostearate | E491 | span 60 | MUIS=D,SMIIC24=D |
+Sorbitan tristearate | E492 | span 65 | MUIS=D,SMIIC24=D |
+Sorbitan monolaurate | E493 | span 20 | MUIS=D,SMIIC24=D |
+Sorbitan monooleate | E494 | span 80;sorbitan mono oleate | MUIS=D,SMIIC24=D |
+Sorbitan monopalmitate | E495 | span 40 | MUIS=D,SMIIC24=D |
+Polyoxyethylene (8) stearate | E430 | | MUIS=D,SMIIC24=D |
+Polyoxyethylene (40) stearate | E431 | polyoxyl 40 stearate | MUIS=D,SMIIC24=D |
+Polysorbate 20 | E432 | tween 20;polyoxyethylene 20 sorbitan monolaurate;polyoxyethylene sorbitan monolaurate | MUIS=D,SMIIC24=D |
+Polysorbate 80 | E433 | tween 80;polyoxyethylene 20 sorbitan monooleate;polyoxyethylene sorbitan monooleate;polysorbate | MUIS=D,SMIIC24=D,L_ICECREAM=D |
+Polysorbate 40 | E434 | tween 40;polyoxyethylene 20 sorbitan monopalmitate | MUIS=D,SMIIC24=D |
+Polysorbate 60 | E435 | tween 60;polyoxyethylene 20 sorbitan monostearate | MUIS=D,SMIIC24=D |
+Polysorbate 65 | E436 | tween 65;polyoxyethylene 20 sorbitan tristearate | MUIS=D,SMIIC24=D |
+Salts of fatty acids | E470 | e470a;fatty acid salts;sodium salts of fatty acids;calcium salts of fatty acids;potassium salts of fatty acids;sodium stearate;calcium stearate;potassium stearate | MUIS=D,SMIIC24=D |
+Magnesium stearate | E572 | e470b;magnesium salts of fatty acids;stearate;vegetable stearate | MUIS=D,SMIIC24=D |
+Stearic acid | E570 | fatty acids;fatty acid;palmitic acid;octadecanoic acid | MUIS=D |
+Vegetable stearic acid || stearic acid vegetable;vegetable magnesium stearate;magnesium stearate vegetable;vegetable stearic acid;magnesium stearate vegetable source;vegetable source magnesium stearate | MS1500:plant=A | The label states a plant source, which removes the animal-fat concern.
+Glycerol | E422 | glycerin;glycerine;vegetable glycerol syrup;glycerol syrup;glycerol humectant | MUIS=D,SMIIC24=D,AHF=D | Glycerol can be animal, plant or synthetic. The label usually does not say.
+Vegetable glycerin || vegetable glycerine;vegetable glycerol;glycerin vegetable;glycerine vegetable;palm glycerin;glycerol vegetable;glycerin of vegetable origin | MS1500:plant=A | The label states a plant source, which removes the animal-fat concern that applies to ordinary glycerol.
+Triacetin | E1518 | glyceryl triacetate;glycerol triacetate;glycerin triacetate | MUIS=D,SMIIC24=D | Made from glycerol, which can come from animal fat.
+Lecithin | E322 | lecithins;e322i;emulsifier lecithin;phosphatidylcholine;partially hydrolyzed lecithin | MUIS=D,SMIIC24=D,AHF=D | Usually from soy or sunflower, but lecithin can also come from animals. This label does not state the source.
+Soy lecithin || soya lecithin;soybean lecithin;soya bean lecithin;lecithin soy;lecithin soya;lecithins soya;lecithin from soy;lecithin from soya;lecithins from soya;lecithin of soya;emulsifier soy lecithin;soy lecithins;soya lecithins;soylecithin;lecithin soybean;hydroxylated soy lecithin;unbleached soy lecithin | MS1500:plant=A,L_CEREAL=A | Lecithin from soybeans is plant based. The usual doubt about lecithin applies only when the source is not stated.
+Sunflower lecithin || lecithin sunflower;lecithins sunflower;lecithin from sunflower;sunflower lecithins;rapeseed lecithin;canola lecithin;lecithin rapeseed;lecithins rapeseed;vegetable lecithin;plant lecithin;lecithin vegetable;lecithin canola | MS1500:plant=A,L_CEREAL=A | Lecithin from a stated plant source avoids the usual doubt about lecithin.
+Egg lecithin || lecithin egg;egg yolk lecithin | BPJPH:b10=A | Lecithin from eggs. Eggs from permitted birds are halal.
+Ammonium phosphatides | E442 | emulsifier yn;ammonium salts of phosphatidic acid;ammonium phosphatide | SMIIC24=D | Made from glycerol and fat. MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful.
+Sucrose acetate isobutyrate | E444 | saib | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24. No other source used by this app clears it by name.
+Glycerol esters of wood rosin | E445 | ester gum;glycerol ester of wood rosin;glyceryl abietate;glycerol ester of gum rosin;ester gums | SMIIC24=D | Uses glycerol, which can come from animal fat.
+Margarine || vegetable margarine;table margarine;margarines;oleomargarine;margarine blend | L_SNACKS=D | Mostly vegetable oil, but it usually contains emulsifiers, vitamins and flavourings whose source should be checked.
+Shortening || baking shortening;pastry shortening;compound fat;baking fat | AHF=D | Shortening can be made from vegetable oil or animal fat, including lard.
+Whipped topping and creamer || non dairy creamer;nondairy creamer;coffee creamer;coffee whitener;creamer;whipped topping;vegetable fat powder | L_ICECREAM=D | Compound product that normally contains caseinate and emulsifiers such as E471, which are doubtful.
+
+@ Flavourings and seasonings | Flavourings are mixtures whose carriers, solvents and animal-derived parts are not shown on a label. LPPOM asks for a halal certificate.
+Flavouring || flavoring;flavour;flavor;flavorings;flavourings;flavours;flavors;natural flavor;natural flavour;natural flavors;natural flavours;natural flavoring;natural flavouring;natural flavorings;natural flavourings;artificial flavor;artificial flavour;artificial flavors;artificial flavours;artificial flavoring;artificial flavouring;artificial flavorings;natural and artificial flavors;natural and artificial flavours;natural and artificial flavor;natural and artificial flavoring;nature identical flavoring;nature identical flavouring;nature identical flavor;aroma;aromas;flavoring substances;flavouring substances;flavoring agent;other natural flavors;permitted flavoring;permitted flavouring;smoke flavor;smoke flavour;smoke flavoring;smoke flavouring;natural smoke flavor;added flavor;synthetic flavor;fruit flavor;strawberry flavor;vanilla flavor;vanilla flavoring;vanilla flavouring;chocolate flavor;butter flavor;caramel flavor;mint flavor;lemon flavor;orange flavor;banana flavor;coffee flavor;natural vanilla flavor;natural vanilla flavoring;artificial vanilla flavor;natural vanilla flavouring;flavoring compounds;flavouring preparations;natural lemon flavor;natural orange flavor;essence;strawberry flavoring;milk flavor;coconut flavor;mango flavor;spice extracts and flavorings | L_VITAMIN=D,L_HONEY=D |
+Rum flavouring || rum flavor;rum flavour;rum flavoring;rum essence;wine flavor;wine flavour;wine flavoring;brandy flavor;whisky flavor;whiskey flavor;beer flavor;champagne flavor;bourbon flavor;rum aroma;liqueur flavor | L_CHOC=D,L_MIRIN=D | May contain or imitate an alcoholic drink. LPPOM warns against chocolate made with rum alcohol flavouring, and MUI does not certify products that imitate khamr.
+Vanilla extract || pure vanilla extract;natural vanilla extract;vanilla bean extract;bourbon vanilla extract;vanilla essence;madagascar vanilla extract;vanilla extracts | L_VANILLA=A,MUIS_ETH=C,AHF=H | Vanilla extract contains alcohol. MUI permits non-khamr alcohol in such flavourings and MUIS allows up to 0.5%, but the American Halal Foundation treats ingredients extracted with alcohol as haram.
+Alcohol | E1510 | ethanol;ethyl alcohol;grain alcohol;denatured alcohol;alcohol denat;edible alcohol;food alcohol;fermented alcohol;alcohol preservative | MUIS=D,MUIS_ETH=D,AHF=H,SMIIC24:4.1.10=D | Alcohol is allowed only as a non-khamr solvent for flavours and colours, within strict limits (MUIS: 0.5% in the flavouring, 0.1% in the product). A label does not show the source or amount.
+Monosodium glutamate | E621 | msg;monosodium l glutamate;sodium glutamate;sodium l glutamate;monosodium glutamate msg;ajinomoto;vetsin;accent seasoning;flavor enhancer msg | MUIS=D,SMIIC24=D,L_MSG=D | Made by fermentation. The microbes' growth medium can include animal-derived material such as pig-derived peptone.
+Glutamic acid | E620 | l glutamic acid;glutamate | MUIS=D,SMIIC24=D,L_MSG=D | Made by fermentation. The growth medium can include animal-derived material.
+Monopotassium glutamate | E622 | potassium glutamate | MUIS=D,SMIIC24=D | Made by fermentation. The growth medium can include animal-derived material.
+Calcium glutamate | E623 | calcium diglutamate | MUIS=D,SMIIC24=D | Made by fermentation. The growth medium can include animal-derived material.
+Monoammonium glutamate | E624 | ammonium glutamate | SMIIC24=D | Made by fermentation. The growth medium can include animal-derived material.
+Magnesium diglutamate | E625 | magnesium glutamate | SMIIC24=D | Made by fermentation. The growth medium can include animal-derived material.
+Disodium guanylate | E627 | sodium guanylate;disodium 5 guanylate;guanylate;e626;guanylic acid;gmp | MUIS=D,SMIIC24=D,L_UMAMI=D | Made from yeast, fish or by fermentation. The source or growth medium is not shown.
+Disodium inosinate | E631 | sodium inosinate;disodium 5 inosinate;inosinate;imp | MUIS=D,SMIIC24=D,L_UMAMI=D | Can be made from meat (including pork), fish or fermentation.
+Inosinic acid | E630 | | SMIIC24=D,L_UMAMI=D | Can be made from meat (including pork), fish or fermentation.
+Dipotassium inosinate | E632 | potassium inosinate | SMIIC24=D | Can be made from meat (including pork), fish or fermentation.
+Calcium inosinate | E633 | | SMIIC24=D | Can be made from meat (including pork), fish or fermentation.
+Calcium ribonucleotides | E634 | calcium 5 ribonucleotides | SMIIC24=D | Can be made from meat (including pork), fish or fermentation.
+Disodium ribonucleotides | E635 | disodium 5 ribonucleotides;sodium ribonucleotides;sodium 5 ribonucleotide;ribonucleotides;i g;disodium inosinate and disodium guanylate;disodium inosinate and guanylate;disodium guanylate and inosinate;disodium guanylate and disodium inosinate | MUIS=D,SMIIC24=D,L_UMAMI=D | A mix of E627 and E631. It can be made from meat (including pork), fish or fermentation.
+Yeast extract || autolyzed yeast extract;autolysed yeast extract;autolyzed yeast;yeast extract powder;hydrolyzed yeast;torula yeast extract;marmite;yeast extracts;autolyzed yeast powder | L_UMAMI=D | A microbial product. LPPOM requires a halal certificate for microbial products because the growth medium and enzymes may not be halal.
+Glycine | E640 | glycine and its sodium salt | SMIIC24=D | An amino acid that can be made from animal gelatin or by synthesis.
+L-leucine | E641 | leucine | SMIIC24=D | An amino acid that can come from animal, plant or fermentation sources.
+Soy sauce || shoyu;soya sauce;soy sauce powder;tamari;dark soy sauce;light soy sauce;soya sauce powder;tamari soy sauce;naturally brewed soy sauce;kecap manis;sweet soy sauce;soy sauce solids | L_SOY=D,L_SHOYU=C | Pure brewed soy sauce raises no concern for LPPOM, but added flavourings, animal extracts or mirin can. Check its sub-ingredients.
+Worcestershire sauce || worcester sauce;teriyaki sauce;barbecue sauce;bbq sauce;hoisin sauce;worcestershire sauce powder | - | A compound sauce. Its own ingredient list is needed before it can be assessed.
+Hydrolysed vegetable protein || hydrolyzed vegetable protein;hvp;hydrolyzed soy protein;hydrolysed soya protein;hydrolyzed corn protein;hydrolyzed wheat protein;hydrolyzed plant protein;hydrolyzed wheat gluten;hydrolysed plant protein;hydrolyzed corn gluten;hydrolyzed protein;textured hydrolyzed vegetable protein | L_ENZYME=D | The protein is plant based, but it may be broken down with enzymes, which can come from pigs.
+Chocolate || dark chocolate;milk chocolate;white chocolate;semisweet chocolate;semi sweet chocolate;chocolate chips;chocolate coating;bittersweet chocolate;couverture chocolate;compound chocolate;chocolate chunks;chocolate flavored coating;chocolate syrup;milk chocolate chips;semisweet chocolate chips | L_SNACKS=D,L_CHOC=D | Cocoa is halal, but chocolate usually contains emulsifiers, whey, lactose or flavourings that should be checked.
+
+@ Vinegar and acids | Made by fermentation or from wine or whey, so the source or growth medium matters.
+Vinegar || white vinegar;spirit vinegar;alcohol vinegar;distilled vinegar;distilled white vinegar;vinegar powder;rice vinegar;apple cider vinegar;cider vinegar;coconut vinegar;cane vinegar;date vinegar;fruit vinegar;grain vinegar;white distilled vinegar;dried vinegar;cultured vinegar;buffered vinegar;apple vinegar | DAR=A,L_VINEGAR=A,AHF=C | Vinegar is halal by consensus once it has fully turned from alcohol. The American Halal Foundation still advises that no alcohol be used to make it.
+Wine vinegar || red wine vinegar;white wine vinegar;balsamic vinegar;balsamic vinegar of modena;champagne vinegar;sherry vinegar;balsamic glaze;grape vinegar | DAR=A,L_VINEGAR=A,IQA=D,AHF=D | Egypt's Dar al-Ifta and Indonesia's MUI allow vinegar made from wine. Other scholars forbid it when the wine is deliberately converted, so it stays doubtful.
+Malt vinegar || barley malt vinegar;malt vinegar powder | AHF=D,DAR=A | Made from ale. The American Halal Foundation says it is typically not halal, while Dar al-Ifta permits all vinegar.
+Acetic acid | E260 | glacial acetic acid;ethanoic acid;acidity regulator acetic acid | MUIS=D,BPJPH:f36=A | Synthetic acetic acid is exempt in Indonesia, but it can also be made by fermenting alcohol, so MUIS marks it doubtful.
+Lactic acid | E270 | l lactic acid;dl lactic acid | MUIS=D,SMIIC24=D | Made by bacterial fermentation, sometimes using whey.
+Sodium lactate | E325 | | MUIS=D,SMIIC24=D | Made from lactic acid, which comes from fermentation and sometimes from whey.
+Potassium lactate | E326 | | MUIS=D,SMIIC24=D | Made from lactic acid, which comes from fermentation and sometimes from whey.
+Calcium lactate | E327 | | MUIS=D,SMIIC24=D | Made from lactic acid, which comes from fermentation and sometimes from whey.
+Ammonium lactate | E328 | | MUIS=D | Made from lactic acid, which comes from fermentation and sometimes from whey.
+Magnesium lactate | E329 | | MUIS=D | Made from lactic acid, which comes from fermentation and sometimes from whey.
+Citric acid | E330 | citric acid anhydrous;citric acid monohydrate;anhydrous citric acid;acidulant citric acid;acidity regulator citric acid | MUIS=D,L_CEREAL=D | Made by fermenting sugar with mould. MUIS marks it doubtful and LPPOM says the growth medium must be free of unclean material. Many certified halal products contain it.
+Sodium citrate | E331 | trisodium citrate;sodium citrates;monosodium citrate;disodium citrate;tri sodium citrate;sodium dihydrogen citrate | MUIS=D,SMIIC24=D | Made from citric acid, a fermentation product.
+Potassium citrate | E332 | tripotassium citrate;potassium citrates;monopotassium citrate | MUIS=D,SMIIC24=D | Made from citric acid, a fermentation product.
+Calcium citrate | E333 | tricalcium citrate;calcium citrates | MUIS=D,SMIIC24=D | Made from citric acid, a fermentation product.
+Triammonium citrate | E380 | ammonium citrate | MUIS=D | Made from citric acid, a fermentation product.
+Ferric ammonium citrate | E381 | ammonium ferric citrate | MUIS=D | Made from citric acid, a fermentation product.
+Tartaric acid | E334 | l tartaric acid | MUIS=D,SMIIC24=D | Commercially a by-product of wine making.
+Sodium tartrate | E335 | sodium tartrates;disodium tartrate | MUIS=D,SMIIC24=D | Made from tartaric acid, a by-product of wine making.
+Cream of tartar | E336 | potassium bitartrate;potassium tartrate;potassium hydrogen tartrate;potassium acid tartrate;monopotassium tartrate | MUIS=D,SMIIC24=D | A by-product of the wine industry.
+Potassium sodium tartrate | E337 | sodium potassium tartrate;rochelle salt | MUIS=D,SMIIC24=D | Made from tartaric acid, a by-product of wine making.
+Metatartaric acid | E353 | | MUIS=D,SMIIC24=D | Made from tartaric acid, a by-product of wine making.
+Calcium tartrate | E354 | | SMIIC24=D | Made from tartaric acid, a by-product of wine making.
+Malic acid | E296 | dl malic acid;l malic acid | SMIIC24=D,BPJPH:f2490=A | Synthetic malic acid is on Indonesia's exempt list.
+Fumaric acid | E297 | | MUIS=D,SMIIC24=D,BPJPH:f1823=A | Synthetic fumaric acid is exempt in Indonesia, but it can also be made by fermentation, so MUIS marks it doubtful.
+Sodium fumarate | E365 | | MUIS=D | Made from fumaric acid, which can come from fermentation.
+Potassium fumarate | E366 | | MUIS=D | Made from fumaric acid, which can come from fermentation.
+Calcium fumarate | E367 | | MUIS=D | Made from fumaric acid, which can come from fermentation.
+Succinic acid | E363 | | MUIS=D | MUIS marks it doubtful because of its source or manufacturing process.
+Adipic acid | E355 | hexanedioic acid | SMIIC24=D,BPJPH:f1824=A | A synthetic acid on Indonesia's exempt list.
+Potassium malate | E351 | | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24. No other source used by this app clears it by name.
+Sodium malate | E350 | sodium malates;sodium hydrogen malate;disodium malate | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24. No other source used by this app clears it by name.
+Calcium malate | E352 | calcium malates | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24. No other source used by this app clears it by name.
+Glucono delta-lactone | E575 | gdl;glucono delta lactone;gluconolactone;gluconic acid;e574 | MUIS=D,SMIIC24=D,BPJPH:f3547=A | Exempt in Indonesia, but it is often made by fermentation, so MUIS marks it doubtful.
+
+@ Vitamins, antioxidants and preservatives | MUIS marks this doubtful because of its source, carriers or manufacturing process.
+Ascorbic acid | E300 | vitamin c;l ascorbic acid;ascorbic acid vitamin c;vitamin c ascorbic acid | MUIS=D,SMIIC24=D,L_VITAMIN=D | Vitamin C may be made with microbes whose growth medium must be halal, and may be coated with gelatin.
+Sodium ascorbate | E301 | sodium l ascorbate | SMIIC24=D,L_VITAMIN=D | Made from vitamin C, which may be produced with microbes on an unknown growth medium.
+Calcium ascorbate | E302 | | SMIIC24=D,L_VITAMIN=D | Made from vitamin C, which may be produced with microbes on an unknown growth medium.
+Potassium ascorbate | E303 | | L_VITAMIN=D | Made from vitamin C, which may be produced with microbes on an unknown growth medium.
+Ascorbyl palmitate | E304 | ascorbyl stearate;fatty acid esters of ascorbic acid;l ascorbyl palmitate | MUIS=D,SMIIC24=D | Made from vitamin C and palmitic acid. The fatty acid can come from animal fat.
+Mixed tocopherols | E306 | tocopherol rich extract;mixed tocopherols concentrate;natural vitamin e;natural mixed tocopherols;tocopherols mixed;tocopherol concentrate mixed;tocopherols soy | MS1500:plant=A,SMIIC24=D | Extracted from vegetable oils such as soya.
+Alpha-tocopherol | E307 | vitamin e;tocopherol;tocopherols;alpha tocopherol;dl alpha tocopherol;d alpha tocopherol;tocopheryl acetate;vitamin e acetate;alpha tocopheryl acetate;dl alpha tocopheryl acetate;tocopherol acetate | SMIIC24=D,L_VITAMIN=D | Vitamin E is usually synthetic or from vegetable oil, but the source and any gelatin coating are not shown.
+Gamma-tocopherol | E308 | | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24.
+Delta-tocopherol | E309 | | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24.
+Erythorbic acid | E315 | isoascorbic acid;e317 | MUIS=D | Produced by fermentation of sugar.
+Sodium erythorbate | E316 | sodium isoascorbate;e318 | MUIS=D | Made from erythorbic acid, a fermentation product.
+TBHQ | E319 | tertiary butylhydroquinone;tert butylhydroquinone;tertiary butyl hydroquinone;t butylhydroquinone | MUIS=D,SMIIC24=D,BPJPH:f998=A | A petroleum-derived antioxidant. Exempt in Indonesia, but MUIS and OIC/SMIIC 24 list it as doubtful.
+BHA | E320 | butylated hydroxyanisole;butylhydroxyanisole | MUIS=D,SMIIC24=D | A synthetic antioxidant that MUIS and OIC/SMIIC 24 both list as doubtful, commonly because of the carrier used.
+BHT | E321 | butylated hydroxytoluene;butylhydroxytoluene | MUIS=D,SMIIC24=D | A synthetic antioxidant that MUIS and OIC/SMIIC 24 both list as doubtful, commonly because of the carrier used.
+Nisin | E234 | nisin preparation | MUIS=D,SMIIC24=D | Produced by bacteria. The growth medium may include dairy or animal material.
+Natamycin | E235 | pimaricin | MUIS=D,SMIIC24=D | Produced by bacterial fermentation. The growth medium is not shown.
+Propionic acid | E280 | | MUIS=D,SMIIC24=D |
+Sodium propionate | E281 | | MUIS=D,SMIIC24=D,BPJPH:f373=A | Exempt in Indonesia, but MUIS and OIC/SMIIC 24 list it as doubtful.
+Calcium propionate | E282 | calcium propanoate | MUIS=D,SMIIC24=D | A bread preservative that MUIS and OIC/SMIIC 24 both list as doubtful.
+Potassium propionate | E283 | | MUIS=D,SMIIC24=D |
+Riboflavin | E101 | vitamin b2;riboflavine;lactoflavin;riboflavin 5 phosphate;riboflavin 5 phosphate sodium;vitamin b2 riboflavin;riboflavin vitamin b2 | MUIS=D,SMIIC24=D,L_SNACKS=D | Often produced by fermentation, so it depends on the growth medium.
+Thiamine || vitamin b1;thiamin;thiamine mononitrate;thiamin mononitrate;thiamine hydrochloride;thiamin hydrochloride;thiamine mononitrate vitamin b1;thiamin mononitrate vitamin b1;vitamin b1 thiamin mononitrate | L_SNACKS=D,L_VITAMIN=D | LPPOM says this vitamin is non-halal if produced with microbes on non-halal media.
+Folic acid || folate;vitamin b9;folic acid vitamin b9;l methylfolate | L_SNACKS=D,L_VITAMIN=D | LPPOM says this vitamin is non-halal if produced with microbes on non-halal media.
+Niacin | E375 | vitamin b3;nicotinamide;niacinamide;nicotinic acid;niacinamide vitamin b3;niacin vitamin b3 | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Vitamin B6 || pyridoxine;pyridoxine hydrochloride;pyridoxin hydrochloride;pyridoxine hydrochloride vitamin b6;vitamin b6 pyridoxine hydrochloride | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Vitamin B12 || cobalamin;cyanocobalamin;methylcobalamin;vitamin b12 cyanocobalamin;cyanocobalamin vitamin b12 | L_CEREAL=D,L_VITAMIN=D | Produced by microbes, so it depends on the growth medium.
+Biotin || vitamin b7;vitamin h | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Pantothenic acid || vitamin b5;calcium pantothenate;d calcium pantothenate;calcium d pantothenate;pantothenate | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Vitamin A || retinol;retinyl palmitate;vitamin a palmitate;retinyl acetate;vitamin a acetate;vitamin a retinyl palmitate | AHF=D,L_CEREAL=D | May come from animals, and is often stabilised with gelatin.
+Vitamin D || vitamin d3;cholecalciferol;vitamin d2;ergocalciferol;vitamin d3 cholecalciferol;cholecalciferol vitamin d3 | AHF=D,L_CEREAL=D | Vitamin D3 often comes from sheep wool grease or fish oil and may be stabilised with gelatin.
+Vitamin K || vitamin k1;phytonadione;phylloquinone;vitamin k2;menaquinone | L_CEREAL=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Vitamins || vitamin;multivitamin;vitamin premix;vitamins and minerals;vitamin mix;vitamin blend;b vitamins;added vitamins | L_CEREAL=D,L_VITAMIN=D | Vitamins can be animal, microbial, plant or synthetic, and may be coated with gelatin.
+Potassium nitrate | E252 | saltpetre;saltpeter;salt petre | MUIS=D | MUIS marks this doubtful. The Indonesian decree lists the same substance under a different E-number (E249), so it is not relied on here.
+
+@ Sweeteners and starch products | Enzymes used to break down starch can come from plants, microbes or animals.
+Maltodextrin || maltodextrine;corn maltodextrin;tapioca maltodextrin;malto dextrin;maltodextrin corn;resistant maltodextrin;wheat maltodextrin;maltodextrins | L_MALTO=D | Made from starch using enzymes. LPPOM says the enzyme's source must be checked, because it can be animal.
+Glucose syrup || corn syrup;corn syrup solids;dried glucose syrup;glucose syrup solids;glucose fructose syrup;fructose glucose syrup;high fructose corn syrup;hfcs;rice syrup;brown rice syrup;maltose syrup;high maltose corn syrup;wheat glucose syrup;tapioca syrup;invert sugar;invert sugar syrup;invert syrup;invert cane sugar;isoglucose;starch syrup;liquid glucose;glucose solids;high maltose syrup;golden syrup;partially inverted refiners syrup;partially inverted sugar syrup;partially inverted brown sugar syrup | L_ENZYME=D,L_MALTO=D | Made from starch or sugar using enzymes, whose source should be checked.
+Dextrose and fructose || dextrose;glucose;dextrose monohydrate;fructose;crystalline fructose;d glucose;anhydrous dextrose;corn sugar;glucose powder;corn dextrose;maltose;grape sugar;trehalose;isomaltulose;tagatose;allulose | L_ENZYME=D,L_MALTO=D | Made from starch using enzymes, whose source should be checked.
+Enzyme-treated starch | E1405 | enzymatically modified starch;e1405 | MUIS=D | The enzyme used can come from different sources.
+Hydrogenated glucose syrup | E965 | maltitol;maltitol syrup;hydrogenated starch hydrolysate;hydrogenated starch hydrolysates | MUIS=D | Made from starch syrup, whose enzymes can come from different sources.
+Sorbitol | E420 | sorbitol syrup;d sorbitol;glucitol | MUIS=D,SMIIC24=D | Made from glucose, which is produced with enzymes.
+Mannitol | E421 | manna sugar | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Isomalt | E953 | hydrogenated isomaltulose | SMIIC24=D | Listed as doubtful by OIC/SMIIC 24, because enzymes are used to make it.
+Lactitol | E966 | | SMIIC24=D | Made from lactose, a by-product of cheese making.
+Xylitol | E967 | | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Polydextrose | E1200 | polydextroses;litesse | MUIS=D,SMIIC24=D | Made from glucose, sorbitol and citric acid, each of which is itself doubtful.
+Aspartame | E951 | nutrasweet;equal;aspartame acesulfame salt;e962 | MUIS=D,SMIIC24=D,L_VITAMIN=D | Made from two amino acids whose source must be known to be halal.
+Acesulfame K | E950 | acesulfame potassium;acesulphame potassium;ace k;acesulphame k;sunett;acesulfame | SMIIC24=D | A synthetic sweetener. MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Sucralose | E955 | splenda;trichlorogalactosucrose | SMIIC24=D | Made from sugar. OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Cyclamate | E952 | sodium cyclamate;calcium cyclamate;cyclamic acid | SMIIC24=D | A synthetic sweetener. OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Saccharin | E954 | sodium saccharin;calcium saccharin;potassium saccharin;saccharine;saccharin sodium | BPJPH:f329=A,SMIIC24=D | A synthetic sweetener on Indonesia's exempt list.
+Beta-cyclodextrin | E459 | cyclodextrin | SMIIC24=D | Made from starch with enzymes.
+Sugar || cane sugar;white sugar;brown sugar;raw sugar;sucrose;icing sugar;powdered sugar;confectioners sugar;confectioner's sugar;caster sugar;granulated sugar;beet sugar;evaporated cane juice;cane juice;evaporated cane sugar;demerara sugar;muscovado;muscovado sugar;coconut sugar;palm sugar;jaggery;panela;sugar cane;sugarcane;sugar cane juice;gula melaka;turbinado sugar;organic cane sugar;light brown sugar;dark brown sugar;refined sugar;liquid sugar;sugar syrup;cane syrup;pure cane sugar;sugars;soft brown sugar;pearl sugar;rock sugar;dried cane syrup;caramelized sugar;burnt sugar;cane sugar syrup;rapadura;piloncillo;date sugar | BPJPH:a25=A,MS1500:plant=A,L_SUGAR=C | Sugar is plant based, and cane, coconut and palm sugar are on Indonesia's exempt list. LPPOM notes that some refineries whiten sugar with bone char, which a label will not show.
+Molasses || blackstrap molasses;cane molasses;treacle;black treacle;molasses powder;date syrup;maple syrup;agave syrup;agave nectar;agave;maple sugar;date paste;carob syrup;silan;cane treacle | AHF=A,MS1500:plant=A | A plant sweetener. Halal when free of non-halal additives or processing aids.
+Stevia | E960 | steviol glycosides;stevia extract;stevia leaf extract;rebaudioside a;reb a;stevia leaf;steviol glycoside;stevia rebaudiana;rebiana;purified stevia leaf extract;e960a;stevioside | BPJPH:a24=A,MS1500:plant=A,AHF=A | A sweetener extracted from the stevia leaf.
+Monk fruit extract || monk fruit;luo han guo;luo han guo extract;monk fruit juice concentrate | MS1500:plant=A | A sweetener extracted from a fruit.
+Thaumatin | E957 | | MS1500:plant=A | A sweet protein from an African fruit. MUIS lists it without a doubtful mark.
+Inulin and fibre || inulin;chicory root fiber;chicory root extract;chicory fiber;oligofructose;chicory inulin;oat fiber;wheat fiber;pea fiber;citrus fiber;bamboo fiber;psyllium;psyllium husk;apple fiber;soluble corn fiber;dietary fiber;vegetable fiber;acacia fiber;chicory root;beta glucan;oat beta glucan;sugar beet fiber;beet fiber;carrot fiber;potato fiber;fructooligosaccharides;chicory;roasted chicory;psyllium husk powder | MS1500:plant=A | Plant fibre.
+
+@ Doubtful colours | MUIS marks this natural or carotenoid colour doubtful because of the solvents, oils or carriers used, which can include gelatin.
+Chlorophyll | E140 | chlorophylls;chlorophyllin;chlorophyllins | MUIS=D,SMIIC24=D | Extracted from plants, but often with ethanol.
+Copper chlorophyll | E141 | copper complexes of chlorophylls;copper chlorophyllin;copper chlorophylls;sodium copper chlorophyllin;copper complexes of chlorophyllins | MUIS=D,SMIIC24=D | Made from chlorophyll, which is often extracted with ethanol.
+Vegetable carbon | E153 | carbon black;vegetable charcoal;activated charcoal;charcoal;activated carbon | MUIS=D,SMIIC24=D | Charcoal can come from plants or animal bones.
+Beta-carotene | E160a | beta carotene;carotene;carotenes;mixed carotenes;alpha carotene;provitamin a;color beta carotene;carotene color;e160;natural beta carotene;e160ai;e160aii | MUIS=D,SMIIC24=D |
+Annatto | E160b | annatto extract;annatto color;bixin;norbixin;annatto bixin;annatto norbixin;achiote;annatto extracts;e160bi;e160bii;annatto extract color | MUIS=D,SMIIC24=D |
+Paprika extract | E160c | paprika oleoresin;oleoresin paprika;capsanthin;capsorubin;paprika extract color;paprika color;extractives of paprika | MUIS=D,SMIIC24=D |
+Lycopene | E160d | lycopene extract | MUIS=D |
+Beta-apo-8'-carotenal | E160e | beta apo 8 carotenal;apocarotenal;apo carotenal | MUIS=D,SMIIC24=D |
+Ethyl ester of beta-apo-8'-carotenoic acid | E160f | beta apo 8 carotenoic acid ethyl ester | MUIS=D,SMIIC24=D |
+Lutein | E161b | lutein esters;marigold extract;tagetes extract | MUIS=D,SMIIC24=D |
+Xanthophylls | E161 | flavoxanthin;cryptoxanthin;rubixanthin;violaxanthin;rhodoxanthin;e161a;e161c;e161d;e161e;e161f;zeaxanthin;xanthophyll | MUIS=D |
+Canthaxanthin | E161g | | MUIS=D,SMIIC24=D |
+Anthocyanins | E163 | anthocyanin;grape skin extract;grape color extract;enocyanin;grape skin;black carrot extract;purple carrot extract | MUIS=D | A plant colour from sources such as grape skin or red cabbage, marked doubtful by MUIS.
+Calcium carbonate | E170 | chalk;calcium carbonates;ground limestone;precipitated calcium carbonate | MUIS=D,SMIIC24=D,BPJPH:f2592=A | Mined chalk is exempt in Indonesia, but MUIS notes that calcium carbonate can also come from animal bone.
+Caramel colour | E150 | caramel color;caramel colour;e150a;e150b;e150c;e150d;caramel color added;sulphite ammonia caramel;ammonia caramel;sulfite ammonia caramel;plain caramel;color caramel;colour caramel;caramel coloring;caramel colouring;caramel e150d;caramel e150c;caramelised sugar syrup;sulphite ammonia caramel e150d | SMIIC24=D | Made by heating sugars. MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Caramel || caramel sauce;caramel pieces;toffee;dulce de leche;caramel syrup | - | As a food, caramel usually contains milk, butter, glucose syrup or flavourings that this name does not show.
+Amaranth colour | E123 | amaranth dye;red 2;red no 2;fd and c red 2;amaranth color | SMIIC24=D | A synthetic dye. MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Colouring || coloring;color;colour;colors;colours;colorings;artificial color;artificial colors;artificial colour;artificial colours;natural color;natural colour;natural colors;natural colours;food coloring;food color;permitted color;permitted colour;permitted coloring;added color;color added;permitted food coloring;synthetic color;artificial coloring;artificial colouring | - | The specific colour is not named. Some colours are halal and at least one, carmine (E120), is disputed.
+
+@ Cleared colours | A synthetic colour named on Indonesia's exempt list. MUIS lists it without a doubtful mark.
+Tartrazine | E102 | yellow 5;fd and c yellow 5;yellow no 5;fd and c yellow no 5;ci 19140;yellow 5 lake;tartrazine yellow;tartrazine lake;acid yellow 23 | BPJPH:f997=A,SMIIC24=D |
+Quinoline yellow | E104 | ci 47005;quinoline yellow ws;d and c yellow 10 | BPJPH:f2855=A,SMIIC24=D |
+Yellow 2G | E107 | | BPJPH:f3128=A |
+Sunset yellow FCF | E110 | yellow 6;fd and c yellow 6;yellow no 6;sunset yellow;ci 15985;orange yellow s;yellow 6 lake;fd and c yellow no 6 | BPJPH:f984=A,SMIIC24=D |
+Carmoisine | E122 | azorubine;ci 14720;acid red 14 | BPJPH:f2830=A,SMIIC24=D |
+Ponceau 4R | E124 | cochineal red a;ci 16255;ponceau;brilliant scarlet 4r;new coccine | BPJPH:f3105=A,SMIIC24=D | A synthetic colour named on Indonesia's exempt list. Despite the alias "cochineal red A", it does not come from insects.
+Erythrosine | E127 | red 3;fd and c red 3;ci 45430;fd and c red no 3;red no 3 | BPJPH:f3126=A,SMIIC24=D |
+Red 2G | E128 | | BPJPH:f3111=A,SMIIC24=D |
+Allura red AC | E129 | red 40;fd and c red 40;red no 40;allura red;ci 16035;red 40 lake;fd and c red no 40;red 40 aluminum lake | BPJPH:f3024=A,SMIIC24=D |
+Patent blue V | E131 | ci 42051;patent blue | BPJPH:f3131=A,SMIIC24=D |
+Indigo carmine | E132 | indigotine;blue 2;fd and c blue 2;ci 73015;indigotin;fd and c blue no 2;blue 2 lake | BPJPH:f3124=A,SMIIC24=D | A synthetic blue named on Indonesia's exempt list. Despite the name it is unrelated to carmine (E120).
+Brilliant blue FCF | E133 | blue 1;fd and c blue 1;brilliant blue;ci 42090;fd and c blue no 1;blue no 1;blue 1 lake | BPJPH:f3007=A,SMIIC24=D |
+Green S | E142 | brilliant green bs;lissamine green;ci 44090 | BPJPH:f2848=A,SMIIC24=D |
+Brilliant black BN | E151 | black pn;brilliant black;ci 28440;brilliant black pn | BPJPH:f3122=A,SMIIC24=D |
+Brown FK | E154 | | BPJPH:f3129=A |
+Brown HT | E155 | chocolate brown ht;ci 20285 | BPJPH:f3125=A,SMIIC24=D |
+Pigment rubine | E180 | litholrubine bk;lithol rubine bk;lithol rubine | BPJPH:f2837=A |
+Curcumin | E100 | turmeric extract;turmeric color;turmeric oleoresin;oleoresin turmeric;curcumins;turmeric yellow;ci 75300;extractives of turmeric;curcumin color | MS1500:plant=A,SMIIC24=D | A yellow colour from turmeric root.
+Beetroot red | E162 | beet red;betanin;beet color;beet juice color;beetroot red betanin;beet extract;beetroot extract;beet juice concentrate color | BPJPH:f3132=A,MS1500:plant=A | A red colour from beetroot.
+Titanium dioxide | E171 | ci 77891;titanium dioxide color | BPJPH:e4=A,SMIIC24=D | A mineral white pigment named on Indonesia's exempt list. Note that the EU no longer allows it in food for safety reasons.
+Iron oxides | E172 | iron oxide;red iron oxide;black iron oxide;yellow iron oxide;iron hydroxides;iron oxides and hydroxides | BPJPH:f3500=A | A mineral pigment named on Indonesia's exempt list.
+Aluminium | E173 | aluminum;aluminum powder | BPJPH:e1=A | A metal used as a surface colour, on Indonesia's exempt list.
+Silver | E174 | silver leaf | BPJPH:e20=A | A metal used as a surface colour, on Indonesia's exempt list.
+Gold | E175 | gold leaf;edible gold | MS1500:mineral=A | A natural metal. Natural minerals are halal unless harmful.
+Colouring foods || fruit and vegetable juice color;vegetable juice color;fruit juice color;vegetable juice for color;fruit juice for color;fruit and vegetable juice for color;spirulina extract;spirulina;spirulina concentrate;safflower extract;safflower;safflower concentrate;fruit and vegetable concentrates;fruit and vegetable concentrate;carrot concentrate;vegetable juice concentrate;vegetable juice;radish concentrate;radish extract;sweet potato extract;red cabbage extract;hibiscus extract;gardenia extract;gardenia blue;purple sweet potato color;butterfly pea flower extract;spirulina color;red radish extract;fruit extract;fruit extracts;purple sweet potato concentrate;hibiscus concentrate;blackcurrant concentrate;coloring foods;colouring foods;algae extract;pumpkin concentrate;apple concentrate;apple extract | MS1500:plant=A | Colour from fruit, vegetables or algae.
+
+@ Cleared mineral and synthetic additives | A mineral or synthetic additive named on Indonesia's exempt list. MUIS lists it without a doubtful mark.
+Sorbic acid | E200 | | BPJPH:f41=A |
+Sodium sorbate | E201 | | BPJPH:f2972=A |
+Potassium sorbate | E202 | preservative potassium sorbate | BPJPH:f41=C,SMIIC24=D | Made by neutralising sorbic acid. The parent acid is on Indonesia's exempt list, but this salt is not named there and OIC/SMIIC 24 lists it as doubtful.
+Calcium sorbate | E203 | | BPJPH:f2971=A |
+Benzoic acid | E210 | | BPJPH:f37=A,SMIIC24=D |
+Sodium benzoate | E211 | benzoate of soda;preservative sodium benzoate | BPJPH:f325=A,SMIIC24=D |
+Potassium benzoate | E212 | | BPJPH:f3264=A |
+Calcium benzoate | E213 | | BPJPH:f3263=A |
+Ethylparaben | E214 | ethyl p hydroxybenzoate;ethyl 4 hydroxybenzoate;e215;sodium ethylparaben | BPJPH:f3501=A |
+Propylparaben | E216 | propyl p hydroxybenzoate;propyl paraben;e217;propyl 4 hydroxybenzoate | BPJPH:f404=A |
+Methylparaben | E218 | methyl p hydroxybenzoate;methyl paraben;e219;methyl 4 hydroxybenzoate;sodium methylparaben | BPJPH:f3504=A |
+Sulphur dioxide | E220 | sulfur dioxide;sulphites;sulfites;sulphite;sulfite;sulfiting agents;sulfur dioxide preservative;sulphur dioxide preservative;so2 | BPJPH:f3506=A |
+Sodium sulphite | E221 | sodium sulfite | BPJPH:f3507=A |
+Sodium bisulphite | E222 | sodium bisulfite;sodium hydrogen sulfite;sodium hydrogen sulphite | BPJPH:f3508=A |
+Sodium metabisulphite | E223 | sodium metabisulfite;metabisulfite;sodium metabisulphate | BPJPH:f324=A |
+Potassium metabisulphite | E224 | potassium metabisulfite | BPJPH:f2955=A |
+Potassium sulphite | E225 | potassium sulfite | BPJPH:f2953=A |
+Calcium sulphite | E226 | calcium sulfite | BPJPH:f3509=A |
+Calcium bisulphite | E227 | calcium hydrogen sulphite;calcium bisulfite;calcium hydrogen sulfite | BPJPH:f3510=A,SMIIC24=D |
+Potassium bisulphite | E228 | potassium hydrogen sulfite;potassium bisulfite | BPJPH:f2954=A |
+Biphenyl | E230 | diphenyl | BPJPH:f3511=A |
+Orthophenyl phenol | E231 | 2 hydroxybiphenyl;o phenylphenol | BPJPH:f3512=A |
+Sodium orthophenyl phenol | E232 | sodium o phenylphenate | BPJPH:f3513=A |
+Hexamine | E239 | hexamethylene tetramine | BPJPH:f3515=A |
+Sodium nitrite | E250 | curing salt;pink curing salt;nitrite;nitrites | BPJPH:f2763=A,SMIIC24=D | A synthetic curing agent on Indonesia's exempt list. It is mainly used in cured meat, so check the meat itself.
+Sodium nitrate | E251 | chile saltpetre;nitrate | BPJPH:f3517=A |
+Potassium acetate | E261 | | BPJPH:f3518=A,SMIIC24=D |
+Sodium acetate | E262 | sodium diacetate;sodium acetates;sodium hydrogen acetate | BPJPH:f383=A,SMIIC24=D |
+Calcium acetate | E263 | | BPJPH:f3520=A,SMIIC24=D |
+Carbon dioxide | E290 | co2;carbonated;carbonation | BPJPH:f399=A |
+Propyl gallate | E310 | | BPJPH:f378=A |
+Phosphoric acid | E338 | orthophosphoric acid;acidulant phosphoric acid | BPJPH:f38=A |
+Sodium phosphates | E339 | sodium phosphate;disodium phosphate;trisodium phosphate;monosodium phosphate;disodium hydrogen phosphate;sodium dihydrogen phosphate;disodium orthophosphate | BPJPH:f3521=A |
+Potassium phosphates | E340 | potassium phosphate;dipotassium phosphate;monopotassium phosphate;tripotassium phosphate;dipotassium hydrogen phosphate;potassium dihydrogen phosphate | BPJPH:f3524=A,SMIIC24=D |
+Calcium phosphates | E341 | calcium phosphate;tricalcium phosphate;dicalcium phosphate;monocalcium phosphate;tri calcium phosphate;tribasic calcium phosphate;dicalcium phosphate dihydrate | BPJPH:f3526=A,SMIIC24=D | Mineral calcium phosphate is on Indonesia's exempt list. Bone phosphate is a separate additive (E542).
+Magnesium phosphates | E343 | magnesium phosphate;dimagnesium phosphate;trimagnesium phosphate | BPJPH:f2608=A,SMIIC24=D |
+Calcium disodium EDTA | E385 | calcium disodium edta;edta;disodium edta;calcium disodium ethylenediaminetetraacetate | BPJPH:f2752=A |
+Phosphates | E450 | diphosphates;polyphosphates;triphosphates;sodium acid pyrophosphate;disodium pyrophosphate;disodium diphosphate;tetrasodium pyrophosphate;sodium tripolyphosphate;sodium hexametaphosphate;sodium polyphosphate;pentasodium triphosphate;e451;e452;e450i;sapp;pyrophosphates;tetrasodium diphosphate;potassium tripolyphosphate;tetrapotassium pyrophosphate;stabilizer triphosphates;e450a;e450b;e450c;disodium dihydrogen pyrophosphate;sodium polyphosphates;sodium phosphates polyphosphates;phosphate | BPJPH:f3527=A |
+Sodium bicarbonate | E500 | baking soda;bicarbonate of soda;sodium hydrogen carbonate;sodium carbonate;sodium carbonates;sodium bicarb;e500ii;raising agent sodium bicarbonate;soda ash;sodium sesquicarbonate;washing soda | BPJPH:f231=A,SMIIC24=D |
+Potassium carbonate | E501 | potassium bicarbonate;potassium hydrogen carbonate;potassium carbonates;potash | BPJPH:f3141=A,SMIIC24=D |
+Ammonium bicarbonate | E503 | ammonium carbonate;ammonium hydrogen carbonate;ammonium carbonates;bakers ammonia;e503ii | BPJPH:f2573=A |
+Magnesium carbonate | E504 | magnesium hydroxide carbonate;magnesium carbonates | BPJPH:f2896=A,SMIIC24=D |
+Hydrochloric acid | E507 | | BPJPH:f365=A |
+Potassium chloride | E508 | salt substitute;potassium salt | BPJPH:f163=A,SMIIC24=D |
+Calcium chloride | E509 | firming agent calcium chloride | BPJPH:f168=A,SMIIC24=D |
+Ammonium chloride | E510 | | BPJPH:f31=A |
+Magnesium chloride | E511 | nigari | BPJPH:f2593=A,SMIIC24=D |
+Sulphuric acid | E513 | sulfuric acid | BPJPH:f42=A |
+Sodium sulphate | E514 | sodium sulfate;sodium sulfates;sodium hydrogen sulfate | BPJPH:f3529=A,SMIIC24=D |
+Potassium sulphate | E515 | potassium sulfate | BPJPH:f3530=A |
+Calcium sulphate | E516 | calcium sulfate;gypsum | BPJPH:f170=A,SMIIC24=D |
+Magnesium sulphate | E518 | magnesium sulfate;epsom salt | BPJPH:f204=A |
+Copper sulphate | E519 | copper sulfate;cupric sulfate;copper gluconate and sulfate;cupric sulphate | BPJPH:f2712=A |
+Aluminium sulphate salts | E522 | aluminum potassium sulfate;potassium alum;alum;aluminum sulfate;sodium aluminum sulfate;e520;e521;e523 | BPJPH:e22=A,BPJPH:f24=A |
+Sodium hydroxide | E524 | caustic soda;lye | BPJPH:f323=A,SMIIC24=D |
+Potassium hydroxide | E525 | caustic potash | BPJPH:f368=A,SMIIC24=D |
+Calcium hydroxide | E526 | slaked lime;lime calcium hydroxide;hydrated lime | BPJPH:f166=A |
+Ammonium hydroxide | E527 | | BPJPH:f366=A,SMIIC24=D |
+Calcium oxide | E529 | quicklime | BPJPH:f3531=A |
+Magnesium oxide | E530 | | BPJPH:e2=A |
+Sodium ferrocyanide | E535 | yellow prussiate of soda | BPJPH:f3533=A |
+Potassium ferrocyanide | E536 | anticaking agent e536 | BPJPH:f3534=A |
+Calcium ferrocyanide | E538 | | BPJPH:f3535=A |
+Sodium aluminium phosphate | E541 | sodium aluminum phosphate | BPJPH:f2522=A |
+Ammonium polyphosphates | E545 | | BPJPH:f3536=A |
+Silicon dioxide | E551 | silica;silicon dioxide anticaking agent;amorphous silica;silicium dioxide;colloidal silicon dioxide;anti caking agent silicon dioxide;hydrated silica | BPJPH:f391=A,SMIIC24=D |
+Calcium silicate | E552 | | BPJPH:f3537=A |
+Magnesium silicate and talc | E553 | magnesium silicate;talc;e553a;e553b;talcum;magnesium trisilicate | BPJPH:f405=A |
+Sodium aluminosilicate | E554 | sodium aluminum silicate;sodium silicoaluminate;sodium aluminium silicate | BPJPH:f3538=A |
+Calcium aluminosilicate | E556 | calcium aluminum silicate;calcium aluminium silicate | BPJPH:f3539=A,SMIIC24=D |
+Bentonite | E558 | | BPJPH:e5=A |
+Kaolin | E559 | aluminum silicate;aluminium silicate | BPJPH:e10=A |
+Dimethylpolysiloxane | E900 | dimethicone;polydimethylsiloxane;antifoaming agent dimethylpolysiloxane;simethicone;silicone oil | BPJPH:f3540=A |
+Mineral oil | E905 | paraffin;petrolatum;white mineral oil;paraffin wax;petroleum jelly;microcrystalline wax;e905a;e905c | BPJPH:f2485=A |
+Potassium bromate | E924 | bromated flour | BPJPH:f3541=A | On Indonesia's exempt list. Halal status is separate from safety: several countries ban it in food.
+Chlorine | E925 | chlorine gas | BPJPH:f3542=A |
+Chlorine dioxide | E926 | | BPJPH:f3543=A |
+Azodicarbonamide | E927 | ada;azodicarbonamide dough conditioner;e927a | BPJPH:f3544=A | On Indonesia's exempt list. Halal status is separate from safety: some countries do not allow it in food.
+Benzoyl peroxide | E928 | | BPJPH:f59=A |
+Nitrogen | E941 | nitrogen gas;e931 | BPJPH:f2487=A |
+Oxygen | E948 | | BPJPH:f392=A |
+Propylene glycol | E1520 | propane 1 2 diol;monopropylene glycol | MUIS=D,SMIIC24=D,BPJPH:f402=A | Synthetic propylene glycol is exempt in Indonesia, but MUIS notes that it can also be made from glycerol.
+Ferrous sulphate || ferrous sulfate;iron sulfate;ferric sulfate | BPJPH:f395=A | A mineral salt on Indonesia's exempt list.
+Ferrous fumarate || iron fumarate | BPJPH:f394=A | An iron salt on Indonesia's exempt list.
+Ferric pyrophosphate || iron pyrophosphate;ferric phosphate;ferric orthophosphate | BPJPH:f2591=A | An iron salt on Indonesia's exempt list.
+Sodium iron EDTA || ferric sodium edta;sodium feredetate | BPJPH:f2622=A | An iron salt on Indonesia's exempt list.
+Zinc oxide || zinc;zinc zinc oxide | BPJPH:e3=A | A mineral on Indonesia's exempt list.
+Zinc sulphate || zinc sulfate;zinc sulphate monohydrate | BPJPH:f319=A | A mineral salt on Indonesia's exempt list.
+Iron || reduced iron;electrolytic iron;elemental iron;iron powder;iron reduced;carbonyl iron | MS1500:mineral=A | A natural mineral. Natural minerals are halal unless harmful.
+Calcium || calcium mineral;magnesium;potassium;sodium | BPJPH:e6=A,MS1500:mineral=A | A natural mineral. The compound form is not stated.
+Potassium iodide || - | BPJPH:f162=A | A mineral salt on Indonesia's exempt list.
+Potassium iodate || iodine;iodide | MS1500:mineral=A | A mineral source of iodine. Natural minerals are halal unless harmful.
+Manganese sulphate || manganese sulfate | BPJPH:f320=A | A mineral salt on Indonesia's exempt list.
+Sodium selenate || - | BPJPH:f2602=A | A mineral salt on Indonesia's exempt list.
+Quinine || quinine hydrochloride;quinine sulfate;cinchona bark | BPJPH:f3084=A,BPJPH:a25=A | A bitter flavour from cinchona bark, on Indonesia's exempt list.
+Menthol || l menthol;peppermint oil;spearmint oil;essential oil;essential oils;orange oil;lemon oil;clove oil;cinnamon oil;lime oil;bergamot oil;ginger oil;eucalyptus oil;mint oil;natural menthol;eucalyptol;thymol;citrus oil;rosemary oil;black pepper oil;garlic oil;cardamom oil;natural peppermint oil;sweet orange oil;grapefruit oil;tangerine oil;mandarin oil | BPJPH:a28=A | Essential oils and their fractions are on Indonesia's exempt list.
+Sodium gluconate | E576 | | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Potassium gluconate | E577 | | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Calcium gluconate | E578 | | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Ferrous gluconate | E579 | iron gluconate | SMIIC24=D | MUIS does not flag it, but OIC/SMIIC 24 lists it as doubtful and no other source here clears it by name.
+Calcium polyphosphates | E544 | | MUIS=D | MUIS marks this doubtful.
+Magnesium hydroxide | E528 | milk of magnesia | MS1500:mineral=A | A mineral alkali. MUIS lists it, from magnesite ore, without a doubtful mark.
+
+@ Gums, starches and plant thickeners | Made from plants or seaweed. All plant products and their derivatives are halal unless harmful.
+Alginic acid | E400 | | BPJPH:f34=A,MS1500:plant=A | Extracted from brown seaweed.
+Sodium alginate | E401 | alginate;alginates;gelling agent sodium alginate | BPJPH:f390=A,MS1500:plant=A,SMIIC24=D | Extracted from brown seaweed.
+Potassium alginate | E402 | | MS1500:plant=A,SMIIC24=D | Extracted from brown seaweed.
+Ammonium alginate | E403 | | MS1500:plant=A | Extracted from brown seaweed.
+Calcium alginate | E404 | | MS1500:plant=A | Extracted from brown seaweed.
+Propylene glycol alginate | E405 | pga;propane 1 2 diol alginate | BPJPH:f1129=A | A seaweed derivative named on Indonesia's exempt list.
+Agar | E406 | agar agar;agar powder;kanten;japanese isinglass | BPJPH:a25=A,AHF=A | A gelling agent from red seaweed, and a common halal alternative to gelatin.
+Carrageenan | E407 | carageenan;carrageenan gum;irish moss;e407a;processed eucheuma seaweed;pes;carrageenans;kappa carrageenan | MS1500:plant=A,SMIIC24=D | Extracted from red seaweed.
+Locust bean gum | E410 | carob bean gum;carob gum;lbg;locust bean | MS1500:plant=A,SMIIC24=D,AHF=A | Made from carob seeds. It has nothing to do with the insect.
+Guar gum | E412 | guar;guar bean gum | AHF=A,MS1500:plant=A,SMIIC24=D | Made from guar beans.
+Tragacanth | E413 | gum tragacanth;tragacanth gum | MS1500:plant=A | A plant gum.
+Gum arabic | E414 | acacia gum;gum acacia;acacia;arabic gum | BPJPH:a25=A,MS1500:plant=A | Sap of the acacia tree.
+Xanthan gum | E415 | xantham gum;xanthan;xanthum gum;corn sugar gum;zanthan gum | MUIS=D,SMIIC24=D,AHF=A | Made by bacterial fermentation of sugar. The American Halal Foundation accepts it, but MUIS and OIC/SMIIC 24 list it as doubtful.
+Karaya gum | E416 | sterculia gum;gum karaya | MS1500:plant=A | A plant gum.
+Tara gum | E417 | | MS1500:plant=A | Made from tara tree seeds.
+Gellan gum | E418 | gellan | MS1500:microbe=A | Made by bacterial fermentation. Micro-organisms and their products are halal unless harmful, but the growth medium is not shown on a label.
+Konjac | E425 | konjac gum;konjac flour;konjac glucomannan;glucomannan;konjac powder;shirataki | MS1500:plant=A,BPJPH:a2=A | Made from the konjac root.
+Pectin | E440 | pectins;fruit pectin;apple pectin;citrus pectin;amidated pectin;e440a;e440b;e440i;e440ii;gelling agent pectin | MS1500:plant=A,SMIIC24=D | Extracted from apple or citrus peel.
+Cellulose | E460 | microcrystalline cellulose;powdered cellulose;cellulose powder;cellulose gel;vegetable cellulose;e460i;e460ii;mcc | BPJPH:f388=A,MS1500:plant=A | Plant fibre.
+Methylcellulose | E461 | methyl cellulose | BPJPH:f386=A | Made from plant cellulose.
+Ethylcellulose | E462 | ethyl cellulose | BPJPH:f387=A | Made from plant cellulose.
+Hydroxypropyl cellulose | E463 | | MS1500:plant=A | Made from plant cellulose.
+Hydroxypropyl methylcellulose | E464 | hpmc;hypromellose;vegetable capsule;vegetarian capsule;hypromellose capsule | BPJPH:f3383=A | Made from plant cellulose, and a common alternative to gelatin capsules.
+Ethyl methyl cellulose | E465 | | MS1500:plant=A | Made from plant cellulose.
+Carboxymethyl cellulose | E466 | cmc;cellulose gum;sodium carboxymethyl cellulose;sodium cmc;sodium carboxymethylcellulose;croscarmellose sodium;e468;carboxymethylcellulose | MS1500:plant=A | Made from plant cellulose.
+Starch || corn starch;cornstarch;maize starch;tapioca starch;potato starch;wheat starch;rice starch;pregelatinized starch;tapioca;tapioca flour;cassava starch;native starch;arrowroot;arrowroot powder;arrowroot starch;sago;sago starch;pea starch;cornflour;starches;pregelatinised starch;sweet potato starch;vegetable starch;edible starch;mung bean starch;gelatinized starch;gelatinized wheat starch | MS1500:plant=A,AHF=A | Plant starch. "Pregelatinised" means pre-cooked and has nothing to do with gelatin.
+Modified starch | E1442 | modified corn starch;modified food starch;modified maize starch;modified tapioca starch;food starch modified;modified potato starch;hydroxypropyl distarch phosphate;acetylated distarch adipate;acetylated distarch phosphate;modified wheat starch;modified starches;oxidized starch;monostarch phosphate;distarch phosphate;starch acetate;hydroxypropyl starch;starch sodium octenyl succinate;starch sodium octenylsuccinate;sodium starch octenyl succinate;e1400;e1401;e1402;e1403;e1404;e1410;e1412;e1414;e1420;e1421;e1422;e1440;e1450;e1451;corn starch modified;modified cornstarch;dextrin;corn dextrin;dextrins;wheat dextrin;acetylated starch;tapioca dextrin;bleached starch;food starch;acetylated oxidised starch;sodium starch glycolate;modified starch corn;modified rice starch;modified waxy maize starch | MS1500:plant=A | Plant starch altered with heat or chemicals. MUIS lists these starches without a doubtful mark, except enzyme-treated starch (E1405).
+Phosphated distarch phosphate | E1413 | | MS1500:plant=A,SMIIC24=D | Plant starch altered chemically.
+Triethyl citrate | E1505 | ethyl citrate | L_CEREAL=D | Made from citric acid, a fermentation product that LPPOM treats as critical, and ethanol.
+Polyvinylpyrrolidone | E1201 | povidone;pvp;e1202;polyvinylpolypyrrolidone;crospovidone | BPJPH:g14=A | A synthetic polymer on Indonesia's exempt list.
+Polyvinyl alcohol | E1203 | pva | BPJPH:g16=A | A synthetic polymer on Indonesia's exempt list. Despite the name it is not an alcoholic drink.
+Polyethylene glycol | E1521 | peg;macrogol;polyethylene glycols | BPJPH:f385=A | A synthetic polymer on Indonesia's exempt list.
+Carnauba wax | E903 | carnauba;brazil wax;glazing agent carnauba wax | MS1500:plant=A | Wax from the leaves of a Brazilian palm.
+Candelilla wax | E902 | rice bran wax;sunflower wax | MS1500:plant=A | A plant wax.
+Quillaia extract | E999 | quillaja extract;yucca extract;quillaja | MS1500:plant=A | A plant extract.
+Rosemary extract | E392 | extract of rosemary;extracts of rosemary;green tea extract;tea extract;antioxidant rosemary extract;rosemary extractives | MS1500:plant=A,BPJPH:a21=A | A plant extract used as an antioxidant.
+
+@ Water, salt and leavening | Halal.
+Water || purified water;filtered water;carbonated water;spring water;mineral water;drinking water;deionized water;reverse osmosis water;sparkling water;soda water;treated water;aqua;ice;distilled water;alkaline water;demineralized water | BPJPH:d1=A,MS1500:mineral=A | Water is halal.
+Salt || sea salt;sodium chloride;iodized salt;iodised salt;table salt;rock salt;himalayan salt;himalayan pink salt;pink salt;kosher salt;black salt;edible salt;common salt;refined salt;cooking salt;non iodized salt;smoked salt;celery salt;garlic salt;pink himalayan salt;refined iodized salt | BPJPH:e16=A,AHF=A,MS1500:mineral=A | Salt is a natural mineral and halal.
+Yeast || baker's yeast;bakers yeast;dried yeast;instant yeast;active dry yeast;dry yeast;fresh yeast;nutritional yeast;torula yeast;yeast powder;koji;aspergillus oryzae;inactive yeast;inactivated yeast;sourdough culture;deactivated yeast | MS1500:microbe=A,L_UMAMI=C | Yeast is a micro-organism and halal in itself. Brewer's yeast, a by-product of beer, is listed separately. LPPOM adds that the growth medium should be halal.
+Brewer's yeast || brewers yeast;beer yeast;spent yeast;yeast from beer | MS1500:khamr=D | A by-product of brewing beer that may carry residue from it.
+Baking powder || raising agent;raising agents;leavening;leavening agent;double acting baking powder | L_CEREAL=D | A mixture whose acid and starch are not named. It is usually harmless, but the parts must be listed to be assessed.
+
+@ Oils and fats from plants | Plant oil. All plant products and their derivatives are halal unless harmful.
+Vegetable oil || vegetable oils;vegetable fat;vegetable fats;palm oil;palm kernel oil;palm olein;palm stearin;palm fat;palm kernel fat;hydrogenated vegetable oil;partially hydrogenated vegetable oil;hydrogenated vegetable fat;fractionated palm oil;hydrogenated palm oil;hydrogenated palm kernel oil;sunflower oil;soybean oil;soya oil;soya bean oil;soy oil;canola oil;rapeseed oil;corn oil;maize oil;olive oil;extra virgin olive oil;virgin olive oil;coconut oil;virgin coconut oil;cottonseed oil;peanut oil;groundnut oil;sesame oil;toasted sesame oil;safflower oil;high oleic sunflower oil;high oleic safflower oil;high oleic canola oil;grapeseed oil;rice bran oil;avocado oil;linseed oil;flaxseed oil;shea butter;shea fat;shea;shea oil;illipe;mango kernel fat;sal fat;refined palm oil;palm;palm kernel;partially hydrogenated soybean oil;hydrogenated soybean oil;hydrogenated cottonseed oil;hydrogenated coconut oil;hydrogenated rapeseed oil;fully hydrogenated vegetable oil;non hydrogenated vegetable oil;refined vegetable oil;rapeseed;walnut oil;almond oil;hazelnut oil;mct oil;medium chain triglycerides;interesterified soybean oil;expeller pressed canola oil;cocoa butter equivalent;vegetable shortening;palm shortening;rbd palm olein;edible vegetable oil;palm oil and palm kernel oil;soybean oil refined;fully hydrogenated soybean oil;fully refined soybean oil;red palm oil;argan oil;pumpkin seed oil;mustard oil;castor oil;canola;palmolein;organic palm oil;sustainable palm oil;organic sunflower oil | MS1500:plant=A,AHF=A,L_CEREAL=C | Plant oil is halal. LPPOM notes that refining may use activated charcoal or citric acid whose source is not shown on a label.
+Cocoa butter || cacao butter;cocoa fat | BPJPH:a23=A,MS1500:plant=A | Fat pressed from cocoa beans. It contains no dairy butter.
+
+@ Cocoa, coffee and tea | A plant product on Indonesia's exempt list.
+Cocoa || cocoa powder;cocoa mass;cocoa liquor;cacao;cocoa beans;cacao powder;cocoa paste;chocolate liquor;cocoa solids;cacao nibs;cocoa nibs;cocoa processed with alkali;alkalized cocoa;dutch process cocoa;fat reduced cocoa powder;unsweetened chocolate;cacao mass;cacao beans;cocoa powder processed with alkali;low fat cocoa powder;cocoa alkalized;reduced fat cocoa;fat reduced cocoa;cocoa bean;cocoa extract;dutched cocoa;chocolate mass;unsweetened cocoa;defatted cocoa powder;reduced fat cocoa powder;cacao paste;dry cocoa solids | BPJPH:a23=A,L_CEREAL=A | Ground cocoa beans. "Cocoa liquor" is a trade name for cocoa paste and contains no alcohol.
+Coffee || instant coffee;coffee powder;coffee beans;arabica coffee;robusta coffee;ground coffee;coffee extract;soluble coffee;roasted coffee;decaffeinated coffee;espresso;brewed coffee;arabica coffee beans | BPJPH:a23=A | Coffee is a plant product. The Indonesian list excludes civet (luwak) coffee.
+Tea || black tea;green tea;tea leaves;tea powder;matcha;matcha powder;oolong tea;instant tea;rooibos;white tea;chamomile;chamomile flowers;rose hips;rosehip;rosehips;hibiscus;hibiscus flowers;yerba mate;brewed tea;jasmine tea;black tea extract;roselle;black tea leaves;green tea leaves;instant black tea | BPJPH:a23=A,MS1500:plant=A |
+
+@ Grains and flours | A plant product on Indonesia's exempt list.
+Wheat flour || flour;enriched flour;enriched wheat flour;fortified wheat flour;unbleached flour;plain flour;all purpose flour;bread flour;bleached wheat flour;self raising flour;enriched bleached flour;white flour;unbleached enriched flour;unbleached wheat flour;enriched unbleached flour;bleached flour;unbleached enriched wheat flour;bleached enriched flour;strong wheat flour;fortified flour;cake flour;atta;atta flour;maida;refined wheat flour;wheatflour;refined flour;enriched unbleached wheat flour;enriched bleached wheat flour;cereal flour;pastry flour;self rising flour | BPJPH:a1=A,L_BUTTER=A,L_SNACKS=C | Wheat flour is halal. LPPOM notes that vitamins added to flour can come from non-halal sources, so check any vitamins listed beside it.
+Wheat || whole wheat flour;whole wheat;wholemeal flour;wholemeal wheat flour;whole grain wheat;wheat bran;wheat germ;durum wheat;durum wheat semolina;semolina;durum flour;bulgur;couscous;cracked wheat;whole grain wheat flour;wheat berries;spelt;spelt flour;kamut;malted wheat;durum semolina;wheat flakes;whole durum wheat flour;stone ground whole wheat flour;wheat semolina;farina;freekeh;puffed wheat;whole meal flour;rolled wheat;wheat meal;graham flour;whole wheat grain;sprouted wheat;kibbled wheat;whole wheat graham flour;triticale | BPJPH:a1=A |
+Wheat gluten || gluten;vital wheat gluten;wheat protein;seitan;vital gluten | MS1500:plant=A | Wheat protein.
+Oats || oat;rolled oats;oat flour;oatmeal;whole grain oats;oat bran;whole oats;whole grain rolled oats;wholegrain oats;oat flakes;whole rolled oats;steel cut oats;oat milk;oat base;jumbo oats;whole grain oat flour;gluten free oats;wholegrain oat flakes | BPJPH:a1=A |
+Corn || maize;sweetcorn;sweet corn;corn flour;cornmeal;corn meal;yellow corn flour;corn grits;maize flour;masa;yellow corn;popcorn;corn kernels;masa flour;corn masa;ground corn;whole grain corn;degermed yellow cornmeal;polenta;degerminated yellow corn meal;yellow corn meal;corn bran;baby corn;whole corn;whole grain corn flour;milled corn;corn masa flour;corn flakes;enriched corn meal;enriched cornmeal;white corn;maize grits;popping corn;blue corn;whole grain yellow corn;stone ground corn;corn germ | BPJPH:a1=A |
+Rice || rice flour;brown rice;white rice;basmati rice;jasmine rice;rice bran;glutinous rice;whole grain rice;rice powder;puffed rice;brown rice flour;long grain rice;rice protein;brown rice protein;glutinous rice flour;wild rice;cooked rice;enriched rice;crisped rice;rice milk;parboiled rice;whole grain brown rice;sticky rice;rice cake;rice noodles;rice vermicelli;arborio rice;enriched long grain rice;sushi rice;black rice;red rice;sweet rice flour | BPJPH:a1=A |
+Barley || barley flour;pearl barley;barley flakes;whole barley;hulled barley;whole grain barley;pearled barley | BPJPH:a1=A |
+Barley malt || malt;malt extract;malted barley;malted barley flour;barley malt extract;malt flour;malt syrup;barley malt flour;malted barley extract;malted wheat flour;barley malt syrup;malt powder;diastatic malt powder;malt flavor;malt flavoring;malted barley syrup | BPJPH:a1=C,MS1500:plant=A | Sprouted, dried grain, not an alcoholic drink. Indonesia exempts plain dried plant material, but malt extract and syrup are processed further.
+Rye and other grains || rye;rye flour;millet;sorghum;quinoa;buckwheat;amaranth grain;teff;buckwheat flour;whole rye flour;fonio;quinoa flour;sorghum flour;millet flour;amaranth seed;amaranth flour;amaranth;job's tears;whole grain rye flour;multigrain;whole grains;cereals;rye meal;rye flakes;whole grain rye;whole grain sorghum flour;white quinoa;red quinoa;farro | BPJPH:a1=A |
+
+@ Beans, nuts and seeds | A plant product on Indonesia's exempt list.
+Soy || soya;soybean;soybeans;soya beans;soya bean;soy bean;soy flour;soya flour;soy protein;soy protein isolate;soya protein;soy protein concentrate;textured soy protein;textured vegetable protein;tvp;tofu;bean curd;tempeh;edamame;soy milk;soymilk;soy milk powder;soy grits;soya protein isolate;soya protein concentrate;soybean powder;defatted soy flour;soybean flour;isolated soy protein;soy powder;defatted soya flour;textured soya protein;roasted soybeans;okara;soybean protein;defatted soybean;black soybeans;soya milk;tofu skin;yuba;toasted soy flour;miso soybeans;textured soy flour;non gmo soybeans;whole soybeans | BPJPH:a4=A,MS1500:plant=A |
+Miso || miso paste;doenjang;fermented soybean paste;soybean paste;fermented soybeans;natto;fermented black beans;doubanjiang | MS1500:plant=C,MS1500:microbe=A | Fermented soybeans. MS 1500 allows plant foods and products unless they are intoxicating or harmful, and some brands add alcohol as a preservative.
+Beans, peas and lentils || beans;peas;lentils;chickpeas;chickpea;garbanzo beans;chickpea flour;gram flour;besan;kidney beans;black beans;pinto beans;navy beans;mung beans;mung bean;green peas;pea protein;pea protein isolate;pea flour;yellow peas;split peas;lentil;lentil flour;red lentils;green lentils;fava beans;faba beans;faba bean protein;broad beans;lima beans;lupin;lupin flour;black eyed peas;cowpeas;adzuki beans;red beans;white beans;pigeon peas;toor dal;urad dal;chana dal;moong dal;pea;yellow split peas;split pea;red kidney beans;cannellini beans;haricot beans;great northern beans;cooked chickpeas;legumes;pulses;mung bean protein;urad bean flour;red bean;red bean paste;chickpea protein;fava bean protein;butter beans;pea fiber and protein;dried peas;cooked beans;chick peas;hydrated textured pea protein;textured pea protein | BPJPH:a4=A |
+Peanuts || peanut;groundnut;groundnuts;peanut butter;peanut flour;roasted peanuts;dry roasted peanuts;peanut paste;ground peanuts;blanched peanuts;partially defatted peanut flour | BPJPH:a4=A |
+Tree nuts || almond;almonds;cashew;cashews;cashew nuts;walnut;walnuts;hazelnut;hazelnuts;pistachio;pistachios;pecan;pecans;macadamia;macadamia nuts;brazil nuts;brazil nut;pine nuts;pine nut;chestnut;chestnuts;almond flour;almond meal;almond butter;ground almonds;nuts;mixed nuts;hazelnut paste;almond milk;ground hazelnuts;roasted almonds;roasted cashews;dry roasted almonds;tree nuts;cashew nut;sliced almonds;chopped hazelnuts;cashew butter;almond paste;pistachio paste;blanched almonds;roasted hazelnuts;nut;filberts;hazelnut butter;almond protein;tiger nuts | BPJPH:a3=A |
+Seeds || sesame;sesame seeds;sesame seed;tahini;sesame paste;sunflower seeds;sunflower seed;pumpkin seeds;pumpkin seed;chia seeds;chia;flaxseed;flax seeds;linseed;linseeds;flax;poppy seeds;hemp seeds;hemp;watermelon seeds;nigella seeds;black seed;black cumin;moringa;golden flaxseed;brown linseed;black sesame seeds;white sesame seeds;hulled sesame seeds;roasted sesame seeds;hemp protein;sunflower seed butter;sunflower kernels;basil seeds;ground flaxseed;pepitas;seeds;milled flaxseed;brown flaxseed;cotton seed;moringa leaf powder;moringa powder;hemp hearts;chia seed;hulled hemp seeds;melon seeds;poppy seed;sunflower protein | BPJPH:a5=A,BPJPH:a6=A,MS1500:plant=A |
+Coconut || desiccated coconut;coconut milk;coconut cream;coconut water;coconut flakes;coconut powder;coconut milk powder;shredded coconut;coconut flour;coconut nectar;coconut extract;coconut cream powder;dried coconut;creamed coconut;coconut meat;toasted coconut;young coconut;grated coconut | BPJPH:a6=A |
+
+@ Vegetables and mushrooms | A plant product on Indonesia's exempt list.
+Vegetables || onion;onions;onion powder;garlic;garlic powder;tomato;tomatoes;tomato paste;tomato puree;tomato powder;tomato concentrate;carrot;carrots;carrot juice;potato;potatoes;potato flakes;potato flour;dehydrated potato;sweet potato;sweet potatoes;spinach;spinach powder;broccoli;cauliflower;cabbage;red cabbage;celery;leek;leeks;pumpkin;pumpkin puree;cucumber;cucumbers;lettuce;kale;beet;beetroot;beets;beet juice;beetroot powder;beet powder;beetroot juice;beet juice concentrate;zucchini;courgette;eggplant;aubergine;red pepper;green pepper;red peppers;bell pepper;bell peppers;red bell pepper;red bell peppers;green bell peppers;pepper red;radish;turnip;asparagus;okra;shallot;shallots;spring onion;spring onions;scallion;scallions;green onion;green onions;cassava;yam;taro;bamboo shoots;olives;olive;black olives;green olives;artichoke;artichokes;arugula;brussels sprouts;lotus root;bean sprouts;vegetables;dried vegetables;mixed vegetables;fried onions;crispy onions;toasted onion;dehydrated onion;dehydrated garlic;minced garlic;garlic puree;onion extract;garlic extract;fennel;fennel bulb;squash;butternut squash;green beans;jalapeno;jalapeno peppers;jalapenos;jalapeno pepper;chives;chive;roasted garlic;minced onion;granulated onion;granulated garlic;diced tomatoes;sun dried tomatoes;crushed tomatoes;vine ripened tomatoes;white onion;red onion;tomato juice;concentrated tomato puree;tomato extract;vegetable powder;vegetable extract;celery powder;celery juice powder;celery seed;celery juice;celery extract;ginseng;ginseng extract;alfalfa;swiss chard;collard greens;watercress;parsnip;burdock root;yuca;plantain flour;carrot powder;broccoli powder;peppers;tomato concentrate powder;potato protein;dried potato;pickles;gherkins;gherkin;pickled cucumber;capers;water chestnut;mustard greens;pickled ginger;kale powder;leek powder;cress;red onions;sweet peppers;carrot puree;mashed potato;potato granules;dried potatoes;dried onion;dried garlic;fried garlic;dried tomatoes;onion puree;vegetable puree | BPJPH:a8=A,BPJPH:a9=A,BPJPH:a10=A,BPJPH:a11=A,MS1500:plant=A |
+Mushrooms || mushroom;shiitake;shiitake mushroom;mushroom powder;mushroom extract;porcini;porcini mushrooms;champignon mushrooms;button mushrooms;oyster mushroom;white mushrooms;truffle;black truffle;truffles;shiitake mushrooms;enoki;chaga;reishi;lions mane;mycoprotein;cordyceps;portobello mushrooms;button mushroom;white mushroom;wood ear mushroom;summer truffle | BPJPH:a14=A,MS1500:microbe=A | Mushrooms are halal unless poisonous or intoxicating.
+Seaweed || nori;kelp;kombu;wakame;seaweed powder;chlorella;kelp powder;kelp extract;dulse;laver;kombu extract;seaweed extract;roasted seaweed;algae;red algae;algal oil;algae oil;dried seaweed;sea moss;green laver;dha algal oil;lithothamnion;dried laver;hijiki;aonori | BPJPH:c=A,MS1500:plant=A | Seaweed and algae are on Indonesia's exempt list.
+
+@ Fruit | A plant product on Indonesia's exempt list.
+Fruit || apple;apples;apple juice;apple juice concentrate;apple puree;apple pulp;apple puree concentrate;dried apple;orange;oranges;orange juice;orange juice concentrate;orange peel;orange pulp;orange zest;lemon;lemon juice;lemon juice concentrate;lemon peel;lemon zest;lime;lime juice;lime juice concentrate;grapefruit;grapefruit juice;grape;grapes;grape juice;grape juice concentrate;white grape juice;white grape juice concentrate;concentrated grape juice;grape must;raisins;raisin;sultanas;sultana;currants;currant;golden raisins;strawberry;strawberries;strawberry puree;strawberry juice concentrate;strawberry juice;raspberry;raspberries;raspberry puree;raspberry juice concentrate;blueberry;blueberries;blueberry juice concentrate;blackberry;blackberries;cranberry;cranberries;cranberry juice;dried cranberries;cranberry juice concentrate;cherry;cherries;cherry juice;cherry juice concentrate;sour cherry;peach;peaches;peach puree;apricot;apricots;dried apricots;plum;plums;prune;prunes;prune juice concentrate;pear;pears;pear juice;pear juice concentrate;pear puree;banana;bananas;banana puree;banana powder;mango;mangoes;mango puree;mango pulp;pineapple;pineapple juice;pineapple juice concentrate;papaya;guava;guava puree;passion fruit;passion fruit juice;kiwi;kiwifruit;lychee;pomegranate;pomegranate juice;pomegranate juice concentrate;watermelon;melon;cantaloupe;date;dates;fig;figs;jackfruit;durian;avocado;avocados;tamarind;tamarind paste;tamarind concentrate;blackcurrant;blackcurrants;blackcurrant juice;blackcurrant juice concentrate;black currant;redcurrant;elderberry;elderberry juice concentrate;elderberry extract;elderberry juice;aronia;aronia juice concentrate;acerola;acerola powder;acerola extract;acerola cherry;acai;acai puree;goji berries;goji;mulberry;gooseberry;cherry puree;rhubarb;fruit;fruits;dried fruit;fruit juice;fruit juices;fruit puree;fruit juice concentrate;fruit juice concentrates;fruit juice from concentrate;fruit powder;lemon powder;lime powder;strawberry powder;apple powder;fruit pulp;tangerine;mandarin;clementine;pomelo;yuzu;yuzu juice;calamansi;persimmon;dragon fruit;baobab;baobab powder;sea buckthorn;plantain;plantains;candied orange peel;citrus peel;freeze dried strawberries;concentrated apple juice;concentrated lemon juice;concentrated orange juice;concentrated pineapple juice;date puree;berries;freeze dried raspberries;raspberry powder;blueberry puree;mango juice;mango juice concentrate;guarana seed;mandarin juice;blueberry powder;dried cherries;orange fruit;citrus pulp;citrus;bilberry;amla;soursop;lingonberry;peach juice concentrate;apricot puree;kiwi juice;reconstituted lemon juice;lemons;limes;black raspberry;pear juice from concentrate;apple juice from concentrate;orange juice from concentrate;lemon juice from concentrate;pineapple juice from concentrate | BPJPH:a15=A,BPJPH:a16=A,BPJPH:a17=A,BPJPH:a18=A,MS1500:plant=A |
+
+@ Herbs, spices and condiments | A plant product on Indonesia's exempt list.
+Spices || spice;spices;black pepper;white pepper;pepper;ground black pepper;peppercorns;cinnamon;ground cinnamon;cumin;cumin seed;cumin seeds;coriander;coriander seed;coriander seeds;turmeric;turmeric powder;ginger;ginger powder;ground ginger;ginger extract;ginger root;ginger puree;cardamom;clove;cloves;nutmeg;mace;star anise;anise;aniseed;allspice;pimento;chili;chilli;chili powder;chilli powder;chili pepper;chili peppers;chilli pepper;red chili;red chilli;red chili pepper;red chilli pepper;red chili powder;chilli flakes;crushed red pepper;chili flakes;cayenne pepper;cayenne;paprika;paprika powder;smoked paprika;sweet paprika;saffron;fenugreek;fenugreek seeds;fennel seed;fennel seeds;mustard;mustard seed;mustard seeds;mustard flour;mustard powder;ground mustard;yellow mustard seed;caraway;caraway seeds;dill seed;sumac;asafoetida;asafetida;hing;horseradish;wasabi;wasabi powder;galangal;szechuan pepper;sichuan pepper;long pepper;juniper berries;vanilla;vanilla beans;vanilla bean;vanilla powder;ground vanilla beans;vanilla pods;vanilla pod;vanilla seeds;ground vanilla;vanilla bean seeds;exhausted vanilla bean;licorice;liquorice;licorice extract;licorice root;liquorice extract;licorice root extract;ajwain;carom seeds;curry powder;garam masala;mixed spices;spice mix;curry;five spice;herbs and spices;spices and herbs;aged cayenne red peppers;chipotle;chipotle pepper;chipotle powder;habanero;ancho chili;pepper extract;black pepper extract;capsicum;capsicum extract;chilli extract;chilies;chillies;red pepper flakes;ground cumin;ground coriander;spice extracts;spice extract;cinnamon extract;dried chili;chili extract;dried chillies;mango powder;amchur;aleppo pepper;green cardamom;bird's eye chili;dehydrated chili pepper;cinnamon bark;red pepper powder;ground nutmeg;dried red chilies;ground turmeric;spices including paprika;spices including turmeric;celery seeds;green chili;green chilli;green chillies;habanero pepper;serrano pepper;hot pepper | BPJPH:a22=A,AHF=A,MS1500:plant=A |
+Herbs || basil;oregano;thyme;rosemary;parsley;sage;mint;peppermint;spearmint;dill;bay leaf;bay leaves;cilantro;tarragon;marjoram;lemongrass;curry leaves;lemon balm;chervil;herbs;mixed herbs;dried herbs;dried parsley;dried basil;parsley flakes;dried oregano;mint leaves;peppermint leaves;pandan;pandan leaf;kaffir lime leaves;coriander leaves;lavender;stinging nettle;nettle;echinacea;ashwagandha;holy basil;tulsi;aloe vera;aloe vera gel;aloe vera juice;gotu kola;ginkgo;ginkgo biloba;dandelion root;savory;coriander leaf;lemon verbena;milk thistle;valerian root;elderflower;zaatar;fresh basil;peppermint leaf;spearmint leaves;dried dill;dried thyme;dried mint;dill weed;aloe;linden;lemon grass;hibiscus flower;butterfly pea flower;rose petals;rose water;orange blossom water;sorrel | BPJPH:a21=A,MS1500:plant=A |
+
+@ Recognised, not yet ruled on | This app recognises the ingredient, but none of its sources gives a ruling on it by name.
+Taurine || - |
+Caffeine || caffeine anhydrous;natural caffeine | - |
+Creatine || creatine monohydrate | - |
+Vanillin || ethyl vanillin;vanilin | - |
+Maltol | E636 | ethyl maltol;e637 | - | MUIS lists maltol without a doubtful mark, but none of the app's sources states that it is halal.
+Erythritol | E968 | | - |
+Neotame | E961 | advantame;e969;neohesperidine dc;e959 | - |
+Amino acids || l carnitine;carnitine;l lysine;lysine;l glutamine;glutamine;l theanine;l tyrosine;l arginine;arginine;bcaa;methionine;l methionine;inositol;choline;choline chloride;choline bitartrate | - | Amino acids and similar nutrients can come from animal, plant, microbial or synthetic sources. None of this app's sources rules on these by name.
+Mayonnaise || mayo;salad dressing;mustard sauce;ketchup;tomato ketchup;tomato sauce;hot sauce;sriracha;pesto;gravy;salsa;soy based sauce;chili sauce;sauce;dressing;prepared mustard;dijon mustard;gochujang | - | A compound food. Its own ingredient list is needed before it can be assessed. Dijon mustard often contains wine.
+Bread and baked goods || breadcrumbs;bread crumbs;biscuit;biscuits;cookies;cake;crackers;pasta;noodles;wafer;pastry;rusk;puff pastry;cookie crumbs;cookie pieces;cookie dough;brownie;tortilla;bread;toasted bread crumbs;batter;wafers;egg noodles;wheat noodles;cracker meal;macaroni;spaghetti;pretzels;panko | - | A compound food. Its own ingredient list is needed before it can be assessed.
+Marshmallow || marshmallows;jelly;gummies;jelly beans;nougat | L_GELATIN=D | These sweets are usually set with gelatin, which is often from pigs.
+Ice cream || - | L_ICECREAM=D | A compound food that often contains gelatin, whey, emulsifiers or flavourings.
+Seasoning || seasonings;seasoning powder;bouillon;stock cube;spice blend;masala;broth;soup base;stock;seasoning mix;vegetable seasoning;vegetable stock;vegetable broth | - | The contents of the seasoning are not named, so it cannot be assessed.
+Emulsifier || emulsifiers;emulsifying agent;emulsifying salts;emulsifying salt;vegetable emulsifier | L_CEREAL=D | The emulsifier is not named. Emulsifiers can come from plant oil or animal fat.
+Unnamed additive || stabilizer;stabilizers;stabiliser;stabilisers;thickener;thickeners;preservative;preservatives;acidity regulator;acidity regulators;antioxidant;antioxidants;anticaking agent;anti caking agent;raising agent mix;sweetener;sweeteners;artificial sweetener;artificial sweeteners;humectant;gelling agent;gelling agents;glazing agent;glazing agents;firming agent;flavor enhancer;flavour enhancer;flavor enhancers;flour treatment agent;acidulant;acid;acids;bulking agent;dough conditioner;dough conditioners;dough improver;propellant;foaming agent;flour improver;improver;bread improver;carrier;packaging gas;anti foaming agent;processing aid;sequestrant;color retention agent;preservative added;stabilizing agent;vegetable gum;vegetable gums;gum;gums;mineral salt;mineral salt mix;food acid;food acids;gum base;cellulose casing;casing;minerals;mineral salts | - | The label gives only the job of the additive, not its name, so it cannot be assessed.
