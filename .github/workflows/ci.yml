@@ -85,23 +85,3 @@ jobs:
             sleep 45
             adb logcat -d -v brief | grep -v " D/" | tail -300
             adb logcat -d -s flutter | grep "Label test passed"
-
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-      - run: flutter build ios --release --no-codesign
-      - name: OCR and app test on a simulator
-        run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
-          devices = json.load(sys.stdin)['devices']
-          print([d['udid'] for r in sorted(devices) if 'iOS' in r for d in devices[r] if 'iPhone' in d['name']][-1])")
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
-          flutter test integration_test -d "$UDID"
