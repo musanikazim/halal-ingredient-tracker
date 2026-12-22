@@ -85,3 +85,4 @@ jobs:
             sleep 45
             adb logcat -d -v brief | grep -v " D/" | tail -300
             adb logcat -d -s flutter | grep "Label test passed"
+            adb logcat -d -s flutter | grep "All tests passed"

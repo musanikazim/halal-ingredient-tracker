@@ -56,7 +56,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enter manually'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'water, rice, salt');
+    // enterText does nothing in a release build, so fill the field directly.
+    final field = tester.widget<TextField>(find.byType(TextField));
+    field.controller!.text = 'water, rice, salt';
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Check ingredients'));
