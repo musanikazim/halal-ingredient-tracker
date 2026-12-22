@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    paths-ignore: ['**.md']
   pull_request:
   workflow_dispatch:
 
@@ -49,10 +50,14 @@ jobs:
       - run: flutter build apk --release --split-per-abi
       # Building for tests rewrites this folder, so keep the release files.
       - run: cp -r build/app/outputs/flutter-apk /tmp/apk
+      - name: Build the app test as a release build, where code is shrunk
+        run: |
+          flutter build apk --release --target-platform android-x64 -t integration_test/app_test.dart
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/apk/test-in-release-mode.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: /tmp/apk/*-release.apk
+          path: /tmp/apk/app-*-release.apk
       - name: Let the emulator use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -73,6 +78,13 @@ jobs:
             adb shell am start -W -n io.github.musanikazim.halal_ingredient_checker/.MainActivity
             sleep 10
             adb shell pidof io.github.musanikazim.halal_ingredient_checker
+            adb uninstall io.github.musanikazim.halal_ingredient_checker
+            adb logcat -c
+            adb install /tmp/apk/test-in-release-mode.apk
+            adb shell am start -W -n io.github.musanikazim.halal_ingredient_checker/.MainActivity
+            sleep 45
+            adb logcat -d -s flutter
+            adb logcat -d -s flutter | grep "All tests passed"
 
   ios:
     runs-on: macos-latest

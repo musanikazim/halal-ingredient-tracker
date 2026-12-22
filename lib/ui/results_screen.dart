@@ -311,7 +311,7 @@ class _IngredientCard extends StatelessWidget {
                   e.position,
                   ?e.locator,
                   if (e.published != null) 'published ${e.published}',
-                ].join('. '),
+                ].join(', '),
                 onTap: () => onOpenLink(e.url),
               ),
           if (reading != null) ...[
