@@ -12,7 +12,8 @@ holds the current results.
 | Release APK build | Linux | Pass, 31 MB for arm64 |
 | OCR to result, wifi and mobile data off, debug build | Android 14 emulator | Pass |
 | OCR to result, wifi and mobile data off, release build | Android 14 emulator | Pass |
-| iOS build, and OCR to result on a simulator | macOS | **Not run yet.** Waiting for a GitHub Mac. |
+| iOS release build, unsigned | macOS 15 | Pass, 18 MB |
+| OCR to result, debug build | iPhone simulator | Pass |
 | Real camera, real packaging | A phone | **Not tested** |
 
 ## What the tests cover
