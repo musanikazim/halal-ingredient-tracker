@@ -1,12 +1,12 @@
 # Test report
 
-Version 1.2.0, 23 December 2026. The [Actions tab](https://github.com/musanikazim/halal-ingredient-tracker/actions)
+Version 1.3.0, 23 December 2026. The [Actions tab](https://github.com/musanikazim/halal-ingredient-tracker/actions)
 holds the current results.
 
 | Check | Where | Result |
 | --- | --- | --- |
 | Static analysis | Linux | No issues |
-| 88 unit, database, lookup and screen tests | Linux | Pass |
+| 106 unit, database, lookup and screen tests | Linux | Pass |
 | Database rebuilt from `data` is identical to the shipped file | Linux | Pass |
 | Online lookup against the real Wikidata, PubChem and LPPOM | Linux | Pass |
 | Release APK build | Linux | Pass, 31 MB for arm64 |
@@ -14,6 +14,8 @@ holds the current results.
 | OCR to result, wifi and mobile data off, release build | Android 14 emulator | Pass |
 | iOS release build, unsigned | macOS 15 | Pass, 18 MB |
 | OCR to result, debug build | iPhone simulator | Pass |
+| Voice to result, with a stand-in speech service that returns fixed text | Android 9 emulator | Pass |
+| Real speech in English or Urdu | A phone | **Not tested** |
 | Real camera, real packaging | A phone | **Not tested** |
 
 ## What the tests cover
@@ -37,6 +39,9 @@ holds the current results.
   busy servers. Nothing is sent before consent.
 - **Screens:** the full flow, corrections, dark mode, large text on a small
   phone, a database that will not open.
+- **Voice:** Urdu and English sentences, E-numbers in digits and words, every
+  Urdu name reaches its entry, a near spelling never clears an ingredient, no
+  sound leaves the phone before consent, phones without Urdu.
 - **Photos:** deleted after success and after failure.
 
 ## Scanning real photos
@@ -77,3 +82,6 @@ other languages.
 The camera screen itself has not been tried on a phone by the developer. Try at least 20 real products,
 including curved, shiny and very small print. Also refuse the camera permission,
 switch apps while the camera is open, and use the light.
+
+Say at least 20 ingredients in each language, with the internet on and off, and
+refuse the microphone permission once.

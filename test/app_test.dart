@@ -100,10 +100,28 @@ void main() {
       expect(calls.last.arguments, {'language': 'ur-PK', 'offline': true});
       expect(find.text('چینی = Sugar'), findsOneWidget);
       expect(find.text('جیلاٹن = Gelatin'), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
       expect(find.textContaining('not sent anywhere'), findsOneWidget);
       expect(find.text('Results'), findsNothing);
       await check(tester);
       expect(find.text('Mashbooh: 1 high risk, 1 low risk'), findsOneWidget);
+    });
+
+    testWidgets('a new question after a check starts a new list', (
+      tester,
+    ) async {
+      phone(tester, 'offline', ['lard']);
+      await speak(tester);
+      await check(tester);
+      phone(tester, 'offline', ['salt']);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Start listening'));
+      await tester.pumpAndSettle();
+      expect(find.text('lard'), findsNothing);
+      await check(tester);
+      expect(find.text('1 Halal'), findsOneWidget);
     });
 
     testWidgets('no sound may leave the phone without consent', (tester) async {

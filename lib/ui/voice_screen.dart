@@ -29,6 +29,9 @@ class _VoiceScreenState extends State<VoiceScreen> {
   bool? _wasOffline;
   final _items = <SpokenItem>[];
 
+  /// The list was checked, so the next sentence starts a new one.
+  var _checked = false;
+
   /// Items of the last sentence, which another guess can replace.
   List<SpokenItem> _last = const [];
   List<List<SpokenItem>> _others = const [];
@@ -74,6 +77,8 @@ class _VoiceScreenState extends State<VoiceScreen> {
         problem = strings.speechProblem(SpeechProblem.nothingHeard, language);
         return;
       }
+      if (_checked) _items.clear();
+      _checked = false;
       _wasOffline = offline;
       _others = others;
       _addSentence(best);
@@ -132,7 +137,8 @@ class _VoiceScreenState extends State<VoiceScreen> {
         if (!_items.any((i) => i.name.toLowerCase() == item.name.toLowerCase()))
           item,
     ];
-    _items.addAll(_last);
+    // Newest first, so that it is in view.
+    _items.insertAll(0, _last);
   }
 
   void _useOther(List<SpokenItem> other) => setState(() {
@@ -146,14 +152,17 @@ class _VoiceScreenState extends State<VoiceScreen> {
     if (_items.isEmpty) _others = const [];
   });
 
-  void _check() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => ResultsScreen(
-        services: widget.services,
-        ingredients: [for (final item in _items) item.name],
+  void _check() {
+    _checked = true;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ResultsScreen(
+          services: widget.services,
+          ingredients: [for (final item in _items) item.name],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

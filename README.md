@@ -10,7 +10,7 @@ the reason and the source. Scanning and checking work offline.
 
 ## How it works
 
-1. **Scan** a label, or type or paste the list.
+1. **Scan** a label, type or paste the list, or say it.
 2. **Choose the area.** The app draws a box around the ingredient list it found
    in the photo. Confirm it or drag it.
 3. **Review** the ingredients and correct them. A corrected misreading shows
@@ -21,7 +21,9 @@ the reason and the source. Scanning and checking work offline.
    manufacturer.
 5. **Look up online** is offered for names the database does not have. It asks
    first, every time.
-6. **Browse ingredients** searches the whole database by name or E-number and
+6. **Say an ingredient** in English or Urdu. The app shows what it heard, for
+   example "چینی = Sugar", and checks it only after you confirm.
+7. **Browse ingredients** searches the whole database by name or E-number and
    filters it by status.
 
 A product is Halal only if every ingredient is Halal. Otherwise the order is
@@ -96,6 +98,7 @@ testing, but Google Play rejects it.
 | `lib/core` | Finding the list in a photo, splitting it, matching names, assessing. Plain Dart. |
 | `lib/data` | The SQLite databases |
 | `lib/ocr` | One method channel to the phone's text recognition |
+| `lib/speech` | One method channel to the phone's speech recognition |
 | `lib/lookup` | The optional online lookup |
 | `lib/l10n` | All screen text |
 | `lib/ui` | Screens and themes |
@@ -103,7 +106,8 @@ testing, but Google Play rejects it.
 | `tool` | Builds `assets/ingredients.db` from `data` |
 
 Text recognition is native: ML Kit's bundled model in `MainActivity.kt` and
-Apple Vision in `AppDelegate.swift`.
+Apple Vision in `AppDelegate.swift`. Speech recognition is the phone's own:
+`SpeechInput.kt` and `SpeechInput` in `AppDelegate.swift`.
 
 ## Limits and costs
 

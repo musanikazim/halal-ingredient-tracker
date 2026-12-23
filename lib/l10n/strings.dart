@@ -82,7 +82,7 @@ class Strings {
           'and gelatin" or "E four seven one".',
     SpokenLanguage.urdu =>
       'Tap the microphone and say one or more ingredients in Urdu, for '
-          'example "چینی اور جیلاٹن".',
+          'example:\nچینی اور جیلاٹن',
   };
   String get startListening => 'Start listening';
   String get stopListening => 'Stop listening';

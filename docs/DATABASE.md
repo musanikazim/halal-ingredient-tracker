@@ -19,6 +19,8 @@ Mashbooh (96 high risk, 163 low), 52 Haram and 17 Unknown.
 
 - `data/sources.json`: every source, with its link and date.
 - `data/ingredients.psv`: one ingredient per line.
+- `data/urdu.psv`: Urdu names for voice input. Each points to a listed English
+  name, so it can never carry a ruling of its own.
 - `data/concerns.psv`: why each Mashbooh ingredient is doubtful, which sets its
   risk and the advice shown.
 - `data/bpjph_301_2026_cas_index.tsv`: CAS number to decree entry. Used only by
