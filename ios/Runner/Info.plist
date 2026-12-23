@@ -5,7 +5,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>The camera reads the ingredient list on a product label. Photos are deleted right after the text is read.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This app never records sound. The camera library requires this text.</string>
+	<string>The microphone is used only while you say an ingredient. The app keeps no recording.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Speech recognition turns the ingredient you say into text. The app asks you first if this needs Apple's servers.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

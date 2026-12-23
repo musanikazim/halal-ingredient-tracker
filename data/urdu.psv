@@ -1,0 +1,191 @@
+# Urdu names for spoken ingredients: English name in the database | Urdu (;)
+#
+# The English name must be a name or other name from ingredients.psv. The build
+# stops if it is not, or if one Urdu name is given twice. Vowel marks and
+# different forms of the same letter are ignored when names are compared.
+#
+# Not yet checked by a fluent Urdu speaker.
+
+# Pork, blood, alcohol
+pork | سور;سور کا گوشت;خنزیر;خنزیر کا گوشت;پورک
+lard | سور کی چربی;خنزیر کی چربی;لارڈ
+bacon | بیکن
+ham | ہیم
+pork gelatin | سور کی جیلاٹن;سور کا جیلاٹن;خنزیر کی جیلاٹن;پورک جیلاٹن
+blood | خون;لہو
+wine | شراب;وائن;خمر
+red wine | ریڈ وائن;سرخ شراب
+white wine | وائٹ وائن;سفید شراب
+beer | بیئر
+rum | رم
+whisky | وسکی;وہسکی
+vodka | ووڈکا
+brandy | برانڈی
+alcohol | الکحل;الکوحل;الکحول
+ethanol | ایتھنول
+
+# Animal
+gelatin | جیلاٹن;جیلاٹین;جلاٹن;جیلیٹن;جیلٹن
+beef gelatin | گائے کی جیلاٹن;بیف جیلاٹن
+fish gelatin | مچھلی کی جیلاٹن;فش جیلاٹن
+collagen | کولیجن;کولاجن
+rennet | رینٹ;رینیٹ;پنیر مایہ
+enzymes | انزائم;انزائمز;خامرے
+meat | گوشت;میٹ
+beef | گائے کا گوشت;بڑا گوشت;بیف
+mutton | بکرے کا گوشت;بکری کا گوشت;مٹن;چھوٹا گوشت
+lamb | بھیڑ کا گوشت;دنبے کا گوشت;لیمب
+chicken | مرغی;مرغی کا گوشت;چکن;مرغ
+turkey | ٹرکی;فیل مرغ
+duck | بطخ;بطخ کا گوشت
+animal fat | چربی;جانور کی چربی;حیوانی چربی
+liver | کلیجی;جگر
+fish | مچھلی;فش
+tuna | ٹونا;ٹیونا
+shrimp | جھینگا;جھینگے
+crab | کیکڑا
+fish oil | مچھلی کا تیل;فش آئل
+egg | انڈا;انڈے;انڈہ;ایگ
+egg yolk | انڈے کی زردی
+egg white | انڈے کی سفیدی
+honey | شہد;ہنی
+
+# Dairy
+milk | دودھ;ملک;گائے کا دودھ;بھینس کا دودھ
+milk powder | خشک دودھ;دودھ پاؤڈر;ملک پاؤڈر
+cream | بالائی;ملائی;کریم
+butter | مکھن;بٹر
+ghee | گھی;دیسی گھی
+yogurt | دہی;یوگرٹ
+cheese | پنیر;چیز
+whey | وہے;وے پاؤڈر
+lactose | لیکٹوز
+casein | کیسین
+ice cream | آئس کریم
+
+# Sweet
+sugar | چینی;شکر;شوگر
+brown sugar | براؤن شوگر;بھوری چینی
+jaggery | گڑ
+glucose syrup | گلوکوز سیرپ;گلوکوز شربت
+glucose | گلوکوز
+fructose | فرکٹوز
+dextrose | ڈیکسٹروز
+maltodextrin | مالٹو ڈیکسٹرن;مالٹوڈیکسٹرن
+sorbitol | سوربیٹول
+aspartame | اسپارٹیم
+sucralose | سکرالوز
+saccharin | سیکرین
+chocolate | چاکلیٹ;چاکلیٹس
+cocoa | کوکو;کوکوا
+cocoa powder | کوکو پاؤڈر
+cocoa butter | کوکو بٹر
+marshmallow | مارش میلو;مارشمیلو
+
+# Grain, pulses, nuts
+wheat | گندم;گیہوں
+wheat flour | آٹا;گندم کا آٹا;میدہ
+semolina | سوجی
+rice | چاول;رائس
+rice flour | چاول کا آٹا
+corn | مکئی;مکئ;کارن
+corn starch | کارن سٹارچ;کارن اسٹارچ;مکئی کا نشاستہ;کارن فلور
+starch | نشاستہ;اسٹارچ;سٹارچ
+barley | جو
+oats | جئی;اوٹس
+yeast | خمیر;ییسٹ
+baking soda | بیکنگ سوڈا;میٹھا سوڈا;کھانے کا سوڈا
+baking powder | بیکنگ پاؤڈر
+chickpeas | چنے;چنا;کابلی چنے
+gram flour | بیسن
+lentils | دال;مسور
+soybeans | سویابین;سویا بین;سویا
+peanuts | مونگ پھلی
+almonds | بادام
+cashews | کاجو
+pistachios | پستہ;پستے
+walnuts | اخروٹ
+sesame seeds | تل
+
+# Vegetables and fruit
+potato | آلو
+onion | پیاز
+garlic | لہسن
+tomato | ٹماٹر
+carrot | گاجر
+cucumber | کھیرا
+spinach | پالک
+cabbage | بند گوبھی
+cauliflower | پھول گوبھی
+peas | مٹر
+eggplant | بینگن
+apple | سیب
+orange | مالٹا;سنگترہ;کینو
+lemon | لیموں;لیمن
+lemon juice | لیموں کا رس
+mango | آم
+banana | کیلا;کیلے
+grapes | انگور
+dates | کھجور;کھجوریں
+raisins | کشمش
+coconut | ناریل;کھوپرا
+strawberry | اسٹرابیری;سٹرابیری
+
+# Spices
+salt | نمک;سالٹ
+black salt | کالا نمک
+black pepper | کالی مرچ;سیاہ مرچ
+red chili | لال مرچ;سرخ مرچ;مرچ
+turmeric | ہلدی
+cumin | زیرہ
+coriander | دھنیا;دھنیہ
+ginger | ادرک
+dried ginger | سونٹھ
+cinnamon | دار چینی;دارچینی
+cardamom | الائچی
+cloves | لونگ
+saffron | زعفران
+mustard | رائی;سرسوں
+fennel seeds | سونف
+garam masala | گرم مصالحہ;گرم مسالہ
+spices | مصالحہ;مصالحے;مسالہ;مسالے;مصالحہ جات
+asafoetida | ہینگ
+nutmeg | جائفل
+mace | جاوتری
+mint | پودینہ
+
+# Liquids, oils
+water | پانی;واٹر
+vegetable oil | سبزیوں کا تیل;ویجیٹیبل آئل;بناسپتی تیل
+oil | تیل;آئل
+palm oil | پام آئل;پام کا تیل
+sunflower oil | سورج مکھی کا تیل;سن فلاور آئل
+olive oil | زیتون کا تیل;اولیو آئل
+coconut oil | ناریل کا تیل
+sesame oil | تل کا تیل
+margarine | مارجرین
+vinegar | سرکہ;ونیگر
+soy sauce | سویا ساس;سویا سوس
+tea | چائے;چائے کی پتی
+coffee | کافی
+
+# Additives
+citric acid | سٹرک ایسڈ;سائٹرک ایسڈ;ٹاٹری;ست لیموں
+lecithin | لیسیتھین;لیسیتھن
+soy lecithin | سویا لیسیتھین;سویا لیسیتھن
+glycerin | گلیسرین;گلیسرول
+emulsifier | ایملسیفائر;ایملسی فائر
+msg | اجینو موتو;ایم ایس جی;چائنیز نمک;چائنا نمک
+flavoring | فلیور;فلیورنگ;ذائقہ
+vanilla extract | ونیلا ایکسٹریکٹ
+vanillin | ونیلن
+coloring | رنگ;فوڈ کلر;کھانے کا رنگ
+carmine | کارمین;کوچنیل
+shellac | شیلاک;چپڑا لاکھ
+pectin | پیکٹن
+sodium benzoate | سوڈیم بینزوایٹ;سوڈیم بینزویٹ
+potassium sorbate | پوٹاشیم سوربیٹ
+ascorbic acid | اسکاربک ایسڈ;ایسکاربک ایسڈ
+xanthan gum | زینتھن گم
+guar gum | گوار گم
+agar | آگر آگر;چائنا گراس

@@ -7,6 +7,7 @@ import 'camera_screen.dart';
 import 'manual_entry_screen.dart';
 import 'services.dart';
 import 'theme.dart';
+import 'voice_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.services});
@@ -44,6 +45,12 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () => open(CameraScreen(services: services)),
                     icon: const Icon(Icons.photo_camera_outlined),
                     label: Text(strings.scan),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => open(VoiceScreen(services: services)),
+                    icon: const Icon(Icons.mic_none),
+                    label: Text(strings.speak),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(

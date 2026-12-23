@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/models.dart';
+import '../core/normalizer.dart';
 import '../l10n/strings.dart';
 import '../lookup/lookup_service.dart';
 import 'camera_screen.dart';
@@ -36,6 +37,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
     for (final item in _product.items)
       if (item.status == HalalStatus.unknown &&
           item.kind != MatchKind.exact &&
+          // The sources are searched in English.
+          Normalizer.normalize(item.input).isNotEmpty &&
           (_lookups[item.input]?.outcome.failed ?? true))
         item.input,
   ];

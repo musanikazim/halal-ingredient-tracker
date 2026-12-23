@@ -18,6 +18,7 @@ import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     private val worker = Executors.newSingleThreadExecutor()
+    private val speech = SpeechInput(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -30,9 +31,19 @@ class MainActivity : FlutterActivity() {
                     else -> worker.execute { recognize(path, result) }
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "halal_ingredient_checker/speech")
+            .setMethodCallHandler(speech)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        speech.onPermission(requestCode, grantResults)
     }
 
     override fun onDestroy() {
+        speech.close()
         worker.shutdown()
         super.onDestroy()
     }

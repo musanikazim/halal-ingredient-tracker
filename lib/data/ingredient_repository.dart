@@ -90,6 +90,12 @@ class IngredientRepository {
     return catalog;
   }
 
+  /// Spoken Urdu names and the English names they stand for.
+  Future<Map<String, String>> loadUrduNames() async => {
+    for (final row in await _builtIn.query('urdu'))
+      row['spoken']! as String: row['english']! as String,
+  };
+
   /// Entry in the Indonesian exempt list for a CAS number, or null.
   Future<String?> decreeLocator(String cas) async {
     final rows = await _builtIn.query(

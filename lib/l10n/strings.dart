@@ -1,5 +1,6 @@
 import '../core/models.dart';
 import '../lookup/lookup_service.dart';
+import '../speech/speech_service.dart';
 
 /// Every text of the interface.
 ///
@@ -67,6 +68,74 @@ class Strings {
       'Type or paste the list in English.\nExample: sugar, gelatin, E471';
   String get enterEmpty => 'Enter at least one ingredient.';
   String get next => 'Continue';
+
+  // Voice.
+  String get speak => 'Say an ingredient';
+  String get voiceTitle => 'Say an ingredient';
+  String language(SpokenLanguage l) => switch (l) {
+    SpokenLanguage.english => 'English',
+    SpokenLanguage.urdu => 'Urdu',
+  };
+  String voiceHelp(SpokenLanguage l) => switch (l) {
+    SpokenLanguage.english =>
+      'Tap the microphone and say one or more ingredients, for example "sugar '
+          'and gelatin" or "E four seven one".',
+    SpokenLanguage.urdu =>
+      'Tap the microphone and say one or more ingredients in Urdu, for '
+          'example "چینی اور جیلاٹن".',
+  };
+  String get startListening => 'Start listening';
+  String get stopListening => 'Stop listening';
+  String get listening => 'Listening… Tap again when you have finished.';
+  String get preparing => 'Please wait…';
+  String get youSaid => 'Is this what you said?';
+  String get voiceCheckFirst =>
+      'Remove anything that is wrong and say it again.';
+  String get notListed => 'Not in the database. It will show as Unknown.';
+  String heardAs(String heard, String? english) =>
+      english == null || english.toLowerCase() == heard.toLowerCase()
+      ? heard
+      : '$heard = ${english[0].toUpperCase()}${english.substring(1)}';
+  String get orDidYouSay => 'Or did you say:';
+  String get voiceOffline =>
+      'Recognised on your phone. Your voice was not sent anywhere.';
+  String get voiceService =>
+      'Recognised by your phone\'s speech service, which may use the internet.';
+
+  String serviceTitle(SpokenLanguage l) =>
+      'Use your phone\'s speech service for ${language(l)}?';
+  String serviceConsent(SpokenLanguage l, {required bool canDownload}) =>
+      'Your phone cannot confirm that it recognises ${language(l)} offline'
+      '${canDownload ? ' yet' : ''}. Its speech service may send your voice '
+      'over the internet to the company that runs it, usually Google or '
+      'Apple. This app keeps no recording.'
+      '${canDownload ? '\n\nYou can also download the language file once and '
+                'then speak offline.' : ''}';
+  String get useService => 'Use it';
+  String get notNow => 'Not now';
+  String get download => 'Download';
+  String get downloadStarted =>
+      'The download was requested. Your phone may ask you to confirm it. Try '
+      'again when it has finished.';
+
+  String noSpeech(SpokenLanguage l) =>
+      'This phone cannot recognise spoken ${language(l)}. '
+      '${l == SpokenLanguage.urdu ? 'Speak in English' : 'Scan the label'} or '
+      'enter the ingredient manually.';
+  String speechProblem(SpeechProblem p, SpokenLanguage l) => switch (p) {
+    SpeechProblem.denied =>
+      'Microphone access is off. Allow it for this app in your phone\'s '
+          'settings.',
+    SpeechProblem.nothingHeard =>
+      'Nothing was understood. Hold the phone closer and try again.',
+    SpeechProblem.language => noSpeech(l),
+    SpeechProblem.network =>
+      'The speech service could not be reached. ${language(l)} needs an '
+          'internet connection on this phone.',
+    SpeechProblem.failed =>
+      'Speech recognition did not work. Try again, or enter the ingredient '
+          'manually.',
+  };
 
   // Review.
   String get reviewTitle => 'Review ingredients';

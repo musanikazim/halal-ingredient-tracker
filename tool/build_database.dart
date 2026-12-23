@@ -12,11 +12,12 @@ import 'dart:io';
 
 import 'package:halal_ingredient_checker/core/models.dart';
 import 'package:halal_ingredient_checker/core/normalizer.dart';
+import 'package:halal_ingredient_checker/core/spoken_names.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 /// The date on which every source below was last read.
 const verifiedOn = '2026-12-22';
-const schemaVersion = 2;
+const schemaVersion = 3;
 
 /// A = supports halal, H = haram, D = doubtful, C = halal with a condition.
 class Claim {
@@ -182,6 +183,8 @@ void main(List<String> args) {
       CREATE INDEX evidence_ingredient ON evidence(ingredient_id);
       CREATE TABLE decree_substance(
         cas TEXT PRIMARY KEY, locator TEXT NOT NULL) WITHOUT ROWID;
+      CREATE TABLE urdu(
+        spoken TEXT PRIMARY KEY, english TEXT NOT NULL) WITHOUT ROWID;
       CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
       BEGIN;
     ''');
@@ -307,6 +310,24 @@ void main(List<String> args) {
     if (!ids.containsKey(n)) errors.add('compound list: $n missing');
   }
 
+  final urdu = <String, String>{};
+  for (final line in File('data/urdu.psv').readAsLinesSync()) {
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final [english, spoken] = line.split('|').map((x) => x.trim()).toList();
+    if (!aliases.containsKey(Normalizer.normalize(english))) {
+      errors.add('urdu: $english is not listed');
+    }
+    for (final name in spoken.split(';')) {
+      final key = SpokenNames.normalizeUrdu(name);
+      if (urdu.containsKey(key)) {
+        errors.add('urdu: $name of $english already names ${urdu[key]}');
+        continue;
+      }
+      urdu[key] = english;
+      db.execute('INSERT INTO urdu VALUES(?,?)', [key, english]);
+    }
+  }
+
   final cas = File('data/bpjph_301_2026_cas_index.tsv').readAsLinesSync();
   for (final row in cas.skip(1)) {
     final [number, list, entry] = row.split('\t');
@@ -333,6 +354,7 @@ void main(List<String> args) {
   stdout
     ..writeln(
       '${ids.length} ingredients, ${aliases.length} names, '
+      '${urdu.length} Urdu names, '
       '${cas.length - 1} decree substances, ${out.lengthSync() ~/ 1024} KB',
     )
     ..writeln(counts.entries.map((e) => '${e.key.name}: ${e.value}').join(', '))

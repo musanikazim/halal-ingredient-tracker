@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math' show Point;
 
@@ -5,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:halal_ingredient_checker/core/layout.dart';
+import 'package:halal_ingredient_checker/core/spoken_names.dart';
 import 'package:halal_ingredient_checker/lookup/lookup_service.dart';
 import 'package:halal_ingredient_checker/ocr/ocr_service.dart';
+import 'package:halal_ingredient_checker/speech/speech_service.dart';
 import 'package:halal_ingredient_checker/ui/app.dart';
 import 'package:halal_ingredient_checker/ui/area_screen.dart';
 import 'package:halal_ingredient_checker/ui/services.dart';
@@ -22,8 +25,9 @@ void main() {
   setUp(() async {
     requests = [];
     final repository = await openTestRepository();
+    final catalog = await repository.loadCatalog();
     services = Services(
-      catalog: await repository.loadCatalog(),
+      catalog: catalog,
       lookup: LookupService(
         MockClient((request) async {
           requests.add(request.url);
@@ -32,6 +36,8 @@ void main() {
         repository,
       ),
       ocr: const OcrService(),
+      speech: const SpeechService(),
+      spokenNames: SpokenNames(catalog, await repository.loadUrduNames()),
     );
   });
 
@@ -53,6 +59,147 @@ void main() {
     await tester.tap(find.text('Check ingredients'));
     await tester.pumpAndSettle();
   }
+
+  group('voice', () {
+    late List<MethodCall> calls;
+
+    /// Answers like a phone with this [support] that hears [guesses].
+    void phone(WidgetTester tester, String support, Object guesses) {
+      calls = [];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('halal_ingredient_checker/speech'),
+        (call) async {
+          calls.add(call);
+          if (call.method == 'support') return support;
+          if (call.method != 'listen') return null;
+          if (guesses is PlatformException) throw guesses;
+          return guesses;
+        },
+      );
+    }
+
+    Iterable<String> methods() => calls.map((c) => c.method);
+
+    Future<void> speak(WidgetTester tester, {bool urdu = false}) async {
+      await start(tester);
+      await tester.tap(find.text('Say an ingredient'));
+      await tester.pumpAndSettle();
+      if (urdu) {
+        await tester.tap(find.text('Urdu'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.byTooltip('Start listening'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Urdu is shown with its English name, then checked', (
+      tester,
+    ) async {
+      phone(tester, 'offline', ['چینی اور جیلاٹن']);
+      await speak(tester, urdu: true);
+      expect(calls.last.arguments, {'language': 'ur-PK', 'offline': true});
+      expect(find.text('چینی = Sugar'), findsOneWidget);
+      expect(find.text('جیلاٹن = Gelatin'), findsOneWidget);
+      expect(find.textContaining('not sent anywhere'), findsOneWidget);
+      expect(find.text('Results'), findsNothing);
+      await check(tester);
+      expect(find.text('Mashbooh: 1 high risk, 1 low risk'), findsOneWidget);
+    });
+
+    testWidgets('no sound may leave the phone without consent', (tester) async {
+      phone(tester, 'service', ['sugar']);
+      await speak(tester);
+      expect(find.textContaining('may send your voice'), findsOneWidget);
+      expect(methods(), ['support']);
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(methods(), ['support']);
+
+      await tester.tap(find.byTooltip('Start listening'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Use it'));
+      await tester.pumpAndSettle();
+      expect(calls.last.arguments, {'language': 'en-US', 'offline': false});
+      expect(find.text('sugar'), findsOneWidget);
+      expect(find.textContaining('may use the internet'), findsOneWidget);
+
+      // Urdu is asked about separately.
+      await tester.tap(find.text('Urdu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Start listening'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('may send your voice'), findsOneWidget);
+    });
+
+    testWidgets('an offline language file can be downloaded', (tester) async {
+      phone(tester, 'download', ['چینی']);
+      await speak(tester, urdu: true);
+      await tester.tap(find.text('Download'));
+      await tester.pumpAndSettle();
+      expect(methods(), ['support', 'download']);
+    });
+
+    testWidgets('a phone without Urdu says so', (tester) async {
+      phone(tester, 'none', const <String>[]);
+      await speak(tester, urdu: true);
+      expect(find.textContaining('cannot recognise spoken Urdu'), findsOne);
+      expect(methods(), ['support']);
+    });
+
+    testWidgets('a refused microphone is explained', (tester) async {
+      phone(tester, 'offline', PlatformException(code: 'denied'));
+      await speak(tester);
+      expect(find.textContaining('Microphone access is off'), findsOneWidget);
+    });
+
+    testWidgets('another guess replaces the first', (tester) async {
+      phone(tester, 'offline', ['ham', 'yam', 'jam', 'lamb']);
+      await speak(tester);
+      expect(find.text('ham'), findsOneWidget);
+      final other = find.widgetWithText(ActionChip, 'lamb');
+      await tester.ensureVisible(other);
+      await tester.pumpAndSettle();
+      await tester.tap(other);
+      await tester.pumpAndSettle();
+      expect(find.text('ham'), findsNothing);
+      expect(find.text('lamb'), findsOneWidget);
+    });
+
+    testWidgets('an unlisted Urdu word is Unknown, never dropped', (
+      tester,
+    ) async {
+      phone(tester, 'offline', ['نمک اور کھٹمل']);
+      await speak(tester, urdu: true);
+      expect(find.textContaining('will show as Unknown'), findsOneWidget);
+      await check(tester);
+      expect(find.text('1 Unknown · 1 Halal'), findsOneWidget);
+      expect(find.textContaining('Look up'), findsNothing);
+    });
+
+    testWidgets('leaving the screen stops the microphone', (tester) async {
+      phone(tester, 'offline', const <String>[]);
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('halal_ingredient_checker/speech'),
+        (call) {
+          calls.add(call);
+          return switch (call.method) {
+            'support' => Future.value('offline'),
+            'listen' => Completer<Object?>().future,
+            _ => Future.value(),
+          };
+        },
+      );
+      await start(tester);
+      await tester.tap(find.text('Say an ingredient'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Start listening'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Listening'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(methods().last, 'cancel');
+    });
+  });
 
   testWidgets('enter, review, correct and see results', (tester) async {
     await enter(tester, 'water, salt, gelatn. May contain nuts');

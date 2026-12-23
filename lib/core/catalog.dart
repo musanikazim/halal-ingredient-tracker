@@ -361,13 +361,17 @@ class IngredientCatalog {
     ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
   }
 
+  static final _letter = RegExp(r'\p{L}', unicode: true);
+
   /// Assesses a whole list. Repeated lines are shown once.
   ProductAssessment assess(Iterable<String> inputs) {
     final seen = <String>{};
     final items = <IngredientResult>[];
     for (final raw in inputs) {
       final input = raw.trim();
-      final key = Normalizer.normalize(input);
+      var key = Normalizer.normalize(input);
+      // A name in another script must show as Unknown, not disappear.
+      if (key.isEmpty && input.contains(_letter)) key = input;
       if (key.isNotEmpty && seen.add(key)) items.add(classify(input));
     }
     return ProductAssessment(items);
