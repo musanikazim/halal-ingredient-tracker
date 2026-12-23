@@ -32,6 +32,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
     for (final name in widget.label.ingredients)
       TextEditingController(text: name),
   ];
+  late final _readAs = {
+    for (final (i, name) in widget.label.ingredients.indexed)
+      if (widget.label.corrected[name] case final read?)
+        _rows[i]: const Strings().readAs(read),
+  };
   final _newRowFocus = FocusNode();
 
   @override
@@ -69,7 +74,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     if (names.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(Strings.of(context).addFirst)));
+      ).showSnackBar(SnackBar(content: Text(const Strings().addFirst)));
       return;
     }
     Navigator.of(context).push(
@@ -82,7 +87,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     final ignored = widget.label.ignored;
     return Scaffold(
       appBar: AppBar(
@@ -130,13 +135,16 @@ class _ReviewScreenState extends State<ReviewScreen> {
                                   row.text.isEmpty && i == _rows.length - 1
                                   ? _newRowFocus
                                   : null,
-                              // Ingredient names are in English in either
-                              // language.
-                              textDirection: TextDirection.ltr,
                               minLines: 1,
                               maxLines: 3,
                               textInputAction: TextInputAction.done,
-                              decoration: const InputDecoration(isDense: true),
+                              decoration: InputDecoration(
+                                isDense: true,
+                                // The reading stays visible, so that a wrong
+                                // correction can be noticed.
+                                helperText: _readAs[row],
+                                helperMaxLines: 2,
+                              ),
                             ),
                           ),
                           IconButton(

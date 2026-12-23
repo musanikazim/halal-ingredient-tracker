@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:halal_ingredient_checker/core/layout.dart';
 import 'package:halal_ingredient_checker/core/models.dart';
 import 'package:halal_ingredient_checker/core/parser.dart';
 import 'package:halal_ingredient_checker/main.dart';
@@ -23,11 +24,16 @@ void main() {
       'whey powder, pork gelatine, emulsifier (E471), citric acid, salt, '
       'natural flavouring.\n\nMay contain traces of nuts.',
     );
-    final text = await services.ocr.readAndDelete(photo.path);
-    debugPrint('OCR: $text');
+    final (readings, _) = await services.ocr.readAndDelete(photo.path);
+    final (_, area) = LabelLayout(services.catalog).best(readings);
+    debugPrint('OCR: ${area.text}');
+    expect(area.kind, AreaKind.heading);
     expect(photo.existsSync(), isFalse);
 
-    final label = IngredientParser(services.catalog).parse(text);
+    final label = IngredientParser(
+      services.catalog,
+      scanned: true,
+    ).parse(area.text);
     final product = services.catalog.assess(label.ingredients);
     final statuses = {
       for (final item in product.items)

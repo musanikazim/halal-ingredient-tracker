@@ -42,7 +42,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   Future<void> _lookUp() async {
     final names = _unlisted;
-    final strings = Strings.of(context);
+    const strings = Strings();
     final agreed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -98,7 +98,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     // Most serious first. Unknown comes before low risk, because an unknown
     // ingredient could be anything.
     int order(IngredientResult item) => switch (item.status) {
@@ -178,7 +178,7 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     final style = StatusStyle.of(context, product.status, product.risk);
     final text = Theme.of(context).textTheme;
     return Container(

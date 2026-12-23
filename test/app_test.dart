@@ -1,11 +1,14 @@
 import 'dart:io';
+import 'dart:math' show Point;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:halal_ingredient_checker/core/layout.dart';
 import 'package:halal_ingredient_checker/lookup/lookup_service.dart';
 import 'package:halal_ingredient_checker/ocr/ocr_service.dart';
 import 'package:halal_ingredient_checker/ui/app.dart';
+import 'package:halal_ingredient_checker/ui/area_screen.dart';
 import 'package:halal_ingredient_checker/ui/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -29,7 +32,6 @@ void main() {
         repository,
       ),
       ocr: const OcrService(),
-      language: ValueNotifier(null),
     );
   });
 
@@ -157,35 +159,19 @@ void main() {
     expect(find.text('0 ingredients'), findsOneWidget);
   });
 
-  testWidgets('Urdu: right to left, and the choice is kept', (tester) async {
-    await start(tester);
-    await tester.tap(find.text('اردو'));
-    await tester.pumpAndSettle();
-    expect(services.language.value, 'ur');
-    final title = find.text('حلال اجزاء چیکر');
-    expect(title, findsOneWidget);
-    expect(Directionality.of(tester.element(title)), TextDirection.rtl);
-
-    await tester.tap(find.text('خود لکھیں'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'gelatin, water, glorbium');
-    await tester.tap(find.text('آگے بڑھیں'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('اجزاء جانچیں'));
-    await tester.pumpAndSettle();
-    expect(find.text('مشتبہ، زیادہ خطرہ'), findsNWidgets(2));
-    await tester.tap(find.text('gelatin'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('سور سے بنتا ہے'), findsOneWidget);
-    expect(find.textContaining('Avoid it unless'), findsOneWidget);
-    expect(find.text('انگریزی میں کاپی کریں'), findsOneWidget);
-  });
-
-  testWidgets('follows a phone set to Urdu', (tester) async {
+  testWidgets('stays in English on a phone set to Urdu', (tester) async {
     tester.platformDispatcher.localesTestValue = const [Locale('ur', 'PK')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await start(tester);
-    expect(find.text('اجزاء اسکین کریں'), findsOneWidget);
+    await enter(tester, 'gelatin');
+    await check(tester);
+    final title = find.text('Results');
+    expect(Directionality.of(tester.element(title)), TextDirection.ltr);
+  });
+
+  testWidgets('names the word that made an ingredient haram', (tester) async {
+    await enter(tester, 'smoky Bacon crunch, water');
+    await check(tester);
+    expect(find.text('Haram, because of "Bacon"'), findsOneWidget);
   });
 
   testWidgets('empty input asks for an ingredient', (tester) async {
@@ -289,8 +275,27 @@ void main() {
     tearDown(() => answer(null));
 
     test('are deleted after reading', () async {
-      answer((call) async => 'sugar');
-      expect(await const OcrService().readAndDelete(photo.path), 'sugar');
+      answer(
+        (call) async => [
+          {
+            'width': 100,
+            'height': 200,
+            'lines': [
+              {
+                'text': 'sugar',
+                'corners': [1, 2, 30, 2, 30, 9, 1, 9],
+              },
+            ],
+          },
+        ],
+      );
+      final (readings, picture) = await const OcrService().readAndDelete(
+        photo.path,
+      );
+      final text = readings.single;
+      expect(text.lines.single.text, 'sugar');
+      expect(text.lines.single.corners[2], const Point(30.0, 9.0));
+      expect(picture, 'x'.codeUnits);
       expect(photo.existsSync(), isFalse);
     });
 
@@ -301,6 +306,68 @@ void main() {
         throwsA(isA<OcrException>()),
       );
       expect(photo.existsSync(), isFalse);
+    });
+  });
+
+  group('choosing the area', () {
+    Future<void> show(WidgetTester tester, List<TextLine> lines) async {
+      final photo = PhotoText(width: 1000, height: 1500, lines: lines);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: AreaScreen(
+            services: services,
+            picture: Uint8List(0),
+            photo: photo,
+            area: LabelLayout(services.catalog).find(photo),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('reads the list that was found', (tester) async {
+      await show(tester, [
+        line('BEST SNACKS LTD', 100, 100),
+        line('Ingredients: sugar, lodised salt,', 100, 200),
+        line('gelatin.', 100, 250),
+      ]);
+      expect(find.textContaining('covers the whole'), findsOneWidget);
+      await tester.tap(find.text('Read this area'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextField, 'gelatin'), findsOneWidget);
+      expect(find.text('Read as "lodised salt"'), findsOneWidget);
+      expect(find.textContaining('SNACKS'), findsNothing);
+    });
+
+    testWidgets('reads only what is inside after moving', (tester) async {
+      await show(tester, [
+        line('Ingredients: sugar, gelatin.', 100, 200),
+        line('Salt', 100, 1200),
+      ]);
+      final picture = tester.getRect(find.byType(AspectRatio));
+      final scale = picture.width / 1000;
+      // Drag the middle of the box down to the second text.
+      await tester.dragFrom(
+        picture.topLeft + const Offset(300, 200) * scale,
+        const Offset(0, 1000) * scale,
+        touchSlopY: 0,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Read this area'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextField, 'Salt'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'gelatin'), findsNothing);
+    });
+
+    testWidgets('says so when it is a nutrition table', (tester) async {
+      await show(tester, [
+        line('Nutrition Facts', 100, 100),
+        line('Total Fat 0g', 100, 200),
+        line('Sodium 0mg', 100, 250),
+        line('Sugars 60g', 100, 300),
+        line('Protein 0g', 100, 350),
+      ]);
+      expect(find.textContaining('nutrition table'), findsOneWidget);
     });
   });
 }

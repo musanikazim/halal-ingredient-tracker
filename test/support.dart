@@ -1,3 +1,6 @@
+import 'dart:math' show Point;
+
+import 'package:halal_ingredient_checker/core/layout.dart';
 import 'dart:io';
 
 import 'package:halal_ingredient_checker/core/catalog.dart';
@@ -24,3 +27,20 @@ Future<IngredientRepository> openTestRepository() async {
 
 Future<IngredientCatalog> loadTestCatalog() async =>
     (await openTestRepository()).loadCatalog();
+
+/// A printed line in a photo, with its top left corner at ([x], [y]).
+TextLine line(
+  String text,
+  double x,
+  double y, {
+  double height = 30,
+  double? width,
+}) {
+  final w = width ?? text.length * height * 0.5;
+  return TextLine(text, [
+    Point(x, y),
+    Point(x + w, y),
+    Point(x + w, y + height),
+    Point(x, y + height),
+  ]);
+}

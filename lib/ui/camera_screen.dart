@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/parser.dart';
+import '../core/layout.dart';
 import '../l10n/strings.dart';
 import '../ocr/ocr_service.dart';
 import 'app.dart';
+import 'area_screen.dart';
 import 'manual_entry_screen.dart';
-import 'review_screen.dart';
 import 'services.dart';
 
 enum _Problem { denied, failed }
@@ -79,7 +79,7 @@ class _CameraScreenState extends State<CameraScreen>
           (c) => c.lensDirection == CameraLensDirection.back,
           orElse: () => cameras.first,
         ),
-        ResolutionPreset.veryHigh,
+        ResolutionPreset.max,
         enableAudio: false,
       );
       await camera.initialize();
@@ -112,11 +112,20 @@ class _CameraScreenState extends State<CameraScreen>
     }
   }
 
+  Future<void> _focus(Offset point) async {
+    try {
+      await _camera?.setFocusPoint(point);
+      await _camera?.setExposurePoint(point);
+    } on CameraException {
+      // Some cameras focus only by themselves.
+    }
+  }
+
   void _say(String Function(Strings) message) {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(message(Strings.of(context)))));
+    ).showSnackBar(SnackBar(content: Text(message(const Strings()))));
   }
 
   Future<void> _capture() async {
@@ -126,21 +135,23 @@ class _CameraScreenState extends State<CameraScreen>
     try {
       if (!_light) await camera.setFlashMode(FlashMode.off);
       final photo = await camera.takePicture();
-      final text = await widget.services.ocr.readAndDelete(photo.path);
+      final (readings, picture) = await widget.services.ocr.readAndDelete(
+        photo.path,
+      );
       if (!mounted) return;
-      final label = IngredientParser(widget.services.catalog).parse(text);
-      if (label.ingredients.isEmpty) {
+      final (text, area) = LabelLayout(widget.services.catalog).best(readings);
+      if (area.kind == AreaKind.empty) {
         _say((s) => s.noText);
         return;
       }
       // Replacing this screen also turns the camera off.
       await Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
-          builder: (_) => ReviewScreen(
+          builder: (_) => AreaScreen(
             services: widget.services,
-            label: label,
-            sourceText: text,
-            scanned: true,
+            picture: picture,
+            photo: text,
+            area: area,
           ),
         ),
       );
@@ -163,7 +174,7 @@ class _CameraScreenState extends State<CameraScreen>
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     final camera = _camera;
     final problem = _problem;
     if (problem != null) {
@@ -201,7 +212,20 @@ class _CameraScreenState extends State<CameraScreen>
               child: Center(
                 child: camera == null
                     ? const CircularProgressIndicator(color: Colors.white)
-                    : CameraPreview(camera),
+                    : CameraPreview(
+                        camera,
+                        child: LayoutBuilder(
+                          builder: (_, box) => GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTapUp: (tap) => _focus(
+                              Offset(
+                                tap.localPosition.dx / box.maxWidth,
+                                tap.localPosition.dy / box.maxHeight,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
               ),
             ),
             Padding(

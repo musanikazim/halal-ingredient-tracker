@@ -31,9 +31,12 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
   }
 
   void _continue() {
-    final label = IngredientParser(widget.services.catalog).parse(_text.text);
+    final label = IngredientParser(
+      widget.services.catalog,
+      scanned: widget.initialText.isNotEmpty,
+    ).parse(_text.text);
     if (label.ingredients.isEmpty) {
-      setState(() => _error = Strings.of(context).enterEmpty);
+      setState(() => _error = const Strings().enterEmpty);
       return;
     }
     Navigator.of(context).push(
@@ -49,7 +52,7 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     return Scaffold(
       appBar: AppBar(title: Text(strings.enterTitle)),
       body: SafeArea(
@@ -67,8 +70,6 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
                   maxLength: 5000,
                   textAlignVertical: TextAlignVertical.top,
                   keyboardType: TextInputType.multiline,
-                  // Ingredient names are in English in either language.
-                  textDirection: _text.text.isEmpty ? null : TextDirection.ltr,
                   onChanged: (_) => setState(() => _error = null),
                   decoration: InputDecoration(
                     hintText: strings.enterHint,

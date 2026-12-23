@@ -11,7 +11,7 @@ flutter test
 Raise `bundledDataVersion` in `lib/data/open_databases.dart` as well, or
 installed apps keep their old copy.
 
-Contents on 2026-12-22: 486 ingredients, 4,509 names and E-numbers, and 3,191
+Contents on 2026-12-22: 486 ingredients, 4,528 names and E-numbers, and 3,191
 CAS numbers from Indonesia's exempt list. 158 ingredients are Halal, 259
 Mashbooh (96 high risk, 163 low), 52 Haram and 17 Unknown.
 

@@ -157,6 +157,7 @@ class IngredientResult {
     required this.kind,
     this.record,
     this.suggestion,
+    this.trigger,
     this._status,
   });
 
@@ -167,6 +168,9 @@ class IngredientResult {
   /// A halal ingredient with a similar spelling, offered for confirmation.
   final IngredientRecord? suggestion;
   final HalalStatus? _status;
+
+  /// The word that decided the result, when the whole name is not listed.
+  final String? trigger;
 
   HalalStatus get status => _status ?? record?.status ?? HalalStatus.unknown;
 

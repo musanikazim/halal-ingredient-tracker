@@ -2,8 +2,7 @@
 
 An Android and iOS app that reads the ingredient list on a food label and says
 whether each ingredient is Halal, Haram, Mashbooh (doubtful) or Unknown, with
-the reason and the source. Scanning and checking work offline. The screens are
-in English and Urdu.
+the reason and the source. Scanning and checking work offline.
 
 > This app checks ingredient names. It does not certify products and it is not
 > a fatwa. Have a qualified scholar or certifier review the database before you
@@ -12,14 +11,17 @@ in English and Urdu.
 ## How it works
 
 1. **Scan** a label, or type or paste the list.
-2. **Review** the ingredients the app found and correct them.
-3. **Results** show an overall status and one card per ingredient. Open a card
+2. **Choose the area.** The app draws a box around the ingredient list it found
+   in the photo. Confirm it or drag it.
+3. **Review** the ingredients and correct them. A corrected misreading shows
+   what was read.
+4. **Results** show an overall status and one card per ingredient. Open a card
    for the reason, the sources and the date they were checked. Doubtful
    ingredients also show what to check and a question to copy and send to the
    manufacturer.
-4. **Look up online** is offered for names the database does not have. It asks
+5. **Look up online** is offered for names the database does not have. It asks
    first, every time.
-5. **Browse ingredients** searches the whole database by name or E-number and
+6. **Browse ingredients** searches the whole database by name or E-number and
    filters it by status.
 
 A product is Halal only if every ingredient is Halal. Otherwise the order is
@@ -91,11 +93,11 @@ testing, but Google Play rejects it.
 
 | Folder | Contents |
 | --- | --- |
-| `lib/core` | Splitting labels, matching names, assessing. Plain Dart. |
+| `lib/core` | Finding the list in a photo, splitting it, matching names, assessing. Plain Dart. |
 | `lib/data` | The SQLite databases |
 | `lib/ocr` | One method channel to the phone's text recognition |
 | `lib/lookup` | The optional online lookup |
-| `lib/l10n` | All screen text, English and Urdu side by side |
+| `lib/l10n` | All screen text |
 | `lib/ui` | Screens and themes |
 | `data` | The database in editable text form, with sources |
 | `tool` | Builds `assets/ingredients.db` from `data` |

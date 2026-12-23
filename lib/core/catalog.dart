@@ -72,6 +72,10 @@ class IngredientCatalog {
           .whereType<IngredientRecord>()
           .fold<IngredientRecord?>(null, _worse);
       if (byNumber == null) return null;
+      // A number must not speak for several other words that are not listed.
+      if (byText == null && (rest.split(' ').length > 3 || hasWarning(rest))) {
+        return null;
+      }
       if (byText == null || byText.compound != CompoundKind.none) {
         return byNumber;
       }
@@ -167,6 +171,18 @@ class IngredientCatalog {
     'nut', 'coconut', 'butternut', //
   };
 
+  /// True when [text] has a word that alone makes an ingredient haram or
+  /// likely to be of animal origin.
+  bool hasWarning(String text) => Normalizer.normalize(
+    text,
+  ).split(' ').any((w) => _strongAlerts.contains(w));
+
+  static const _strongAlerts = {
+    'pork', 'porcine', 'swine', 'pig', 'lard', 'bacon', 'ham', 'blood',
+    'wine', 'beer', 'rum', 'brandy', 'whiskey', 'vodka', 'liqueur', 'alcohol',
+    'gelatin', 'collagen', 'rennet', 'carmine', 'animal', 'tallow', //
+  };
+
   /// Assesses one line of an ingredient list.
   IngredientResult classify(String input) {
     final record = lookup(input);
@@ -188,6 +204,12 @@ class IngredientCatalog {
             input: input,
             kind: MatchKind.keyword,
             record: alert,
+            trigger: input
+                .split(RegExp(r'[^\p{L}\p{N}]+', unicode: true))
+                .firstWhere(
+                  (w) => Normalizer.normalize(w) == entry.key,
+                  orElse: () => entry.key,
+                ),
           );
         }
       }
@@ -222,7 +244,7 @@ class IngredientCatalog {
     final ids = <int>{};
     _aliases.forEach((alias, id) {
       if ((alias.length - n.length).abs() > limit || alias.length < 5) return;
-      final d = _distance(n, alias, limit);
+      final d = distance(n, alias, limit);
       if (d < best) {
         best = d;
         ids
@@ -235,8 +257,59 @@ class IngredientCatalog {
     return ids.length == 1 ? _byId[ids.first] : null;
   }
 
+  /// Letters that a camera confuses.
+  static String _confuse(String s) => s
+      .replaceAll('rn', 'm')
+      .replaceAll(RegExp('[l1|!]'), 'i')
+      .replaceAll('0', 'o')
+      .replaceAll('5', 's')
+      .replaceAll('8', 'b')
+      .replaceAll('6', 'g');
+
+  /// The listed name that [read] is a small misreading of, or null.
+  ///
+  /// A name never moves to Halal when a doubtful, haram or unknown name is
+  /// nearly as close.
+  String? correct(String read) {
+    final n = Normalizer.normalize(read);
+    if (n.length < 4 || n.split(' ').any(Normalizer.isENumber)) return null;
+    final seen = _confuse(n);
+    final limit = n.length >= 9
+        ? 2
+        : n.length >= 6
+        ? 1
+        : 0;
+    final distances = <String, int>{};
+    for (final alias in _aliases.keys) {
+      if ((alias.length - n.length).abs() > limit + 2 || alias.length < 4) {
+        continue;
+      }
+      if (Normalizer.isENumber(alias)) continue;
+      final d = distance(seen, _confuse(alias), limit + 1);
+      if (d <= limit + 1) distances[alias] = d;
+    }
+    if (distances.isEmpty) return null;
+    final best = distances.values.reduce(math.min);
+    if (best > limit) return null;
+    final winners = [
+      for (final e in distances.entries)
+        if (e.value == best) e.key,
+    ];
+    if (winners.map((a) => _aliases[a]).toSet().length > 1) return null;
+    final record = _byId[_aliases[winners.first]]!;
+    if (record.status == HalalStatus.halal &&
+        distances.entries.any(
+          (e) =>
+              e.value <= best + 1 &&
+              _byId[_aliases[e.key]]!.status != HalalStatus.halal,
+        )) {
+      return null;
+    }
+    return winners.first;
+  }
+
   /// Edit distance with adjacent swaps. Stops early past [limit].
-  static int _distance(String a, String b, int limit) {
+  static int distance(String a, String b, int limit) {
     var prev2 = List<int>.filled(b.length + 1, 0);
     var prev = List<int>.generate(b.length + 1, (i) => i);
     for (var i = 1; i <= a.length; i++) {

@@ -17,7 +17,7 @@ class IngredientRepository {
   /// Learned ids start above every built-in id.
   static const _learnedOffset = 1000000;
 
-  static const learnedVersion = 2;
+  static const learnedVersion = 3;
 
   static Future<void> createLearnedSchema(Database db, int version) =>
       upgradeLearnedSchema(db, 0, version);
@@ -35,27 +35,9 @@ class IngredientRepository {
           identity_url TEXT NOT NULL, verified_on TEXT NOT NULL)
       ''');
     }
-    if (from < 2 && to >= 2) {
-      await db.execute(
-        'CREATE TABLE setting(key TEXT PRIMARY KEY, value TEXT NOT NULL)',
-      );
-    }
+    // Version 1.1 stored the interface language here.
+    if (from == 2) await db.execute('DROP TABLE IF EXISTS setting');
   }
-
-  /// The language chosen in the app, or null to follow the phone.
-  Future<String?> language() async {
-    final rows = await _learned.query(
-      'setting',
-      where: 'key = ?',
-      whereArgs: ['language'],
-    );
-    return rows.isEmpty ? null : rows.first['value']! as String;
-  }
-
-  Future<void> saveLanguage(String code) => _learned.insert('setting', {
-    'key': 'language',
-    'value': code,
-  }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   Future<IngredientCatalog> loadCatalog() async {
     final evidence = <int, List<Evidence>>{};

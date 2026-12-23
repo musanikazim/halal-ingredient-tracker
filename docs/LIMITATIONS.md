@@ -13,10 +13,6 @@
 
 ## Gaps
 
-- **An Urdu speaker has not checked the Urdu text.** Have one read
-  `lib/l10n/strings.dart` before release.
-- **Urdu covers the screens, not the database.** Ingredient names and detailed
-  explanations stay in English, with a short reason in Urdu above them.
 - **Low risk does not mean halal.** The split is this app's own summary of what
   the sources say. No authority used here publishes these two levels.
 - **The ingredient list is not complete**, and no such list can be. An
@@ -24,8 +20,11 @@
 - **English names only.** Labels in Latin letters scan, but names in other
   languages mostly come back Unknown. Arabic, Urdu, Hindi, Chinese and similar
   scripts are not read.
-- **OCR makes mistakes** on curved, shiny, tiny or low-contrast print. That is
-  why the review step cannot be skipped.
+- **OCR makes mistakes** on curved, shiny, tiny or low-contrast print. In 60
+  photos of real packs from Open Food Facts, small or blurred print was often
+  unreadable. That is why the review step cannot be skipped.
+- **Two titles above a list without a heading** look like ingredients, for
+  example in a recipe. They show as Unknown until you remove them.
 - **Most packaged food shows Mashbooh** under the strict rule, because sugar,
   flour, vegetable oil, citric acid and baking soda are Mashbooh. These are
   marked low risk.
@@ -56,8 +55,8 @@ are sometimes busy; the ingredient then stays Unknown.
 
 The app asks for the camera only. Internet access on Android is used for the
 lookup, after consent. A photo is deleted as soon as its text is read. No
-history, account or analytics. The phone stores only the chosen language and
-names confirmed by a lookup.
+history, account or analytics. The phone stores only names confirmed by a
+lookup.
 
 ## Costs to publish
 

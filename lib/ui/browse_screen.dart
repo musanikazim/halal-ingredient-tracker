@@ -30,7 +30,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     final text = Theme.of(context).textTheme;
     final (status, risk) = _filter;
     final records = widget.services.catalog.browse(

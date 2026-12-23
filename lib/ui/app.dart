@@ -22,10 +22,14 @@ class _HalalCheckerAppState extends State<HalalCheckerApp> {
     future: _services,
     builder: (context, snapshot) {
       final services = snapshot.data;
-      if (services == null) return _app(null, _Opening(snapshot, _retry));
-      return ValueListenableBuilder(
-        valueListenable: services.language,
-        builder: (_, code, _) => _app(code, HomeScreen(services: services)),
+      return MaterialApp(
+        title: const Strings().appName,
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        home: services == null
+            ? _Opening(snapshot, _retry)
+            : HomeScreen(services: services),
       );
     },
   );
@@ -33,17 +37,6 @@ class _HalalCheckerAppState extends State<HalalCheckerApp> {
   void _retry() => setState(() {
     _services = widget.load();
   });
-
-  Widget _app(String? language, Widget home) => MaterialApp(
-    onGenerateTitle: (context) => Strings.of(context).appName,
-    debugShowCheckedModeBanner: false,
-    theme: buildTheme(Brightness.light),
-    darkTheme: buildTheme(Brightness.dark),
-    locale: language == null ? null : Locale(language),
-    supportedLocales: Strings.locales,
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    home: home,
-  );
 }
 
 /// Shown until the database is open.
@@ -55,7 +48,7 @@ class _Opening extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = Strings.of(context);
+    const strings = Strings();
     final failed =
         snapshot.hasError && snapshot.connectionState == ConnectionState.done;
     return Scaffold(

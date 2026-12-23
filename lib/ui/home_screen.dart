@@ -16,23 +16,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final strings = Strings.of(context);
+    const strings = Strings();
     void open(Widget screen) => Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => screen));
 
     return Scaffold(
-      appBar: AppBar(
-        actions: [
-          TextButton.icon(
-            onPressed: () =>
-                services.language.value = strings.isUrdu ? 'en' : 'ur',
-            icon: const Icon(Icons.language),
-            label: Text(strings.otherLanguage),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

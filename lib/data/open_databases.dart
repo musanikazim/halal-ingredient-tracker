@@ -8,7 +8,7 @@ import 'ingredient_repository.dart';
 
 /// Raise this whenever assets/ingredients.db changes, so that installed apps
 /// replace their copy.
-const bundledDataVersion = 2;
+const bundledDataVersion = 3;
 
 /// Copies the bundled database out of the app package when needed and opens
 /// both databases.
