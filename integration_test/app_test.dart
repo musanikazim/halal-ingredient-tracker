@@ -45,7 +45,7 @@ void main() {
     expect(statuses['Salt'], HalalStatus.halal);
     expect(statuses, hasLength(9));
     expect(product.status, HalalStatus.haram);
-    expect(label.ignored, contains('May contain'));
+    expect(area.text, isNot(contains('May contain')));
     debugPrint('Label test passed');
   });
 
